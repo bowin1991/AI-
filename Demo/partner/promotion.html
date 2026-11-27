@@ -81,9 +81,10 @@
     </button>
 
   <script src="js/common.js"></script>
+  <script src="js/poster.js"></script>
   <script>
 function pPromo() {
-  var refCode = '8866';
+  var refCode = '8266';
   var promoLink = 'https://s1.liliai.cn/r/' + refCode;
   var rt = rateOf(S.user && S.user.phone);
 
@@ -154,41 +155,19 @@ function pPromo() {
             '</div>',
           '</div>',
 
-          '<div class="p-6 rounded-[24px] bg-gradient-to-b from-brand-50/70 to-surface-canvas border border-brand-100/80 max-w-md mx-auto text-center relative overflow-hidden shadow-sm">',
-            '<div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-500/10 rounded-full blur-xl pointer-events-none"></div>',
-            '<div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-brand-200 text-brand-600 text-xs font-bold shadow-2xs mb-4">',
-              '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i>',
-              '<span>立理 S1 · AI 科学家系统</span>',
+          '<div class="mx-auto relative flex justify-center py-2">',
+            '<div id="promo-poster-wrap" style="max-width: 268px; width: 100%;" class="rounded-2xl overflow-hidden border border-surface-border/80 shadow-sm bg-surface-subtle">',
+              '<img id="promo-poster-img" alt="立理 S1 官方专属推广海报" style="width: 100%; max-height: 480px; height: auto;" class="block select-none" />',
             '</div>',
-            '<h4 class="text-lg font-extrabold text-slate-title tracking-tight leading-snug">面向复杂科研任务的自主式端到端 AI 科学家系统</h4>',
-            '<p class="text-[11px] text-slate-body mt-2 leading-relaxed">文献调研 · 研究构想 · 数据建模 · 计算实验 · 科研可视化 · 论文写作 · 奖项申报</p>',
-            '<p class="text-[11px] text-slate-muted mt-1 leading-relaxed">500+ 科研方法与工具｜100小时+ 长程自主执行｜证据链可溯源｜全过程可验证</p>',
-            
-            '<div class="w-40 mx-auto my-4 bg-white p-3 pb-2 rounded-2xl border border-surface-border shadow-sm flex flex-col items-center justify-center">',
-              '<svg class="w-28 h-28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">',
-                '<rect x="10" y="10" width="24" height="24" rx="4" stroke="#111827" stroke-width="4"/>',
-                '<rect x="16" y="16" width="12" height="12" fill="#FF5C28"/>',
-                '<rect x="66" y="10" width="24" height="24" rx="4" stroke="#111827" stroke-width="4"/>',
-                '<rect x="72" y="16" width="12" height="12" fill="#FF5C28"/>',
-                '<rect x="10" y="66" width="24" height="24" rx="4" stroke="#111827" stroke-width="4"/>',
-                '<rect x="16" y="72" width="12" height="12" fill="#FF5C28"/>',
-                '<path d="M42 14h6v6h-6zM54 14h6v6h-6zM42 26h18v6H42zM42 38h6v12h-6zM54 44h18v6H54zM66 66h8v8h-8zM78 78h8v8h-8zM42 66h6v18h-6zM54 78h6v12h-6zM78 38h8v6h-8z" fill="#111827"/>',
-              '</svg>',
-              '<div class="text-[10px] text-slate-muted mt-1">专属推广动态二维码</div>',
-            '</div>',
-            
-            '<div class="text-xs font-bold text-slate-title">扫码即刻体验立理 S1</div>',
-            '<div class="mt-2 inline-flex items-center px-3.5 py-1 rounded-full bg-brand-500 text-white font-mono font-bold text-xs shadow-xs">推荐码：' + refCode + '</div>',
-            '<p class="text-xs text-slate-muted mt-3">立理合伙人特邀通道 · 解锁更多专属权益</p>',
           '</div>',
         '</div>',
 
         '<div class="mt-6 pt-4 border-t border-surface-border-subtle flex flex-col sm:flex-row items-center justify-end gap-3">',
           '<div class="flex items-center space-x-2 w-full sm:w-auto">',
             '<button onclick="copy(\'' + promoLink + '\', \'推广链接\')" class="flex-1 sm:flex-initial px-4 py-2 rounded-full border border-surface-border bg-white text-xs font-bold text-slate-body hover:bg-surface-subtle transition-all">复制短链</button>',
-            '<button onclick="toast(\'已生成高清海报图片（演示：触发下载保存到相册）\')" class="flex-1 sm:flex-initial px-5 py-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shadow-brand-500/25 transition-all flex items-center justify-center space-x-1.5">',
+            '<button onclick="handlePosterAction(\'' + refCode + '\')" class="flex-1 sm:flex-initial px-5 py-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shadow-brand-500/25 transition-all flex items-center justify-center space-x-1.5">',
               '<i data-lucide="download" class="w-4 h-4"></i>',
-              '<span>保存海报图片</span>',
+              '<span id="poster-action-label">保存海报图片</span>',
             '</button>',
           '</div>',
         '</div>',
@@ -214,6 +193,46 @@ function pPromo() {
 
   $('app').innerHTML = renderDashboardLayout('promotion', '推广中心', '推广获客', contentHtml);
   renderIcons();
+  renderPromoPoster(refCode);
+  updatePosterActionLabel();
+  if (!window.__posterResizeBound) {
+    window.__posterResizeBound = true;
+    window.addEventListener('resize', updatePosterActionLabel);
+  }
+}
+
+// ==================== 海报操作（桌面端下载 / 移动端跳转） ====================
+function isMobilePosterMode() {
+  return window.innerWidth < 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+
+function updatePosterActionLabel() {
+  var labelEl = $('poster-action-label');
+  if (!labelEl) return;
+  labelEl.textContent = isMobilePosterMode() ? '生成海报' : '保存海报图片';
+}
+
+function handlePosterAction(refCode) {
+  var code = refCode || window.__promoPosterRefCode || '8266';
+  if (isMobilePosterMode()) {
+    window.location.href = 'poster.html?code=' + encodeURIComponent(code);
+    return;
+  }
+  downloadPromoPoster();
+}
+
+function downloadPromoPoster() {
+  if (!window.__promoPosterDataUrl) {
+    toast('海报正在生成中，请稍候...');
+    return;
+  }
+  var link = document.createElement('a');
+  link.href = window.__promoPosterDataUrl;
+  link.download = '立理S1-专属推广海报-' + (window.__promoPosterRefCode || '8266') + '.png';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  toast('已保存高清专属推广海报');
 }
 
 // ==================== 页面 6: 我的客户 (pCust) ====================

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>专属推广海报 - 立理 S1 合伙人端</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+    }
+    #full-poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <img id="full-poster-img" alt="立理 S1 官方专属推广海报" />
+  <script src="js/poster.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code') || '8266';
+      renderPromoPoster(code, 'full-poster-img');
+    })();
+  </script>
+</body>
+</html>
