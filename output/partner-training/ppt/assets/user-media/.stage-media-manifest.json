@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "sourceId": "8fde1709fa45",
+      "relative": "assets/user-media/01-partner-login.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "eecfcb2a4ae0",
+      "relative": "assets/user-media/02-partner-apply.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "ada8747bc7f5",
+      "relative": "assets/user-media/03-partner-promotion.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "31fb88f9db36",
+      "relative": "assets/user-media/04-partner-customers.png",
+      "kind": "image",
+      "mime": "image/png"
+    },
+    {
+      "sourceId": "c299235e07a3",
+      "relative": "assets/user-media/05-partner-commission.png",
+      "kind": "image",
+      "mime": "image/png"
+    }
+  ]
+}

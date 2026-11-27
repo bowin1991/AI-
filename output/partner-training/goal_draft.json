@@ -1,0 +1,41 @@
+{
+  "title": "立理合伙人分销业务赋能与实操指南",
+  "goal": "对立理合伙人进行系统全流程操作与获客变现实战培训",
+  "themePack": "theme11",
+  "pageCount": 8,
+  "randomSeed": "1342713289",
+  "slides": [
+    {
+      "layout": "theme11_page005",
+      "props": {}
+    },
+    {
+      "layout": "theme11_page010",
+      "props": {}
+    },
+    {
+      "layout": "theme11_page086",
+      "props": {}
+    },
+    {
+      "layout": "theme11_page015",
+      "props": {}
+    },
+    {
+      "layout": "theme11_page056",
+      "props": {}
+    },
+    {
+      "layout": "theme11_page032",
+      "props": {}
+    },
+    {
+      "layout": "theme11_page043",
+      "props": {}
+    },
+    {
+      "layout": "theme11_page083",
+      "props": {}
+    }
+  ]
+}

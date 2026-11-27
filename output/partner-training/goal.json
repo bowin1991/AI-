@@ -1,0 +1,210 @@
+{
+  "title": "立理合伙人分销业务赋能与实操指南",
+  "goal": "立理合伙人系统实操与拓客赋能培训指南",
+  "themePack": "theme11",
+  "pageCount": 8,
+  "slides": [
+    {
+      "layout": "theme11_page005",
+      "props": {
+        "deckLabel": "立理分销业务",
+        "headlineHtml": "立理合伙人分销业务<b>实操与赋能培训</b>",
+        "subHtml": "准入认证 · 智能推广 · 客户锁客 · 佣金结算",
+        "lede": "立理合伙人体系化实操赋能指南",
+        "wordmarkLabel": "立理科技",
+        "wordmarkSub": "培训手册",
+        "stats": [
+          {
+            "v": "3大阶段",
+            "l": "全链路业务"
+          },
+          {
+            "v": "100%",
+            "l": "自动锁客"
+          },
+          {
+            "v": "T+1",
+            "l": "结算到账"
+          }
+        ]
+      }
+    },
+    {
+      "layout": "theme11_page010",
+      "props": {
+        "wordmarkLabel": "核心模块",
+        "wordmarkSub": "培训日程",
+        "quoteHtml": "立理合伙人培训四大模块：打通<b>从入驻到收益提现</b>闭环",
+        "attrName": "立理培训中心",
+        "attrRole": "指南",
+        "metaLeft": "立理实操培训",
+        "metaMid": "快速上手"
+      }
+    },
+    {
+      "layout": "theme11_page016",
+      "props": {
+        "wordmarkLabel": "模块一",
+        "wordmarkSub": "入驻申请",
+        "headingHtml": "合伙人入驻准入与<b>安全认证规范</b>",
+        "bodyText": "线上极简申请提交，多重风控保障合伙人专属权益，审核通过后即刻开通权限。",
+        "ghostMark": "01",
+        "images": [
+          {
+            "src": "assets/user-media/02-partner-apply.png"
+          }
+        ],
+        "stats": [
+          {
+            "sv": "线上申请",
+            "sl": "提交资质审核"
+          },
+          {
+            "sv": "多重风控",
+            "sl": "防刷防盗拦截"
+          },
+          {
+            "sv": "即时开通",
+            "sl": "激活专属后台"
+          }
+        ],
+        "statCount": 3
+      }
+    },
+    {
+      "layout": "theme11_page016",
+      "props": {
+        "wordmarkLabel": "模块二",
+        "wordmarkSub": "智能获客",
+        "headingHtml": "专属推广物料与<b>活码获客裂变</b>",
+        "bodyText": "一键获取专属海报与带参短链，渠道数据实时回流，杜绝跨渠道窜单。",
+        "ghostMark": "02",
+        "images": [
+          {
+            "src": "assets/user-media/03-partner-promotion.png"
+          }
+        ],
+        "stats": [
+          {
+            "sv": "专属海报",
+            "sl": "一键合成发朋友圈"
+          },
+          {
+            "sv": "动态活码",
+            "sl": "精准追踪不窜单"
+          },
+          {
+            "sv": "效果回流",
+            "sl": "访客转化看板"
+          }
+        ],
+        "statCount": 3
+      }
+    },
+    {
+      "layout": "theme11_page016",
+      "props": {
+        "wordmarkLabel": "模块三",
+        "wordmarkSub": "客户管理",
+        "headingHtml": "客户关系永久锁定与<b>分层跟进</b>",
+        "bodyText": "新客首次触达强绑定归属，多维度生命周期画像助力转化，保障合伙人长期权益。",
+        "ghostMark": "03",
+        "images": [
+          {
+            "src": "assets/user-media/04-partner-customers.png"
+          }
+        ],
+        "stats": [
+          {
+            "sv": "首次触达",
+            "sl": "永久强绑定归属"
+          },
+          {
+            "sv": "生命周期",
+            "sl": "意向签约全跟踪"
+          },
+          {
+            "sv": "合规脱敏",
+            "sl": "保护数据资产"
+          }
+        ],
+        "statCount": 3
+      }
+    },
+    {
+      "layout": "theme11_page016",
+      "props": {
+        "wordmarkLabel": "模块四",
+        "wordmarkSub": "收益变现",
+        "headingHtml": "透明分佣机制与<b>快捷提现结算</b>",
+        "bodyText": "成单自动核算收益，全明细账单对账，T+1高效到账并提供税务合规凭据。",
+        "ghostMark": "04",
+        "images": [
+          {
+            "src": "assets/user-media/05-partner-commission.png"
+          }
+        ],
+        "stats": [
+          {
+            "sv": "成单即计",
+            "sl": "阶梯佣金自动算"
+          },
+          {
+            "sv": "透明账单",
+            "sl": "订单流水可追溯"
+          },
+          {
+            "sv": "快速提现",
+            "sl": "T+1到账有保障"
+          }
+        ],
+        "statCount": 3
+      }
+    },
+    {
+      "layout": "theme11_page043",
+      "props": {
+        "wordmarkLabel": "实战路径",
+        "wordmarkSub": "五步上手",
+        "headingHtml": "立理合伙人五步落地法：<b>快速实现首单破冰</b>",
+        "lede": "遵循标准化的展业指引，打造可持续的分销被动收入通道",
+        "qa": [
+          {
+            "q": "第1步 完善资料",
+            "a": "登录系统完成手机与收款账户绑定"
+          },
+          {
+            "q": "第2步 下载物料",
+            "a": "获取专属海报与动态活码推广链接"
+          },
+          {
+            "q": "第3步 定向触达",
+            "a": "在微信朋友圈、社群及私域精准裂变"
+          },
+          {
+            "q": "第4步 协同转化",
+            "a": "查看客户线索状态，跟进促成签约首单"
+          },
+          {
+            "q": "第5步 结算提现",
+            "a": "成单后对账明细实时查，发起T+1快捷提现"
+          }
+        ],
+        "rowCount": 5
+      }
+    },
+    {
+      "layout": "theme11_page083",
+      "props": {
+        "wordmarkLabel": "携手共赢",
+        "wordmarkSub": "立理生态",
+        "quotePre": "立理合伙人分销业务培训指南",
+        "bigValue": "100%",
+        "bigUnit": "赋能",
+        "quotePost": "聚力共赢培训开启长效增长红利",
+        "attrName": "立理培训中心",
+        "attrRole": "指南"
+      }
+    }
+  ]
+}

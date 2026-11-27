@@ -1841,8 +1841,7 @@ function navigate(path) {
     list: 'partners.html',
     orders: 'orders.html',
     settlements: 'settlements.html',
-    settings: 'settings.html',
-    reports: 'reports.html'
+    settings: 'settings.html'
   };
   if (path.startsWith('partner/')) {
     var parts = path.split('/');

@@ -1,0 +1,179 @@
+{
+  "pages": [
+    {
+      "id": "page-1",
+      "presentation": {
+        "pageIntent": "cover",
+        "coreMessage": "立理合伙人分销系统·业务全流程实操与拓客赋能指南",
+        "title": {
+          "full": "立理合伙人分销业务赋能与实操指南",
+          "short": "合伙人系统实操培训"
+        },
+        "summary": {
+          "full": "全面解析合伙人入驻准入、智能推广链路、专属客户归属绑定与佣金结算清分，赋能合伙人全周期业绩爆发与长效经营。",
+          "short": "立理合伙人业务赋能培训手册"
+        },
+        "items": [
+          { "id": "fact-1", "label": "核心阶段", "detail": { "full": "涵盖入驻准入、拓客锁客、佣金变现三大经营阶段", "short": "全链路三阶段" }, "value": 3, "displayValue": "3", "unit": "大阶段", "required": true, "priority": "high" },
+          { "id": "fact-2", "label": "锁客机制", "detail": { "full": "专属邀请码与活码链接多端自动触达绑定", "short": "精准实时绑定" }, "value": 100, "displayValue": "100", "unit": "%", "required": true, "priority": "high" },
+          { "id": "fact-3", "label": "结算周期", "detail": { "full": "支持阶梯分佣与对账明细实时溯源查询", "short": "透明合规可溯" }, "value": 1, "displayValue": "T+1", "unit": "结算", "required": true, "priority": "high" }
+        ]
+      }
+    },
+    {
+      "id": "page-2",
+      "presentation": {
+        "pageIntent": "agenda",
+        "coreMessage": "四大培训核心模块，打通合伙人从注册到稳健变现的经营闭环",
+        "title": {
+          "full": "培训日程与核心学习模块",
+          "short": "核心培训模块"
+        },
+        "summary": {
+          "full": "本次培训重点围绕合伙人角色定位与价值体系、入驻认证与安全规范、推广获客与客户绑定实操，以及佣金结算与提现规则四大模块展开，帮助合伙人快速上手系统。",
+          "short": "体系化四大模块快速掌握分销系统"
+        },
+        "items": [
+          { "id": "item-1", "label": "模块一：合伙人模式与价值定位", "detail": { "full": "分销体系架构与商业变现模式解析", "short": "业务架构与价值" }, "required": true, "priority": "high" },
+          { "id": "item-2", "label": "模块二：快速入驻与账号安全认证", "detail": { "full": "注册申请流程、资质审核与账号风控规范", "short": "入驻申请与风控" }, "required": true, "priority": "high" },
+          { "id": "item-3", "label": "模块三：推广获客与客户绑定实操", "detail": { "full": "专属推广海报、活码分发与客户跟进管理", "short": "推广获客与绑定" }, "required": true, "priority": "high" },
+          { "id": "item-4", "label": "模块四：佣金计算与资金结算提现", "detail": { "full": "分佣规则、结算审核、提现到账与对账明细", "short": "佣金计算与结算" }, "required": true, "priority": "high" }
+        ]
+      }
+    },
+    {
+      "id": "page-3",
+      "presentation": {
+        "pageIntent": "feature",
+        "coreMessage": "严格准入与风控机制，保障合伙人生态合规稳定运行",
+        "title": {
+          "full": "模块一：合伙人入驻与安全准入",
+          "short": "合伙人入驻准入"
+        },
+        "summary": {
+          "full": "系统支持线上快速提交入驻资料，多维度风控验证与管理员高效审批，确保每一位合伙人身份真实可靠，享有一对一专属渠道权限。",
+          "short": "线上申请与多重风控保障合伙人权益"
+        },
+        "items": [
+          { "id": "f-1", "label": "线上极简申请", "detail": { "full": "提供真实手机号、所属企业资质与业务方向在线提交", "short": "快速填报审核" }, "required": true, "priority": "high" },
+          { "id": "f-2", "label": "多重安全风控", "detail": { "full": "图形验证码与短信风控防刷拦截，异常多次错误自动锁定", "short": "多重防刷防盗" }, "required": true, "priority": "high" },
+          { "id": "f-3", "label": "即时审核通知", "detail": { "full": "审批状态实时更新，通过后自动激活合伙人专属控制台", "short": "审核进度可视" }, "required": true, "priority": "high" }
+        ],
+        "media": [
+          { "src": "assets/user-media/02-partner-apply.png", "kind": "image", "type": "image/png", "alt": "合伙人在线申请界面" }
+        ]
+      }
+    },
+    {
+      "id": "page-4",
+      "presentation": {
+        "pageIntent": "feature",
+        "coreMessage": "专属移动端/PC端工作台，一键生成分发专属拓客物料",
+        "title": {
+          "full": "模块二：智能推广中心与获客工具",
+          "short": "智能推广中心"
+        },
+        "summary": {
+          "full": "推广中心提供专属推广海报、动态活码链接与文案素材库，合伙人可一键保存分享至微信朋友圈、社群或自媒体，实现高效裂变拓客。",
+          "short": "专属海报与活码工具赋能社交化裂变拓客"
+        },
+        "items": [
+          { "id": "p-1", "label": "专属推广海报", "detail": { "full": "自动合成合伙人专属二维码，支持多套高转化海报模版切换", "short": "多套海报模版" }, "required": true, "priority": "high" },
+          { "id": "p-2", "label": "动态活码短链", "detail": { "full": "自带合伙人唯一渠道识别参数，防止流量流失与跨渠道窜单", "short": "唯一渠道追踪" }, "required": true, "priority": "high" },
+          { "id": "p-3", "label": "数据实时回流", "detail": { "full": "扫码量、访问人次、注册转化实时统计与可视化呈现", "short": "实时推广效果" }, "required": true, "priority": "high" }
+        ],
+        "media": [
+          { "src": "assets/user-media/03-partner-promotion.png", "kind": "image", "type": "image/png", "alt": "合伙人智能推广中心界面" }
+        ]
+      }
+    },
+    {
+      "id": "page-5",
+      "presentation": {
+        "pageIntent": "feature",
+        "coreMessage": "精准客户生命周期管理，归属关系永久锁定与全流程跟进",
+        "title": {
+          "full": "模块三：客户归属与生命周期管理",
+          "short": "客户资产沉淀"
+        },
+        "summary": {
+          "full": "客户通过合伙人渠道进入后即刻锁定归属，合伙人可随时查看客户状态、付费意向、订单转化与续费记录，沉淀私域客户数字资产。",
+          "short": "自动锁客归属与多维度客户画像跟进"
+        },
+        "items": [
+          { "id": "c-1", "label": "自动锁客绑定", "detail": { "full": "新客户首次通过推广码注册，系统自动建立合伙人强关联归属", "short": "首次触达强锁定" }, "required": true, "priority": "high" },
+          { "id": "c-2", "label": "分层状态跟进", "detail": { "full": "精准区分潜客、已试用、已签约及续费状态，提供靶向转化指引", "short": "客户分层清晰" }, "required": true, "priority": "high" },
+          { "id": "c-3", "label": "流转隐私保护", "detail": { "full": "客户敏感信息合规脱敏保护，在保证业务推进的同时守住隐私红线", "short": "合规脱敏防护" }, "required": true, "priority": "high" }
+        ],
+        "media": [
+          { "src": "assets/user-media/04-partner-customers.png", "kind": "image", "type": "image/png", "alt": "客户管理与归属界面" }
+        ]
+      }
+    },
+    {
+      "id": "page-6",
+      "presentation": {
+        "pageIntent": "feature",
+        "coreMessage": "规则清晰透明、结算精准对账，保障合伙人每一分收益按时到账",
+        "title": {
+          "full": "模块四：佣金结算机制与提现流程",
+          "short": "佣金结算提现"
+        },
+        "summary": {
+          "full": "系统自动核算客户成单佣金，提供详细的分佣流水账单、已结算/待结算金额统计，并支持在线发起提现与银行卡快速到账。",
+          "short": "实时分佣流水与透明线上提现对账"
+        },
+        "items": [
+          { "id": "m-1", "label": "自动实时核算", "detail": { "full": "客户支付成功后系统自动按对应分销比例生成待结算收益", "short": "成单即时计佣" }, "required": true, "priority": "high" },
+          { "id": "m-2", "label": "透明对账明细", "detail": { "full": "支持按订单号、客户名称、成单金额与佣金比例全明细追溯", "short": "全流水可回溯" }, "required": true, "priority": "high" },
+          { "id": "m-3", "label": "安全便捷提现", "detail": { "full": "支持绑定银行账户，后台风控核验后T+1快速到账并提供税务合规凭据", "short": "便捷到账保障" }, "required": true, "priority": "high" }
+        ],
+        "media": [
+          { "src": "assets/user-media/05-partner-commission.png", "kind": "image", "type": "image/png", "alt": "佣金收益与结算中心界面" }
+        ]
+      }
+    },
+    {
+      "id": "page-7",
+      "presentation": {
+        "pageIntent": "process",
+        "coreMessage": "标准化新合伙人五步成长路径，从首单破冰到规模化变现",
+        "title": {
+          "full": "新合伙人实战落地五步走",
+          "short": "五步成长路径"
+        },
+        "summary": {
+          "full": "遵循标准化的展业指引，帮助新加入的合伙人在 7 天内完成系统上手、物料布设与客户首单转化，打造可持续的分销被动收入通道。",
+          "short": "系统化实战操作指南打造增长闭环"
+        },
+        "items": [
+          { "id": "step-1", "label": "第1步：完善档案", "detail": { "full": "登录系统完成手机与收款账户绑定", "short": "信息补全与认证" }, "required": true, "priority": "high" },
+          { "id": "step-2", "label": "第2步：获取物料", "detail": { "full": "前往推广中心下载定制海报与专属短链", "short": "下载专属获客码" }, "required": true, "priority": "high" },
+          { "id": "step-3", "label": "第3步：定向传播", "detail": { "full": "在朋友圈、行业群或老客户渠道精准触达", "short": "私域矩阵分发" }, "required": true, "priority": "high" },
+          { "id": "step-4", "label": "第4步：客户跟进", "detail": { "full": "在客户列表中查看意向线索并协同促成", "short": "协同跟进转化" }, "required": true, "priority": "high" },
+          { "id": "step-5", "label": "第5步：佣金提现", "detail": { "full": "成单后在结算中心查看流水并提现到账", "short": "收益稳健变现" }, "required": true, "priority": "high" }
+        ]
+      }
+    },
+    {
+      "id": "page-8",
+      "presentation": {
+        "pageIntent": "closing",
+        "coreMessage": "携手立理生态，共建共享数字化分销增长红利",
+        "title": {
+          "full": "聚力共赢·开启合伙人财富新篇章",
+          "short": "携手共赢未来"
+        },
+        "summary": {
+          "full": "立理团队将全程提供专业产品支持、营销素材赋能与专属顾问护航，让每位合伙人的资源价值实现最大化变现。",
+          "short": "全面赋能共创长期可持续商业价值"
+        },
+        "items": [
+          { "id": "v-1", "label": "技术底座支撑", "detail": { "full": "99.9% 稳定系统运行保障，数据加密隔离", "short": "可靠技术保障" }, "value": 99.9, "displayValue": "99.9%", "unit": "稳定性", "required": true, "priority": "high" },
+          { "id": "v-2", "label": "专属运营护航", "detail": { "full": "1对1 运营顾问提供全程成交与拓客方案指导", "short": "全程专家顾问" }, "value": 1, "displayValue": "1v1", "unit": "专属服务", "required": true, "priority": "high" },
+          { "id": "v-3", "label": "成长激励体系", "detail": { "full": "阶梯佣金奖励与季度销冠专项津贴支持", "short": "丰厚激励回馈" }, "value": 30, "displayValue": "30%+", "unit": "综合激励", "required": true, "priority": "high" }
+        ]
+      }
+    }
+  ]
+}

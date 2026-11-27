@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125084912419-b22c93e4",
+  "goalPath": "/Users/chidaoyinhe/Documents/工作文件/立理合伙人分销系统/output/partner-training/goal.json",
+  "startedAt": "2026-11-25T08:49:12.421Z",
+  "updatedAt": "2026-11-25T08:49:12.870Z",
+  "totalDurationMs": 449,
+  "totalStageCount": 1,
+  "failureCount": 0,
+  "retryCount": 0,
+  "stages": {
+    "render": {
+      "count": 1,
+      "successCount": 1,
+      "failureCount": 0,
+      "retryCount": 0,
+      "durationMs": 449,
+      "lastStatus": "passed",
+      "lastFailureCategory": null,
+      "lastFailureReason": null,
+      "metrics": {
+        "logicalPageCount": 8,
+        "renderedSlideCount": 8
+      }
+    }
+  },
+  "failures": []
+}
