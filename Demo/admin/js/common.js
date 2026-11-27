@@ -1226,6 +1226,38 @@ function confirmOrgApprove(reqId) {
   if (!p) { toast('归属合伙人不存在，无法生成订单'); return; }
   const rate = parseFloat(document.getElementById('org-review-rate').value);
   if (isNaN(rate) || rate < 0 || rate > 100) { toast('请填写 0~100 之间的核定分成比例'); return; }
+  const pool = round2(r.amount * rate / 100);
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-mask show" id="modal-org-approve-confirm" onclick="if(event.target===this)closeModal('modal-org-approve-confirm')">
+      <div class="modal-dialog" style="width:460px;">
+        <div class="modal-dialog-header">
+          <h3>确认通过 · ${esc(r.org)}</h3>
+          <button class="btn-ghost" style="padding:4px;" onclick="closeModal('modal-org-approve-confirm')">✕</button>
+        </div>
+        <div class="modal-dialog-body">
+          <div style="display:grid; gap:10px; font-size:13px;">
+            <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted-foreground);">申请单号</span><span class="code-badge">${esc(r.id)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted-foreground);">合同编号</span><span class="code-badge">${esc(r.contract_no)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted-foreground);">归属合伙人</span><span>${esc(p.name)}（${esc(p.phone)}）</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted-foreground);">合同金额</span><span class="num">¥${formatNum(r.amount)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted-foreground);">核定分成比例</span><span class="num">${rate}%</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:10px;"><span style="color:var(--muted-foreground);">预计总佣金</span><strong class="num" style="font-size:18px; color:#15803D;">¥${fmtC(pool)}</strong></div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:var(--muted-foreground);">确认后将生成正式机构订单并实时同步合伙人端，核定比例不可再修改。</div>
+        </div>
+        <div class="modal-dialog-footer">
+          <button class="btn btn-outline" onclick="closeModal('modal-org-approve-confirm')">取消</button>
+          <button class="btn btn-primary" onclick="executeOrgApprove('${r.id}', ${rate})">确认通过并生成订单</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function executeOrgApprove(reqId, rate) {
+  const r = ORG_REQUESTS.find(x => x.id === reqId); if (!r) return;
+  const p = PARTNERS.find(x => x.id === r.partner_id);
+  if (!p) { toast('归属合伙人不存在，无法生成订单'); return; }
+  closeModal('modal-org-approve-confirm');
   const now = nowTime();
   const orderId = 'ORG-' + r.start.replace(/-/g, '') + '-' + String(allOrgOrders().length + 1).padStart(3, '0');
   const pool = round2(r.amount * rate / 100);
