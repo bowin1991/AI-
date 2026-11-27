@@ -197,7 +197,7 @@
       global.__promoPosterRefCode = code;
       imgEl.src = dataUrl;
     };
-    bg.src = 'assets/poster-bg.jpg?v=2';
+    bg.src = 'assets/poster-bg.jpg?v=3';
   }
 
   global.renderPromoPoster = renderPromoPoster;
