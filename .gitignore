@@ -1,0 +1,8 @@
+.DS_Store
+*/.DS_Store
+*~
+.~*
+*.bak
+.preview-server.json
+.trae-html-share-packages/
+output/*-2026*/
