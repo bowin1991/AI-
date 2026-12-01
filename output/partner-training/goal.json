@@ -2,7 +2,7 @@
   "title": "立理合伙人分销业务赋能与实操指南",
   "goal": "立理合伙人系统实操与拓客赋能培训指南",
   "themePack": "theme11",
-  "pageCount": 12,
+  "pageCount": 14,
   "slides": [
     {
       "layout": "theme11_page005",
@@ -36,9 +36,11 @@
         ],
         "ixNo": "02",
         "ixLabel": "AGENDA",
-        "headingHtml": "今天重点讲透<b>五大核心模块</b>",
-        "lead": "全流程实操指南 · 搞懂分佣、锁客与对账结算",
-        "lede": "从入驻推广到对账结算，讲透合伙人全周期实操关键动作",
+        "showKicker": false,
+        "showLede": false,
+        "headingHtml": "目录",
+        "lead": "",
+        "lede": "",
         "parts": [
           {
             "t": "快速入驻与资料核对",
@@ -111,6 +113,96 @@
       }
     },
     {
+      "layout": "theme11_page016",
+      "props": {
+        "surface": "paper",
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "入驻申请",
+        "railText": "Apply — 申请入口",
+        "navItems": [
+          "申请入口"
+        ],
+        "ixNo": "04",
+        "ixLabel": "Apply",
+        "kickerNo": "01",
+        "kickerEn": "Apply Now",
+        "headingHtml": "立即入驻：<b>扫码或访问官网填写申请</b>",
+        "bodyText": "访问 fx-s1.liliai.cn 或微信扫码，点击「立即申请」按右侧表单填报即可。",
+        "ghostMark": "02",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "合伙人申请与登录统一入口",
+        "images": [
+          {
+            "src": "assets/user-media/partner-apply-guide.png"
+          }
+        ],
+        "stats": [
+          {
+            "sv": "入口网址",
+            "sl": "fx-s1.liliai.cn"
+          },
+          {
+            "sv": "填写信息",
+            "sl": "姓名单位手机与密码"
+          },
+          {
+            "sv": "同址登录",
+            "sl": "提交后同入口查审核"
+          }
+        ],
+        "statCount": 3
+      }
+    },
+    {
+      "layout": "theme11_page032",
+      "props": {
+        "surface": "ink",
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "分佣比例",
+        "railText": "Commission — 首单与续单",
+        "navItems": [
+          "分佣比例"
+        ],
+        "ixNo": "05",
+        "ixLabel": "Rates",
+        "lead": "First vs. Renewal.",
+        "headingHtml": "分佣比例与口径：<b>首单 30% · 续单 10%</b>",
+        "lede": "",
+        "leftTag": "首单分成 · First Order",
+        "rightTag": "续单分成 · Renewal",
+        "beforeValue": "30%",
+        "afterValue": "10%",
+        "leftCaption": "同一客户在立理 S1 平台上的第 1 笔成功付费订单（个人/机构首笔均适用）。",
+        "rightCaption": "该客户第 2 笔起的复购、续费与升级补差（加油包除外）。",
+        "deltaValue": "同口径",
+        "deltaLabel": "个人 = 机构",
+        "emphasis": true,
+        "emphasisSide": "left",
+        "showSubStats": true,
+        "subStatCount": 3,
+        "subs": [
+          {
+            "v": "个人 = 机构",
+            "l": "个人单与机构单同套分佣标准"
+          },
+          {
+            "v": "升级补差",
+            "l": "实付差价按续单 10% 计佣"
+          },
+          {
+            "v": "除外说明",
+            "l": "纯积分增值加油包不计佣"
+          }
+        ],
+        "ghostMark": "30/10",
+        "metaLeft": "立理合伙人实操手册",
+        "noteText": "破冰拿首单30%，复购享续单10%"
+      }
+    },
+    {
       "layout": "theme11_page057",
       "props": {
         "wordmarkLabel": "立理合伙人",
@@ -119,7 +211,7 @@
         "navItems": [
           "分销标的"
         ],
-        "ixNo": "04",
+        "ixNo": "06",
         "ixLabel": "PACKAGES",
         "eyebrowNo": "02",
         "eyebrowEn": "Packages & Rules",
@@ -186,7 +278,7 @@
         "navItems": [
           "推广中心"
         ],
-        "ixNo": "05",
+        "ixNo": "07",
         "ixLabel": "Promotion",
         "kickerNo": "03",
         "kickerEn": "Promotion Tools",
@@ -229,7 +321,7 @@
         "navItems": [
           "归属流程"
         ],
-        "ixNo": "06",
+        "ixNo": "08",
         "ixLabel": "Flow",
         "kickerNo": "04",
         "kickerEn": "Attribution Flow",
@@ -273,7 +365,7 @@
         "navItems": [
           "归属实战"
         ],
-        "ixNo": "07",
+        "ixNo": "09",
         "ixLabel": "RULES",
         "eyebrowNo": "04",
         "eyebrowEn": "Attribution & Pitfalls",
@@ -332,7 +424,7 @@
         "navItems": [
           "我的客户"
         ],
-        "ixNo": "08",
+        "ixNo": "10",
         "ixLabel": "Customers",
         "kickerNo": "05",
         "kickerEn": "Customer Retention",
@@ -375,7 +467,7 @@
         "navItems": [
           "个人订单"
         ],
-        "ixNo": "09",
+        "ixNo": "11",
         "ixLabel": "Personal",
         "kickerNo": "06",
         "kickerEn": "Personal Orders",
@@ -418,7 +510,7 @@
         "navItems": [
           "机构订单"
         ],
-        "ixNo": "10",
+        "ixNo": "12",
         "ixLabel": "Enterprise",
         "kickerNo": "07",
         "kickerEn": "Enterprise Orders",
@@ -461,7 +553,7 @@
         "navItems": [
           "结算明细"
         ],
-        "ixNo": "11",
+        "ixNo": "13",
         "ixLabel": "Settlement",
         "kickerNo": "08",
         "kickerEn": "Settlement Ledger",
@@ -504,7 +596,7 @@
         "navItems": [
           "常见答疑"
         ],
-        "ixNo": "12",
+        "ixNo": "14",
         "ixLabel": "FAQ",
         "lead": "Quick Reference.",
         "headingHtml": "合伙人常见问题解答：<b>实操核心 5 问</b>",
