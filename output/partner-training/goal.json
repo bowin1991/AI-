@@ -2,38 +2,38 @@
   "title": "立理合伙人分销业务赋能与实操指南",
   "goal": "立理合伙人系统实操与拓客赋能培训指南",
   "themePack": "theme11",
-  "pageCount": 11,
+  "pageCount": 12,
   "slides": [
     {
       "layout": "theme11_page005",
       "props": {
-        "deckLabel": "立理分销业务",
-        "headlineHtml": "立理合伙人分销业务<b>实操与赋能培训</b>",
-        "subHtml": "准入认证 · 智能推广 · 客户锁客 · 佣金结算",
-        "lede": "立理合伙人体系化实操赋能指南",
-        "wordmarkLabel": "立理科技",
-        "wordmarkSub": "培训手册",
-        "stats": [
-          {
-            "v": "3大阶段",
-            "l": "全链路业务"
-          },
-          {
-            "v": "100%",
-            "l": "自动锁客"
-          },
-          {
-            "v": "T+1",
-            "l": "结算到账"
-          }
-        ]
+        "wordmarkLabel": "立理 S1",
+        "wordmarkSub": "合伙人分销系统",
+        "deckLabel": "立理合伙人",
+        "railText": "立理 S1 · 合伙人分销系统",
+        "headlineHtml": "立理 S1 合伙人分销业务<b>实操与赋能指南</b>",
+        "subHtml": "全流程展业赋能与系统实操指南",
+        "lede": "",
+        "statusText": "",
+        "ghostMark": "",
+        "showNav": false,
+        "showKicker": false,
+        "showGhostMark": false,
+        "showStats": false,
+        "trustedLabel": "",
+        "marks": [],
+        "pageRange": ""
       }
     },
     {
       "layout": "theme11_page007",
       "props": {
-        "wordmarkLabel": "立理科技",
+        "wordmarkLabel": "立理合伙人",
         "wordmarkSub": "培训议程",
+        "railText": "Agenda — 培训议程",
+        "navItems": [
+          "培训议程"
+        ],
         "ixNo": "02",
         "ixLabel": "AGENDA",
         "headingHtml": "今天重点讲透<b>五大核心模块</b>",
@@ -41,12 +41,12 @@
         "lede": "从入驻推广到对账结算，讲透合伙人全周期实操关键动作",
         "parts": [
           {
-            "t": "分佣套餐与计佣规则",
-            "en": "Packages & Rules"
-          },
-          {
             "t": "快速入驻与资料核对",
             "en": "Quick Onboarding"
+          },
+          {
+            "t": "分佣套餐与计佣规则",
+            "en": "Packages & Rules"
           },
           {
             "t": "推广获客与归属规则",
@@ -63,19 +63,67 @@
         ],
         "partCount": 5,
         "emphasis": false,
-        "metaLeft": "立理合伙人分销实操培训",
+        "metaLeft": "立理合伙人实操手册",
         "metaMid": "业务全流程实操指南"
+      }
+    },
+    {
+      "layout": "theme11_page016",
+      "props": {
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "入驻与登录",
+        "railText": "Onboarding — 快速开局",
+        "navItems": [
+          "入驻登录"
+        ],
+        "ixNo": "03",
+        "ixLabel": "Login",
+        "kickerNo": "01",
+        "kickerEn": "Quick Onboarding",
+        "headingHtml": "快速开局：<b>申请入驻、登录与核对比例</b>",
+        "bodyText": "极简提交入驻申请，支持双模登录，过审后在我的资料核对推荐码与比例。",
+        "ghostMark": "01",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "快速入驻、登录与比例核对",
+        "images": [
+          {
+            "src": "assets/user-media/01-login.png"
+          }
+        ],
+        "stats": [
+          {
+            "sv": "极简申请",
+            "sl": "姓名单位手机提交即审"
+          },
+          {
+            "sv": "双模登录",
+            "sl": "密码或短信验证随时查"
+          },
+          {
+            "sv": "比例核对",
+            "sl": "进入我的资料查生效比例"
+          }
+        ],
+        "statCount": 3
       }
     },
     {
       "layout": "theme11_page057",
       "props": {
-        "wordmarkLabel": "立理科技",
+        "wordmarkLabel": "立理合伙人",
         "wordmarkSub": "分销标的",
-        "ixNo": "03",
+        "railText": "Packages — 分销标的",
+        "navItems": [
+          "分销标的"
+        ],
+        "ixNo": "04",
         "ixLabel": "PACKAGES",
-        "eyebrowNo": "01",
+        "eyebrowNo": "02",
         "eyebrowEn": "Packages & Rules",
+        "showGhostMark": false,
         "headingHtml": "两条业务线，<b>覆盖 C 端个人与 B 端机构</b>",
         "noteHtml": "6个个人套餐均参与分佣<br>升级补差按实付差价计佣",
         "rowCount": 5,
@@ -125,48 +173,31 @@
           }
         ],
         "footNote": "收益公式：推广币 = 实际支付金额 × 适用比例；首笔付费按首购，复购升级按续购。",
-        "metaLeft": "立理合伙人培训手册",
+        "metaLeft": "立理合伙人实操手册",
         "metaMid": "分销标的与收益公式"
       }
     },
     {
       "layout": "theme11_page016",
       "props": {
-        "wordmarkLabel": "基础准备",
-        "wordmarkSub": "1分钟速览",
-        "headingHtml": "快速开局：<b>申请入驻、登录与核对比例</b>",
-        "bodyText": "极简提交入驻申请，支持双模登录，过审后在我的资料核对推荐码与比例。",
-        "ghostMark": "02",
-        "images": [
-          {
-            "src": "assets/user-media/01-login.png"
-          }
-        ],
-        "stats": [
-          {
-            "sv": "极简申请",
-            "sl": "姓名单位手机提交即审"
-          },
-          {
-            "sv": "双模登录",
-            "sl": "密码或短信验证随时查"
-          },
-          {
-            "sv": "比例核对",
-            "sl": "进入我的资料查生效比例"
-          }
-        ],
-        "statCount": 3
-      }
-    },
-    {
-      "layout": "theme11_page016",
-      "props": {
-        "wordmarkLabel": "获客实操",
+        "wordmarkLabel": "立理合伙人",
         "wordmarkSub": "获客三件套",
+        "railText": "Promotion — 推广中心",
+        "navItems": [
+          "推广中心"
+        ],
+        "ixNo": "05",
+        "ixLabel": "Promotion",
+        "kickerNo": "03",
+        "kickerEn": "Promotion Tools",
         "headingHtml": "推广中心：<b>专属推荐码、短链与官方海报</b>",
         "bodyText": "4位推荐码首填送2000积分做钩子；微信用专属短链；一键生成专属海报。",
         "ghostMark": "03",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "推荐码、短链与官方推广海报",
         "images": [
           {
             "src": "assets/user-media/04-promotion.png"
@@ -192,41 +223,127 @@
     {
       "layout": "theme11_page016",
       "props": {
-        "wordmarkLabel": "核心规则",
+        "wordmarkLabel": "立理合伙人",
         "wordmarkSub": "归属判定",
-        "headingHtml": "客户绑定与订单归属：<b>推荐码具有最高优先权</b>",
-        "bodyText": "新客7天内下单自动带码；老用户点链接无绑定，务必提醒结算页手动填码！",
+        "railText": "Attribution — 归属流程",
+        "navItems": [
+          "归属流程"
+        ],
+        "ixNo": "06",
+        "ixLabel": "Flow",
+        "kickerNo": "04",
+        "kickerEn": "Attribution Flow",
+        "headingHtml": "客户绑定与订单归属：<b>一张图看懂判定流程</b>",
+        "bodyText": "客户关系可重叠，订单业绩唯一归属。下单按两级顺序自动判定，付款即锁定。",
         "ghostMark": "04",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "核心实战 · 订单归属判定",
         "images": [
           {
-            "src": "assets/user-media/04-partner-customers.png"
+            "src": "assets/user-media/order-attribution-flow.png"
           }
         ],
         "stats": [
           {
-            "sv": "推荐码优先",
+            "sv": "填码优先",
             "sl": "支付前填谁的码订单归谁"
           },
           {
-            "sv": "7天保护期",
-            "sl": "链接注册新客7天自动带码"
+            "sv": "7天带码",
+            "sl": "新客链接注册7天自动带"
           },
           {
-            "sv": "老用户避坑",
-            "sl": "已注册老客必须手动填码"
+            "sv": "锁归属",
+            "sl": "付款即锁不可补填或更改"
           }
         ],
         "statCount": 3
       }
     },
     {
+      "layout": "theme11_page057",
+      "props": {
+        "surface": "paper",
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "实战避坑",
+        "railText": "Attribution — 归属避坑",
+        "navItems": [
+          "归属实战"
+        ],
+        "ixNo": "07",
+        "ixLabel": "RULES",
+        "eyebrowNo": "04",
+        "eyebrowEn": "Attribution & Pitfalls",
+        "showGhostMark": false,
+        "headingHtml": "实战防跑单：<b>4大核心规则与高频避坑指南</b>",
+        "noteHtml": "新客看7天保护期<br>老客务必催手动填码",
+        "rowCount": 4,
+        "emphasis": false,
+        "cols": [
+          "规则 / 场景",
+          "触发条件",
+          "系统归属结果",
+          "合伙人实操动作"
+        ],
+        "rows": [
+          {
+            "mn": "客户入库条件",
+            "me": "ENTRY · 双通道留存",
+            "cad": "链接首次注册或填码付费",
+            "dl": "长期留存列表，不因他单移除",
+            "mb": "持续跟进维护客情"
+          },
+          {
+            "mn": "保护期与优先级",
+            "me": "PRIORITY · 填码优先",
+            "cad": "新客7天自动带与手动填码",
+            "dl": "付前填谁的推荐码，订单归属谁",
+            "mb": "7天内防截单，超期必催码"
+          },
+          {
+            "mn": "⚠️ 老用户点链接避坑",
+            "me": "WARNING · 高频踩坑",
+            "cad": "已注册S1老客点新链接",
+            "dl": "不建立新绑定，无7天自动填码",
+            "mb": "结算页填码(送2000积分)"
+          },
+          {
+            "mn": "机构大单单独报备",
+            "me": "ENTERPRISE · 合同申报",
+            "cad": "高校 / 实验室等机构大单",
+            "dl": "不走推荐码，与个人单独立核算",
+            "mb": "系统录入机构单并上传合同"
+          }
+        ],
+        "footNote": "实战口诀：抓新客推链接海报锁7天；遇老客或超期复购，务必提醒「结算页手动填码拿2000积分」！",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "归属规则深度拆解与避坑"
+      }
+    },
+    {
       "layout": "theme11_page016",
       "props": {
-        "wordmarkLabel": "客户运营",
-        "wordmarkSub": "抓续费技巧",
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "客户运营",
+        "railText": "Customers — 我的客户",
+        "navItems": [
+          "我的客户"
+        ],
+        "ixNo": "08",
+        "ixLabel": "Customers",
+        "kickerNo": "05",
+        "kickerEn": "Customer Retention",
         "headingHtml": "我的客户：<b>到期升序排序与私密跟进备注</b>",
         "bodyText": "列表默认按到期时间升序排序，快到期客户排前面优先跟进促续费；添加备注仅自己可见。",
         "ghostMark": "05",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "客户到期跟进与私密备注",
         "images": [
           {
             "src": "assets/user-media/05-customers.png"
@@ -252,11 +369,24 @@
     {
       "layout": "theme11_page016",
       "props": {
-        "wordmarkLabel": "个人订单",
-        "wordmarkSub": "解冻与抵扣",
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "个人订单",
+        "railText": "Orders — 个人订单",
+        "navItems": [
+          "个人订单"
+        ],
+        "ixNo": "09",
+        "ixLabel": "Personal",
+        "kickerNo": "06",
+        "kickerEn": "Personal Orders",
         "headingHtml": "个人订单：<b>推广币解冻周期与退款待抵扣</b>",
         "bodyText": "按到期时间升序抓续费；月卡满月解冻，年卡12期解冻；退款冲抵待抵扣。",
         "ghostMark": "06",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "推广币解冻周期与退款抵扣",
         "images": [
           {
             "src": "assets/user-media/06-commission-personal.png"
@@ -282,11 +412,24 @@
     {
       "layout": "theme11_page016",
       "props": {
-        "wordmarkLabel": "机构大单",
-        "wordmarkSub": "B端申报",
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "机构大单",
+        "railText": "Enterprise — 机构订单",
+        "navItems": [
+          "机构订单"
+        ],
+        "ixNo": "10",
+        "ixLabel": "Enterprise",
+        "kickerNo": "07",
+        "kickerEn": "Enterprise Orders",
         "headingHtml": "机构订单：<b>独立核算，随公对公回款释放收益</b>",
         "bodyText": "不走推荐码无7天限制，线上点录入上传合同关键页，审核通过随回款释放。",
         "ghostMark": "07",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "机构大单线上申报与回款释放",
         "images": [
           {
             "src": "assets/user-media/07-commission-org.png"
@@ -312,11 +455,24 @@
     {
       "layout": "theme11_page016",
       "props": {
-        "wordmarkLabel": "对账结算",
-        "wordmarkSub": "资金核销",
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "对账结算",
+        "railText": "Settlement — 结算明细",
+        "navItems": [
+          "结算明细"
+        ],
+        "ixNo": "11",
+        "ixLabel": "Settlement",
+        "kickerNo": "08",
+        "kickerEn": "Settlement Ledger",
         "headingHtml": "结算明细：<b>按约定周期核销与透明资金对账</b>",
         "bodyText": "按约定周期核销结算，机构单随回款核销，详细记录结算批次与抵扣明细。",
         "ghostMark": "08",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "按约定周期核销与透明对账",
         "images": [
           {
             "src": "assets/user-media/08-commission-settle.png"
@@ -342,10 +498,21 @@
     {
       "layout": "theme11_page043",
       "props": {
-        "wordmarkLabel": "实操速查",
+        "wordmarkLabel": "立理合伙人",
         "wordmarkSub": "高频答疑",
+        "railText": "FAQ — 常见问题",
+        "navItems": [
+          "常见答疑"
+        ],
+        "ixNo": "12",
+        "ixLabel": "FAQ",
+        "lead": "Quick Reference.",
         "headingHtml": "合伙人常见问题解答：<b>实操核心 5 问</b>",
         "lede": "严格遵守归属规则与服务指引，避免跑单与纠纷",
+        "qHead": "常见疑问",
+        "aHead": "规则与实操解答",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "实操核心 5 问速查",
         "qa": [
           {
             "q": "超7天再下单算谁的",
