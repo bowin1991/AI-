@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "runId": "20261201034043158-3c9f5242",
+  "runId": "20261201072336336-cfdf99cc",
   "goalPath": "/Users/stringle-004/Documents/立理AI工作/合伙人分销系统/output/partner-training/goal.json",
-  "startedAt": "2026-12-01T03:40:43.162Z",
-  "updatedAt": "2026-12-01T03:40:43.785Z",
-  "totalDurationMs": 623,
+  "startedAt": "2026-12-01T07:23:36.340Z",
+  "updatedAt": "2026-12-01T07:23:36.875Z",
+  "totalDurationMs": 535,
   "totalStageCount": 1,
   "failureCount": 0,
   "retryCount": 0,
@@ -14,13 +14,13 @@
       "successCount": 1,
       "failureCount": 0,
       "retryCount": 0,
-      "durationMs": 623,
+      "durationMs": 535,
       "lastStatus": "passed",
       "lastFailureCategory": null,
       "lastFailureReason": null,
       "metrics": {
-        "logicalPageCount": 14,
-        "renderedSlideCount": 14
+        "logicalPageCount": 11,
+        "renderedSlideCount": 11
       }
     }
   },

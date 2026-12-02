@@ -2,7 +2,7 @@
   "title": "立理合伙人分销业务赋能与实操指南",
   "goal": "立理合伙人系统实操与拓客赋能培训指南",
   "themePack": "theme11",
-  "pageCount": 14,
+  "pageCount": 11,
   "slides": [
     {
       "layout": "theme11_page005",
@@ -43,7 +43,7 @@
         "lede": "",
         "parts": [
           {
-            "t": "快速入驻与资料核对",
+            "t": "快速入驻与账号登录",
             "en": "Quick Onboarding"
           },
           {
@@ -55,12 +55,12 @@
             "en": "Attribution & Tools"
           },
           {
-            "t": "客户资产与续费经营",
-            "en": "Customer Retention"
+            "t": "客户经营与机构录入",
+            "en": "Customers & Org Orders"
           },
           {
-            "t": "我的订单与对账结算",
-            "en": "Orders & Settlement"
+            "t": "实操核心高频答疑",
+            "en": "FAQ & Quick Reference"
           }
         ],
         "partCount": 5,
@@ -82,14 +82,14 @@
         "ixLabel": "Login",
         "kickerNo": "01",
         "kickerEn": "Quick Onboarding",
-        "headingHtml": "快速开局：<b>申请入驻、登录与核对比例</b>",
-        "bodyText": "极简提交入驻申请，支持双模登录，过审后在我的资料核对推荐码与比例。",
+        "headingHtml": "快速开局：<b>申请入驻与账号登录</b>",
+        "bodyText": "极简提交入驻申请，支持密码或短信登录，过审后即可进入工作台。",
         "ghostMark": "01",
         "showCaption": false,
         "capTag": "",
         "capText": "",
         "metaLeft": "立理合伙人实操手册",
-        "metaMid": "快速入驻、登录与比例核对",
+        "metaMid": "快速入驻与统一登录",
         "images": [
           {
             "src": "assets/user-media/01-login.png"
@@ -97,16 +97,16 @@
         ],
         "stats": [
           {
-            "sv": "极简申请",
-            "sl": "姓名单位手机提交即审"
+            "sv": "1. 申请",
+            "sl": "姓名单位手机极简提交"
           },
           {
-            "sv": "双模登录",
+            "sv": "2. 登录",
             "sl": "密码或短信验证随时查"
           },
           {
-            "sv": "比例核对",
-            "sl": "进入我的资料查生效比例"
+            "sv": "3. 展业",
+            "sl": "过审后直达推广中心"
           }
         ],
         "statCount": 3
@@ -118,155 +118,145 @@
         "surface": "paper",
         "wordmarkLabel": "立理合伙人",
         "wordmarkSub": "入驻申请",
-        "railText": "Apply — 申请入口",
+        "railText": "Apply — 填写申请",
         "navItems": [
-          "申请入口"
+          "入驻申请"
         ],
         "ixNo": "04",
         "ixLabel": "Apply",
         "kickerNo": "01",
-        "kickerEn": "Apply Now",
-        "headingHtml": "立即入驻：<b>扫码或访问官网填写申请</b>",
-        "bodyText": "访问 fx-s1.liliai.cn 或微信扫码，点击「立即申请」按右侧表单填报即可。",
+        "kickerEn": "Application Form",
+        "headingHtml": "入驻申请：<b>点击「立即申请」填写资料</b>",
+        "bodyText": "填写真实姓名、所属单位、手机号与密码即可提交，同一手机号仅限一次。",
         "ghostMark": "02",
         "showCaption": false,
         "capTag": "",
         "capText": "",
         "metaLeft": "立理合伙人实操手册",
-        "metaMid": "合伙人申请与登录统一入口",
+        "metaMid": "入驻申请表单填写指引",
         "images": [
           {
-            "src": "assets/user-media/partner-apply-guide.png"
+            "src": "assets/user-media/partner-apply-form.png"
           }
         ],
         "stats": [
           {
-            "sv": "入口网址",
-            "sl": "fx-s1.liliai.cn"
-          },
-          {
-            "sv": "填写信息",
+            "sv": "1. 必填",
             "sl": "姓名单位手机与密码"
           },
           {
-            "sv": "同址登录",
-            "sl": "提交后同入口查审核"
+            "sv": "2. 选填",
+            "sl": "微信号用于官方对接"
+          },
+          {
+            "sv": "3. 登录",
+            "sl": "提交后随时查审核进度"
           }
         ],
         "statCount": 3
       }
     },
     {
-      "layout": "theme11_page032",
+      "layout": "theme11_page011",
       "props": {
         "surface": "ink",
-        "wordmarkLabel": "立理合伙人",
-        "wordmarkSub": "分佣比例",
-        "railText": "Commission — 首单与续单",
-        "navItems": [
-          "分佣比例"
-        ],
-        "ixNo": "05",
-        "ixLabel": "Rates",
-        "lead": "First vs. Renewal.",
-        "headingHtml": "分佣比例与口径：<b>首单 30% · 续单 10%</b>",
-        "lede": "",
-        "leftTag": "首单分成 · First Order",
-        "rightTag": "续单分成 · Renewal",
-        "beforeValue": "30%",
-        "afterValue": "10%",
-        "leftCaption": "同一客户在立理 S1 平台上的第 1 笔成功付费订单（个人/机构首笔均适用）。",
-        "rightCaption": "该客户第 2 笔起的复购、续费与升级补差（加油包除外）。",
-        "deltaValue": "同口径",
-        "deltaLabel": "个人 = 机构",
-        "emphasis": true,
-        "emphasisSide": "left",
-        "showSubStats": true,
-        "subStatCount": 3,
-        "subs": [
-          {
-            "v": "个人 = 机构",
-            "l": "个人单与机构单同套分佣标准"
-          },
-          {
-            "v": "升级补差",
-            "l": "实付差价按续单 10% 计佣"
-          },
-          {
-            "v": "除外说明",
-            "l": "纯积分增值加油包不计佣"
-          }
-        ],
-        "ghostMark": "30/10",
-        "metaLeft": "立理合伙人实操手册",
-        "noteText": "破冰拿首单30%，复购享续单10%"
-      }
-    },
-    {
-      "layout": "theme11_page057",
-      "props": {
         "wordmarkLabel": "立理合伙人",
         "wordmarkSub": "分销标的",
         "railText": "Packages — 分销标的",
         "navItems": [
           "分销标的"
         ],
-        "ixNo": "06",
+        "navCurrent": 0,
+        "ixNo": "05",
         "ixLabel": "PACKAGES",
-        "eyebrowNo": "02",
-        "eyebrowEn": "Packages & Rules",
         "showGhostMark": false,
-        "headingHtml": "两条业务线，<b>覆盖 C 端个人与 B 端机构</b>",
-        "noteHtml": "6个个人套餐均参与分佣<br>升级补差按实付差价计佣",
-        "rowCount": 5,
-        "emphasis": true,
-        "emphasisIndex": 1,
-        "cols": [
-          "业务线 / 标的",
-          "覆盖套餐 / 版本",
-          "计佣与结算规则",
-          "定位与说明"
-        ],
-        "rows": [
+        "showSidePanel": true,
+        "stepCount": 3,
+        "emphasis": false,
+        "leadEn": "Packages & Commission.",
+        "headingHtml": "两条业务线，<br><b>覆盖 C 端与 B 端</b>",
+        "leadText": "推广币 = 实付金额 × 适用比例；首次用码下单为首单，往后购买均为续单。",
+        "panelTitle": "规则补充说明",
+        "panelTag": "NOTES",
+        "panelRows": [
           {
-            "mn": "个人 C 端月卡",
-            "me": "MONTHLY · 主力",
-            "cad": "Lite / Pro / Max",
-            "dl": "均参与分佣 · 线上即开",
-            "mb": "低门槛破冰单"
+            "k": "套餐升级补差",
+            "v": "按实付差价计佣"
           },
           {
-            "mn": "个人 C 端年卡",
-            "me": "ANNUAL · 主力",
-            "cad": "Lite / Pro / Max",
-            "dl": "均参与分佣 · 线上即开",
-            "mb": "高客单主力收益"
+            "k": "增值加油包",
+            "v": "纯积分除外不计佣"
           },
           {
-            "mn": "机构 B 端大单",
-            "me": "ENTERPRISE · 主力",
-            "cad": "5级体系（研究组至校级）",
-            "dl": "线下合同+公对公回款",
-            "mb": "系统内主动申报"
-          },
-          {
-            "mn": "套餐升级补差",
-            "me": "UPGRADE · 补充说明",
-            "cad": "低配升至高配补差",
-            "dl": "按实付差价计算分佣",
-            "mb": "差价同样计佣"
-          },
-          {
-            "mn": "增值加油包",
-            "me": "EXTRA PACK · 除外说明",
-            "cad": "纯积分充值补充包",
-            "dl": "特别说明：不参与分佣",
-            "mb": "纯积分除外标的"
+            "k": "首单赠积分",
+            "v": "首次用码赠 2000 积分"
           }
         ],
-        "footNote": "收益公式：推广币 = 实际支付金额 × 适用比例；首笔付费按首购，复购升级按续购。",
+        "steps": [
+          {
+            "fn": "01 — C 端破冰",
+            "t": "个人月卡",
+            "en": "Lite/Pro/Max",
+            "d": "线上自助下单，均参与分佣，低门槛助力新客破冰。"
+          },
+          {
+            "fn": "02 — C 端主力",
+            "t": "个人年卡",
+            "en": "Lite/Pro/Max",
+            "d": "线上自助下单，客单高、单笔收益丰厚，主力推荐。"
+          },
+          {
+            "fn": "03 — B 端大单",
+            "t": "机构大单",
+            "en": "5级机构体系",
+            "d": "线下合同+公对公回款，系统内主动录入申报。"
+          }
+        ],
         "metaLeft": "立理合伙人实操手册",
         "metaMid": "分销标的与收益公式"
+      }
+    },
+    {
+      "layout": "theme11_page016",
+      "props": {
+        "wordmarkLabel": "立理合伙人",
+        "wordmarkSub": "获客三件套",
+        "railText": "Promotion — 推广中心",
+        "navItems": [
+          "推广中心"
+        ],
+        "ixNo": "06",
+        "ixLabel": "Promotion",
+        "kickerNo": "03",
+        "kickerEn": "Promotion Tools",
+        "headingHtml": "推广中心：<b>专属推荐码、短链与官方海报</b>",
+        "bodyText": "4位推荐码首次下单赠2000积分；微信用专属短链；一键生成专属海报。",
+        "ghostMark": "03",
+        "showCaption": false,
+        "capTag": "",
+        "capText": "",
+        "metaLeft": "立理合伙人实操手册",
+        "metaMid": "推荐码、短链与官方推广海报",
+        "images": [
+          {
+            "src": "assets/user-media/04-promotion.png"
+          }
+        ],
+        "stats": [
+          {
+            "sv": "推荐码",
+            "sl": "首次用码下单赠2000积分"
+          },
+          {
+            "sv": "短链接",
+            "sl": "长期有效适合微信私聊社群"
+          },
+          {
+            "sv": "海报图",
+            "sl": "自动合成二维码一键发圈"
+          }
+        ],
+        "statCount": 3
       }
     },
     {
@@ -283,7 +273,7 @@
         "kickerNo": "03",
         "kickerEn": "Promotion Tools",
         "headingHtml": "推广中心：<b>专属推荐码、短链与官方海报</b>",
-        "bodyText": "4位推荐码首填送2000积分做钩子；微信用专属短链；一键生成专属海报。",
+        "bodyText": "4位推荐码首次下单赠2000积分；微信用专属短链；一键生成专属海报。",
         "ghostMark": "03",
         "showCaption": false,
         "capTag": "",
@@ -292,20 +282,20 @@
         "metaMid": "推荐码、短链与官方推广海报",
         "images": [
           {
-            "src": "assets/user-media/04-promotion.png"
+            "src": "assets/user-media/official-poster-preview.png"
           }
         ],
         "stats": [
           {
-            "sv": "4位推荐码",
-            "sl": "用户首填获赠2000积分"
+            "sv": "推荐码",
+            "sl": "首次用码下单赠2000积分"
           },
           {
-            "sv": "专属短链",
+            "sv": "短链接",
             "sl": "长期有效适合微信私聊社群"
           },
           {
-            "sv": "官方海报",
+            "sv": "海报图",
             "sl": "自动合成二维码一键发圈"
           }
         ],
@@ -326,7 +316,7 @@
         "kickerNo": "04",
         "kickerEn": "Attribution Flow",
         "headingHtml": "客户绑定与订单归属：<b>一张图看懂判定流程</b>",
-        "bodyText": "客户关系可重叠，订单业绩唯一归属。下单按两级顺序自动判定，付款即锁定。",
+        "bodyText": "通过注册会首次添加到我的客户列表，最终归属是一对一的，已支付订单填写推荐码为准。",
         "ghostMark": "04",
         "showCaption": false,
         "capTag": "",
@@ -340,79 +330,19 @@
         ],
         "stats": [
           {
-            "sv": "填码优先",
-            "sl": "支付前填谁的码订单归谁"
+            "sv": "首注册",
+            "sl": "通过注册首次加进我的客户"
           },
           {
-            "sv": "7天带码",
-            "sl": "新客链接注册7天自动带"
+            "sv": "一对一",
+            "sl": "订单最终归属是一对一的"
           },
           {
-            "sv": "锁归属",
-            "sl": "付款即锁不可补填或更改"
+            "sv": "按填码",
+            "sl": "已支付订单填写推荐码为准"
           }
         ],
         "statCount": 3
-      }
-    },
-    {
-      "layout": "theme11_page057",
-      "props": {
-        "surface": "paper",
-        "wordmarkLabel": "立理合伙人",
-        "wordmarkSub": "实战避坑",
-        "railText": "Attribution — 归属避坑",
-        "navItems": [
-          "归属实战"
-        ],
-        "ixNo": "09",
-        "ixLabel": "RULES",
-        "eyebrowNo": "04",
-        "eyebrowEn": "Attribution & Pitfalls",
-        "showGhostMark": false,
-        "headingHtml": "实战防跑单：<b>4大核心规则与高频避坑指南</b>",
-        "noteHtml": "新客看7天保护期<br>老客务必催手动填码",
-        "rowCount": 4,
-        "emphasis": false,
-        "cols": [
-          "规则 / 场景",
-          "触发条件",
-          "系统归属结果",
-          "合伙人实操动作"
-        ],
-        "rows": [
-          {
-            "mn": "客户入库条件",
-            "me": "ENTRY · 双通道留存",
-            "cad": "链接首次注册或填码付费",
-            "dl": "长期留存列表，不因他单移除",
-            "mb": "持续跟进维护客情"
-          },
-          {
-            "mn": "保护期与优先级",
-            "me": "PRIORITY · 填码优先",
-            "cad": "新客7天自动带与手动填码",
-            "dl": "付前填谁的推荐码，订单归属谁",
-            "mb": "7天内防截单，超期必催码"
-          },
-          {
-            "mn": "⚠️ 老用户点链接避坑",
-            "me": "WARNING · 高频踩坑",
-            "cad": "已注册S1老客点新链接",
-            "dl": "不建立新绑定，无7天自动填码",
-            "mb": "结算页填码(送2000积分)"
-          },
-          {
-            "mn": "机构大单单独报备",
-            "me": "ENTERPRISE · 合同申报",
-            "cad": "高校 / 实验室等机构大单",
-            "dl": "不走推荐码，与个人单独立核算",
-            "mb": "系统录入机构单并上传合同"
-          }
-        ],
-        "footNote": "实战口诀：抓新客推链接海报锁7天；遇老客或超期复购，务必提醒「结算页手动填码拿2000积分」！",
-        "metaLeft": "立理合伙人实操手册",
-        "metaMid": "归属规则深度拆解与避坑"
       }
     },
     {
@@ -424,7 +354,7 @@
         "navItems": [
           "我的客户"
         ],
-        "ixNo": "10",
+        "ixNo": "09",
         "ixLabel": "Customers",
         "kickerNo": "05",
         "kickerEn": "Customer Retention",
@@ -443,16 +373,16 @@
         ],
         "stats": [
           {
-            "sv": "到期升序",
-            "sl": "快到期客户排顶部优先回访"
+            "sv": "1. 升序",
+            "sl": "到期升序排顶部优先回访"
           },
           {
-            "sv": "状态脱敏",
+            "sv": "2. 脱敏",
             "sl": "手机脱敏清晰呈现会员期"
           },
           {
-            "sv": "私密备注",
-            "sl": "随时记录客情仅本人可见"
+            "sv": "3. 备注",
+            "sl": "私密备注仅本人随时可见"
           }
         ],
         "statCount": 3
@@ -462,126 +392,40 @@
       "layout": "theme11_page016",
       "props": {
         "wordmarkLabel": "立理合伙人",
-        "wordmarkSub": "个人订单",
-        "railText": "Orders — 个人订单",
+        "wordmarkSub": "机构订单",
+        "railText": "Enterprise — 机构录入",
         "navItems": [
-          "个人订单"
+          "机构录入"
         ],
-        "ixNo": "11",
-        "ixLabel": "Personal",
+        "ixNo": "10",
+        "ixLabel": "Org Entry",
         "kickerNo": "06",
-        "kickerEn": "Personal Orders",
-        "headingHtml": "个人订单：<b>推广币解冻周期与退款待抵扣</b>",
-        "bodyText": "按到期时间升序抓续费；月卡满月解冻，年卡12期解冻；退款冲抵待抵扣。",
+        "kickerEn": "Enterprise Order",
+        "headingHtml": "机构订单：<b>在「我的订单」点击录入报备</b>",
+        "bodyText": "进入「我的订单 → 机构订单」点击录入，填报合同信息并上传合同关键页图片。",
         "ghostMark": "06",
         "showCaption": false,
         "capTag": "",
         "capText": "",
         "metaLeft": "立理合伙人实操手册",
-        "metaMid": "推广币解冻周期与退款抵扣",
+        "metaMid": "机构大单录入与合同上传",
         "images": [
           {
-            "src": "assets/user-media/06-commission-personal.png"
+            "src": "assets/user-media/org-order-entry.png"
           }
         ],
         "stats": [
           {
-            "sv": "解冻周期",
-            "sl": "月卡满月解冻年卡逐月解冻"
+            "sv": "1. 入口",
+            "sl": "我的订单→机构订单→录入"
           },
           {
-            "sv": "四张资产卡",
-            "sl": "总推广币可结算冻结待抵扣"
+            "sv": "2. 填表",
+            "sl": "机构编号金额签约与周期"
           },
           {
-            "sv": "待抵扣机制",
-            "sl": "退款超额下次打款自动抵扣"
-          }
-        ],
-        "statCount": 3
-      }
-    },
-    {
-      "layout": "theme11_page016",
-      "props": {
-        "wordmarkLabel": "立理合伙人",
-        "wordmarkSub": "机构大单",
-        "railText": "Enterprise — 机构订单",
-        "navItems": [
-          "机构订单"
-        ],
-        "ixNo": "12",
-        "ixLabel": "Enterprise",
-        "kickerNo": "07",
-        "kickerEn": "Enterprise Orders",
-        "headingHtml": "机构订单：<b>独立核算，随公对公回款释放收益</b>",
-        "bodyText": "不走推荐码无7天限制，线上点录入上传合同关键页，审核通过随回款释放。",
-        "ghostMark": "07",
-        "showCaption": false,
-        "capTag": "",
-        "capText": "",
-        "metaLeft": "立理合伙人实操手册",
-        "metaMid": "机构大单线上申报与回款释放",
-        "images": [
-          {
-            "src": "assets/user-media/07-commission-org.png"
-          }
-        ],
-        "stats": [
-          {
-            "sv": "独立核算",
-            "sl": "高校企业大额合同线上申报"
-          },
-          {
-            "sv": "回款释放",
-            "sl": "公对公到账按比例释放佣金"
-          },
-          {
-            "sv": "驳回重提",
-            "sl": "查看具体原因可补齐重提"
-          }
-        ],
-        "statCount": 3
-      }
-    },
-    {
-      "layout": "theme11_page016",
-      "props": {
-        "wordmarkLabel": "立理合伙人",
-        "wordmarkSub": "对账结算",
-        "railText": "Settlement — 结算明细",
-        "navItems": [
-          "结算明细"
-        ],
-        "ixNo": "13",
-        "ixLabel": "Settlement",
-        "kickerNo": "08",
-        "kickerEn": "Settlement Ledger",
-        "headingHtml": "结算明细：<b>按约定周期核销与透明资金对账</b>",
-        "bodyText": "按约定周期核销结算，机构单随回款核销，详细记录结算批次与抵扣明细。",
-        "ghostMark": "08",
-        "showCaption": false,
-        "capTag": "",
-        "capText": "",
-        "metaLeft": "立理合伙人实操手册",
-        "metaMid": "按约定周期核销与透明对账",
-        "images": [
-          {
-            "src": "assets/user-media/08-commission-settle.png"
-          }
-        ],
-        "stats": [
-          {
-            "sv": "定期核销",
-            "sl": "按约定周期核对账单打款"
-          },
-          {
-            "sv": "双线筛选",
-            "sl": "支持个人单与机构单分别核对"
-          },
-          {
-            "sv": "批次记录",
-            "sl": "每笔结算金额与抵扣明细可溯"
+            "sv": "3. 传图",
+            "sl": "合同首页与金额页最多3张"
           }
         ],
         "statCount": 3
@@ -596,7 +440,7 @@
         "navItems": [
           "常见答疑"
         ],
-        "ixNo": "14",
+        "ixNo": "11",
         "ixLabel": "FAQ",
         "lead": "Quick Reference.",
         "headingHtml": "合伙人常见问题解答：<b>实操核心 5 问</b>",
@@ -607,8 +451,8 @@
         "metaMid": "实操核心 5 问速查",
         "qa": [
           {
-            "q": "超7天再下单算谁的",
-            "a": "客户仍在列表，但务必提醒支付前手动输入您的推荐码"
+            "q": "超7天或续单没填码算谁的",
+            "a": "若之前已填码下单，续单自动带上次码；未填码首单需手动填码"
           },
           {
             "q": "老用户点链接算谁的",
@@ -619,12 +463,12 @@
             "a": "推荐码具有最高优先权，以支付前填写的推荐码为准"
           },
           {
-            "q": "续费和升级按什么算",
-            "a": "首单按首购比例，后续续费、复购与升级补差均按续购算"
+            "q": "首单和续单怎么区分",
+            "a": "首次通过推荐码下单为首单（赠2000积分），往后购买均为续单"
           },
           {
-            "q": "出现待抵扣要补钱吗",
-            "a": "已打款订单退款所致，无需手动退回，下次结算自动抵扣"
+            "q": "提交入驻后如何查进度",
+            "a": "使用申请手机号在登录页登录，即可实时查看审核状态"
           }
         ],
         "rowCount": 5
