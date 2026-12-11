@@ -34,6 +34,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         合伙人管理
       </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
       <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         订单管理
@@ -41,6 +45,10 @@
       <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
       </a>
       <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -100,9 +108,39 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=17"></script>
   <script>
 function renderSettingsView(container) {
+  if (isUnitAdmin()) {
+    const u = adminUnitObj() || UNIT_LIST[0];
+    const inviteUrl = unitInviteUrl(u);
+    container.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">单位配置与链接 · ${esc(u.name)}</h1>
+          <span class="badge badge-blue">仅本单位信息</span>
+        </div>
+      </div>
+      <div class="content-card" style="padding:22px; max-width:720px;">
+        <div style="font-size:14px; font-weight:600; margin-bottom:14px;">合作单位档案（由立理平台统一核定）</div>
+        <div style="display:grid; gap:12px; font-size:13px;">
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--border);"><span style="color:var(--muted-foreground);">单位名称</span><strong>${esc(u.name)}</strong></div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--border);"><span style="color:var(--muted-foreground);">单位编号</span><span class="code-badge">${esc(u.id)}</span></div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--border);"><span style="color:var(--muted-foreground);">负责人登录账号</span><strong class="num">${u.admin_account ? esc(u.admin_account) : '未开通'}</strong></div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--border);"><span style="color:var(--muted-foreground);">单位结算比例（首单 / 续单）</span><strong class="num" style="color:#15803D;">首单 ${u.first_rate}% / 续单 ${u.renew_rate}%</strong></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0;">
+            <span style="color:var(--muted-foreground); flex:none;">销售专属免审注册链接</span>
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <span class="code-badge" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(inviteUrl)}</span>
+              <button class="btn btn-primary btn-sm" onclick="copyUnitInvite('${u.id}')">复制链接</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
   const onR = settingsEditing.rates, onF = settingsEditing.freeze;
   const boxStyle = on => `display: flex; align-items: center; height: 36px; border: 1px solid ${on ? 'var(--input)' : 'var(--border)'}; border-radius: var(--radius-md); background: ${on ? '#fff' : '#F4F4F5'}; padding: 0 12px; gap: 8px;`;
   const numInput = (id, label, value, on) => `
@@ -117,29 +155,21 @@ function renderSettingsView(container) {
     </div>`;
 
   container.innerHTML = `
-    <div style="margin-bottom: 22px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px;">
       <h1 style="font-size: 24px; font-weight: 700; color: var(--foreground); letter-spacing: -0.02em;">系统设置</h1>
     </div>
 
     <div class="content-card" style="padding: 20px 22px; margin-bottom: 16px;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div style="font-size: 14px; font-weight: 600;">默认分成比例</div>
+        <div style="font-size: 14px; font-weight: 600;">全局默认分成比例（新增单位默认值）</div>
         ${onR ? '' : `<button class="btn btn-outline btn-sm" onclick="startSettingsEdit('rates')">修改</button>`}
       </div>
-      <div class="form-hint-note" style="margin: 4px 0 16px;">保存后同步为全系统所有管理者审核、建档时带出的默认比例；仅对后续新合伙人生效，已有合伙人比例保持不变。</div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+      <div style="max-width: 420px;">
         <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-group-label">内部渠道默认比例（%）</label>
+          <label class="form-group-label">默认合作分成比例（%）</label>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            ${numInput('set-in-first', '首购', GLOBAL_CONFIG.internal_first_rate, onR)}
-            ${numInput('set-in-renew', '续购', GLOBAL_CONFIG.internal_renew_rate, onR)}
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-group-label">外部渠道默认比例（%）</label>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            ${numInput('set-ext-first', '首购', GLOBAL_CONFIG.external_first_rate, onR)}
-            ${numInput('set-ext-renew', '续购', GLOBAL_CONFIG.external_renew_rate, onR)}
+            ${numInput('set-def-first', '首单', GLOBAL_CONFIG.default_first_rate, onR)}
+            ${numInput('set-def-renew', '续单', GLOBAL_CONFIG.default_renew_rate, onR)}
           </div>
         </div>
       </div>
@@ -151,7 +181,6 @@ function renderSettingsView(container) {
         <div style="font-size: 14px; font-weight: 600;">冻结规则</div>
         ${onF ? '' : `<button class="btn btn-outline btn-sm" onclick="startSettingsEdit('freeze')">修改</button>`}
       </div>
-      <div class="form-hint-note" style="margin: 4px 0 16px;">推广币解冻日 = 服务期结束日 + N 天（防退款观察期）。修改并保存后，全系统按新规则重算解冻日与冻结中金额。</div>
       <div class="form-group" style="max-width: 280px; margin-bottom: 0;">
         <label class="form-group-label">冻结观察期 T+N（天）</label>
         <input class="form-input-full num" type="number" step="1" min="0" max="60" id="set-unfreeze-days" value="${GLOBAL_CONFIG.unfreeze_days}" ${onF ? '' : 'disabled'}>
@@ -161,26 +190,33 @@ function renderSettingsView(container) {
     </div>
 
     <div class="content-card" style="padding: 20px 22px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <div style="font-size: 14px; font-weight: 600;">单位配置</div>
-        <button class="btn btn-outline btn-sm" onclick="openAddUnitModal()">新增单位</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <div style="font-size: 14px; font-weight: 600;">合作单位配置（公司主体 · 账号与比例）</div>
+        <button class="btn btn-primary btn-sm" onclick="openUnitModal()">+ 新增合作单位</button>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        ${UNITS.map((u, i) => {
-          if (unitEditing === i) {
-            return `<div style="display: flex; gap: 8px; align-items: center;">
-              <input class="form-input-full" id="set-unit-name-${i}" value="${u}" style="flex: 1;">
-              <button class="btn btn-outline btn-sm" style="flex: none;" onclick="cancelUnitEdit()">取消</button>
-              <button class="btn btn-primary btn-sm" style="flex: none;" onclick="saveUnitName(${i})">保存</button>
-            </div>`;
-          }
-          return `<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px;">
-            <div style="font-size: 13px;">${u}</div>
-            <button class="btn btn-ghost btn-sm" onclick="startUnitEdit(${i})">修改</button>
-          </div>`;
-        }).join('')}
+      <div class="form-hint-note" style="margin: 0 0 14px;">为合作单位配置单位首单/续单结算比例并生成专属销售邀请链接（销售通过该链接注册免审直通）。</div>
+      <div class="table-container">
+        <table class="official-table">
+          <thead>
+            <tr>
+              <th>单位名称</th>
+              <th>首单 / 续单比例</th>
+              <th class="col-sticky" style="text-align:right;">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${UNIT_LIST.map((u, i) => {
+              return `<tr>
+                <td><strong>${esc(u.name)}</strong><div style="font-size:11px; color:var(--muted-foreground);">${u.id}</div></td>
+                <td><strong class="num">${u.first_rate}% / ${u.renew_rate}%</strong></td>
+                <td class="col-sticky" style="text-align:right;">
+                  <button class="btn btn-outline btn-sm" onclick="openUnitModal(${i})">编辑配置</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
       </div>
-      ${PARTNERS.some(p => UNITS.indexOf(p.unit) < 0) ? `<div class="form-hint-note" style="color: var(--destructive); margin-top: 12px;">有 ${PARTNERS.filter(p => UNITS.indexOf(p.unit) < 0).length} 位合伙人的归属单位不在配置中，需在审核建档时重新指定。</div>` : ''}
     </div>
   `;
 }
@@ -196,88 +232,107 @@ function cancelSettingsEdit(key) {
   renderActiveView();
 }
 
-function startUnitEdit(i) {
-  unitEditing = i;
-  renderActiveView();
+function copyUnitInvite(unitId) {
+  const u = unitOf(unitId); if (!u) return;
+  const url = unitInviteUrl(u);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => toast(`已复制【${u.name}】专属销售邀请链接`)).catch(() => toast(url));
+  } else {
+    toast(`邀请链接：${url}`);
+  }
 }
 
-function cancelUnitEdit() {
-  unitEditing = -1;
-  renderActiveView();
-}
-
-function saveUnitName(i) {
-  const v = (document.getElementById('set-unit-name-' + i).value || '').trim();
-  const old = UNITS[i];
-  if (!v) { alert('单位名称不能为空'); return; }
-  if (UNITS.some((u, k) => u === v && k !== i)) { alert('该单位名称已存在'); return; }
-  if (v === old) { unitEditing = -1; renderActiveView(); return; }
-
-  UNITS[i] = v;
-  PARTNERS.forEach(p => { if (p.unit === old) p.unit = v; });
-  const dk = dashUnitsSel.indexOf(old);
-  if (dk >= 0) { dashUnitsSel[dk] = v; saveDashUnits(); }
-  CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: `单位改名：${old} → ${v}` });
-  unitEditing = -1;
-  toast(`单位已更名为「${v}」`);
-  renderActiveView();
-}
-
-function openAddUnitModal() {
+function openUnitModal(idx) {
+  const isEdit = typeof idx === 'number' && idx >= 0;
+  const u = isEdit ? UNIT_LIST[idx] : {
+    id: '', name: '', admin_account: '', admin_pwd: 'Unit1234',
+    first_rate: GLOBAL_CONFIG.default_first_rate, renew_rate: GLOBAL_CONFIG.default_renew_rate
+  };
   document.getElementById('modal-root').innerHTML = `
-    <div class="modal-mask show" id="modal-add-unit">
-      <div class="modal-dialog" style="max-width: 420px;">
+    <div class="modal-mask show" id="modal-unit-edit" onclick="if(event.target===this)closeModal('modal-unit-edit')">
+      <div class="modal-dialog" style="max-width: 480px;">
         <div class="modal-dialog-header">
-          <h3>新增单位</h3>
-          <button class="btn-ghost" style="padding: 4px;" onclick="closeModal('modal-add-unit')">
+          <h3>${isEdit ? '编辑合作单位 · ' + esc(u.name) : '新增合作单位'}</h3>
+          <button class="btn-ghost" style="padding: 4px;" onclick="closeModal('modal-unit-edit')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <div class="modal-dialog-body">
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="form-group-label">单位名称 <span class="req">*</span></label>
-            <input class="form-input-full" id="set-new-unit" placeholder="请输入单位名称" maxlength="20">
+          <div class="form-group">
+            <label class="form-group-label">单位名称（公司主体） <span class="req">*</span></label>
+            <input class="form-input-full" id="u-name" value="${esc(u.name)}" placeholder="如：星辰科技有限公司" maxlength="30">
           </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-group-label">单位首单分成比例（%） <span class="req">*</span></label>
+              <input class="form-input-full num" type="number" step="1" min="0" max="100" id="u-first" value="${u.first_rate}">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-group-label">单位续单分成比例（%） <span class="req">*</span></label>
+              <input class="form-input-full num" type="number" step="1" min="0" max="100" id="u-renew" value="${u.renew_rate}">
+            </div>
+          </div>
+          <div class="form-hint-note" style="margin-top:8px;">调整比例后仅对后续新订单生效，历史已生成订单比例保持不变。</div>
         </div>
         <div class="modal-dialog-footer">
-          <button class="btn btn-outline" onclick="closeModal('modal-add-unit')">取消</button>
-          <button class="btn btn-primary" onclick="addUnit()">确认新增</button>
+          <button class="btn btn-outline" onclick="closeModal('modal-unit-edit')">取消</button>
+          <button class="btn btn-primary" onclick="saveUnitConfig(${isEdit ? idx : -1})">${isEdit ? '保存修改' : '确认新增'}</button>
         </div>
       </div>
     </div>`;
-  const el = document.getElementById('set-new-unit');
-  if (el) el.focus();
 }
 
-function addUnit() {
-  const el = document.getElementById('set-new-unit');
-  const v = (el.value || '').trim();
-  if (!v) { alert('请输入单位名称'); return; }
-  if (UNITS.indexOf(v) >= 0) { alert('该单位已存在'); return; }
+function saveUnitConfig(idx) {
+  const name = (document.getElementById('u-name').value || '').trim();
+  const firstRate = parseInt(document.getElementById('u-first').value, 10);
+  const renewRate = parseInt(document.getElementById('u-renew').value, 10);
 
-  UNITS.push(v);
-  CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: `新增单位：${v}` });
-  closeModal('modal-add-unit');
-  toast(`已新增单位「${v}」`);
+  if (!name) { alert('单位名称不能为空'); return; }
+  if (isNaN(firstRate) || firstRate < 0 || firstRate > 100 || isNaN(renewRate) || renewRate < 0 || renewRate > 100) {
+    alert('首单与续单比例需为 0~100 的整数'); return;
+  }
+  if (UNIT_LIST.some((u, k) => u.name === name && k !== idx)) { alert('该单位名称已存在'); return; }
+
+  if (idx >= 0) {
+    const u = UNIT_LIST[idx];
+    const oldName = u.name;
+    u.name = name;
+    u.first_rate = firstRate;
+    u.renew_rate = renewRate;
+    if (oldName !== name) {
+      PARTNERS.forEach(p => { if (p.unit === oldName) { p.unit = name; p.org = name; } });
+      ORG_REQUESTS.forEach(r => { if (r.unit === oldName) r.unit = name; });
+      SETTLEMENT_HISTORY.forEach(s => { if (s.unit_name === oldName) { s.unit_name = name; if (s.partner_id === u.id) s.partner_name = name; } });
+      const dk = dashUnitsSel.indexOf(oldName);
+      if (dk >= 0) { dashUnitsSel[dk] = name; saveDashUnits(); }
+    }
+    CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: `更新单位【${name}】：首单 ${firstRate}% / 续单 ${renewRate}%` });
+    toast(`已更新合作单位「${name}」`);
+  } else {
+    const num = UNIT_LIST.length + 1;
+    const id = 'UNIT-' + String(num).padStart(3, '0');
+    const token = 'u' + String(num).padStart(3, '0');
+    UNIT_LIST.push({ id, name, first_rate: firstRate, renew_rate: renewRate, invite_token: token });
+    CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: `新增合作单位【${name}】：首单 ${firstRate}% / 续单 ${renewRate}%` });
+    toast(`已新增合作单位「${name}」，负责人账号请在成员管理中分配`);
+  }
+  saveAdminStore();
+  closeModal('modal-unit-edit');
   renderActiveView();
 }
 
 function requestSaveRates() {
-  const iF = parseFloat(document.getElementById('set-in-first').value);
-  const iR = parseFloat(document.getElementById('set-in-renew').value);
-  const eF = parseFloat(document.getElementById('set-ext-first').value);
-  const eR = parseFloat(document.getElementById('set-ext-renew').value);
-  if ([iF, iR, eF, eR].some(v => isNaN(v) || v < 0 || v > 100 || !Number.isInteger(v))) { alert('首购与续购比例需为 0~100 的整数'); return; }
+  const fR = parseFloat(document.getElementById('set-def-first').value);
+  const rR = parseFloat(document.getElementById('set-def-renew').value);
+  if ([fR, rR].some(v => isNaN(v) || v < 0 || v > 100 || !Number.isInteger(v))) { alert('首单与续单比例需为 0~100 的整数'); return; }
 
   const diffs = [];
-  if (iF !== GLOBAL_CONFIG.internal_first_rate) diffs.push(`内部 首购 ${GLOBAL_CONFIG.internal_first_rate}% → ${iF}%`);
-  if (iR !== GLOBAL_CONFIG.internal_renew_rate) diffs.push(`内部 续购 ${GLOBAL_CONFIG.internal_renew_rate}% → ${iR}%`);
-  if (eF !== GLOBAL_CONFIG.external_first_rate) diffs.push(`外部 首购 ${GLOBAL_CONFIG.external_first_rate}% → ${eF}%`);
-  if (eR !== GLOBAL_CONFIG.external_renew_rate) diffs.push(`外部 续购 ${GLOBAL_CONFIG.external_renew_rate}% → ${eR}%`);
+  if (fR !== GLOBAL_CONFIG.default_first_rate) diffs.push(`默认首单比例 ${GLOBAL_CONFIG.default_first_rate}% → ${fR}%`);
+  if (rR !== GLOBAL_CONFIG.default_renew_rate) diffs.push(`默认续单比例 ${GLOBAL_CONFIG.default_renew_rate}% → ${rR}%`);
   if (!diffs.length) { settingsEditing.rates = false; toast('未修改任何配置'); renderActiveView(); return; }
 
-  pendingSettings = { type: 'rates', values: { iF, iR, eF, eR }, diffs };
-  openSettingsConfirm('默认分成比例', diffs);
+  pendingSettings = { type: 'rates', values: { fR, rR }, diffs };
+  openSettingsConfirm('全局默认分成比例', diffs);
 }
 
 function requestSaveFreeze() {
@@ -319,13 +374,11 @@ function applySettingsChanges(immediate) {
   const p = pendingSettings;
   if (!p) return;
   if (p.type === 'rates') {
-    const { iF, iR, eF, eR } = p.values;
-    GLOBAL_CONFIG.internal_first_rate = iF;
-    GLOBAL_CONFIG.internal_renew_rate = iR;
-    GLOBAL_CONFIG.external_first_rate = eF;
-    GLOBAL_CONFIG.external_renew_rate = eR;
-    CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: `调整默认比例：${p.diffs.join('；')}` });
-    toast(`默认比例已更新：内部 ${iF}% / ${iR}%，外部 ${eF}% / ${eR}%`);
+    const { fR, rR } = p.values;
+    GLOBAL_CONFIG.default_first_rate = fR;
+    GLOBAL_CONFIG.default_renew_rate = rR;
+    CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: `调整全局默认比例：${p.diffs.join('；')}` });
+    toast(`全局默认比例已更新：首单 ${fR}% / 续单 ${rR}%`);
   } else {
     GLOBAL_CONFIG.unfreeze_days = p.values.days;
     CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: `调整冻结规则：T+${p.oldDays} → T+${p.values.days}` });
@@ -335,6 +388,7 @@ function applySettingsChanges(immediate) {
   pendingSettings = null;
   closeModal('modal-set-confirm');
   recalcAll();
+  saveAdminStore();
   renderActiveView();
   if (immediate) {
     CONFIG_LOGS.unshift({ time: nowTime(), operator: '陈嘉禾', text: '新规则已立即应用，重算在途订单与待结算数据' });

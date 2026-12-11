@@ -34,6 +34,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         合伙人管理
       </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
       <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         订单管理
@@ -41,6 +45,10 @@
       <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
       </a>
       <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -100,26 +108,35 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=17"></script>
   <script>
 function renderPartnerListView(container) {
-  let list = PARTNERS.filter(p => {
-    if (listChannel !== 'ALL' && p.channel_type !== listChannel) return false;
+  const isU = isUnitAdmin();
+  const uObj = adminUnitObj();
+  const baseList = scopedPartners();
+  let list = baseList.filter(p => {
+    if (!isU && listUnit !== 'ALL' && p.unit !== listUnit) return false;
     if (listStatus !== 'ALL' && p.status !== listStatus) return false;
     if (listKw) {
       const kw = listKw.toLowerCase();
-      return p.name.toLowerCase().includes(kw) || p.phone.includes(kw) || p.code.includes(kw) || p.org.toLowerCase().includes(kw);
+      return p.name.toLowerCase().includes(kw) || p.phone.includes(kw) || p.code.includes(kw) || p.unit.toLowerCase().includes(kw);
     }
     return true;
   });
 
   const pagedRows = pagedList('partners', list);
+  const inviteUrl = uObj ? unitInviteUrl(uObj) : '';
 
   container.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 22px;">
       <div>
-        <h1 style="font-size: 24px; font-weight: 700; color: var(--foreground); letter-spacing: -0.02em;">合伙人管理</h1>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h1 style="font-size: 24px; font-weight: 700; color: var(--foreground); letter-spacing: -0.02em;">合伙人管理${isU && adminUnitList().length === 1 ? ' · ' + esc(uObj.name) : ''}</h1>
+          ${adminUnitSwitcherHtml()}
+        </div>
+        ${isU ? '' : `<div style="font-size: 12.5px; color: var(--muted-foreground); margin-top: 4px;">按合作单位统一核算首单/续单佣金；支持对离职销售执行整人一键交接。</div>`}
       </div>
+      ${isU ? `<button class="btn btn-outline" onclick="if(navigator.clipboard){navigator.clipboard.writeText('${esc(inviteUrl)}');}toast('已复制邀请链接');">复制邀请链接</button>` : ''}
     </div>
 
     <!-- 筛选卡片 -->
@@ -127,25 +144,26 @@ function renderPartnerListView(container) {
       <div class="filter-inputs-grid">
         <div class="filter-field" style="flex: 2; min-width: 240px;">
           <span class="field-label">关键词</span>
-          <input class="input-control" type="text" placeholder="合伙人姓名、完整手机号、4位推荐码、机构" value="${listKw}" oninput="listKw=this.value; resetPage('partners'); renderPartnerListView(document.getElementById('main-view-container'))">
+          <input class="input-control" type="text" placeholder="销售姓名、手机号、4位推荐码" value="${esc(listKw)}" oninput="listKw=this.value; resetPage('partners'); renderPartnerListView(document.getElementById('main-view-container'))">
         </div>
+        ${isU ? '' : `
         <div class="filter-field" style="flex: 1;">
-          <span class="field-label">渠道类型</span>
-          <select class="input-control" onchange="listChannel=this.value; resetPage('partners'); renderPartnerListView(document.getElementById('main-view-container'))">
-            <option value="ALL" ${listChannel==='ALL'?'selected':''}>全部渠道</option>
-            <option value="INTERNAL" ${listChannel==='INTERNAL'?'selected':''}>内部渠道 (员工/顾问)</option>
-            <option value="EXTERNAL" ${listChannel==='EXTERNAL'?'selected':''}>外部渠道 (高校/博主)</option>
+          <span class="field-label">所属单位</span>
+          <select class="input-control" onchange="listUnit=this.value; resetPage('partners'); renderPartnerListView(document.getElementById('main-view-container'))">
+            <option value="ALL" ${listUnit==='ALL'?'selected':''}>全部单位</option>
+            ${UNITS.map(u => `<option value="${esc(u)}" ${listUnit===u?'selected':''}>${esc(u)}</option>`).join('')}
           </select>
-        </div>
+        </div>`}
         <div class="filter-field" style="flex: 1;">
-          <span class="field-label">账号状态</span>
+          <span class="field-label">在职状态</span>
           <select class="input-control" onchange="listStatus=this.value; resetPage('partners'); renderPartnerListView(document.getElementById('main-view-container'))">
             <option value="ALL" ${listStatus==='ALL'?'selected':''}>全部状态</option>
-            <option value="NORMAL" ${listStatus==='NORMAL'?'selected':''}>正常</option>
+            <option value="NORMAL" ${listStatus==='NORMAL'?'selected':''}>正常在职</option>
+            <option value="RESIGNED" ${listStatus==='RESIGNED'?'selected':''}>已离职（已交接）</option>
             <option value="FROZEN" ${listStatus==='FROZEN'?'selected':''}>已冻结</option>
           </select>
         </div>
-        <button class="btn btn-outline" onclick="listKw=''; listChannel='ALL'; listStatus='ALL'; resetPage('partners'); renderPartnerListView(document.getElementById('main-view-container'))">重置</button>
+        <button class="btn btn-outline" onclick="listKw=''; listUnit='ALL'; listStatus='ALL'; resetPage('partners'); renderPartnerListView(document.getElementById('main-view-container'))">重置</button>
       </div>
     </div>
 
@@ -154,50 +172,52 @@ function renderPartnerListView(container) {
       <table class="official-table">
         <thead>
           <tr>
-            <th>合伙人姓名</th>
-            <th>账号状态</th>
-            <th>单位</th>
+            <th>销售姓名</th>
+            <th>状态</th>
+            <th>所属单位</th>
             <th>手机号</th>
-            <th>渠道</th>
             <th>推荐码</th>
-            <th>个人订单首购比例</th>
-            <th>个人订单续购比例</th>
-            <th>个人订单总销售额</th>
-            <th>机构订单总销售额</th>
+            <th>单位比例（首/续）</th>
+            <th>个人订单销售额</th>
+            <th>机构订单销售额</th>
+            <th>预计贡献佣金</th>
             <th>加入时间</th>
             <th class="col-sticky" style="text-align: right;">操作</th>
           </tr>
         </thead>
         <tbody>
           ${list.length === 0 ? `
-            <tr><td colspan="12" style="text-align:center; padding:48px; color:var(--muted-foreground);">暂无符合筛选条件的合伙人</td></tr>
-          ` : pagedRows.map(p => `
+            <tr><td colspan="11" style="text-align:center; padding:48px; color:var(--muted-foreground);">暂无符合筛选条件的销售记录</td></tr>
+          ` : pagedRows.map(p => {
+            const rt = partnerRates(p);
+            const pt = partnerTabPoints(p, 'user');
+            const ot = partnerTabPoints(p, 'org');
+            const totalComm = round2(pt.total + ot.total);
+            return `
             <tr>
-              <td><span style="font-weight: 600;">${p.name}</span></td>
+              <td><span style="font-weight: 600;">${esc(p.name)}</span></td>
               <td>
-                ${p.status === 'NORMAL' ? '<span class="badge badge-success">正常</span>' : ''}
-                ${p.status === 'FROZEN' ? '<span class="badge badge-warning" title="'+p.freeze_reason+'">已冻结</span>' : ''}
+                ${p.status === 'NORMAL' ? '<span class="badge badge-success">在职</span>' : ''}
+                ${p.status === 'RESIGNED' ? `<span class="badge badge-neutral" title="${esc(p.freeze_reason || '')}">已离职</span>` : ''}
+                ${p.status === 'FROZEN' ? `<span class="badge badge-warning" title="${esc(p.freeze_reason || '')}">已冻结</span>` : ''}
               </td>
-              <td><div style="font-size: 12px; color: var(--muted-foreground); max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${p.org}</div></td>
+              <td><strong>${esc(p.unit)}</strong></td>
               <td><strong class="num">${p.phone}</strong></td>
               <td>
-                ${p.channel_type === 'INTERNAL' ? '<span class="badge badge-blue">内部</span>' : '<span class="badge badge-neutral">外部</span>'}
+                <span class="code-badge" style="${p.status !== 'NORMAL' ? 'text-decoration:line-through; opacity:0.6;' : ''}">${p.code}</span>
+                ${p.status === 'RESIGNED' ? '<div style="font-size:10.5px; color:var(--destructive); margin-top:2px;">已作废</div>' : ''}
+                ${p.status === 'FROZEN' ? '<div style="font-size:10.5px; color:var(--destructive); margin-top:2px;">已失效</div>' : ''}
               </td>
-              <td><span class="code-badge">${p.code}</span>${p.status === 'FROZEN' ? '<div style="font-size:10.5px; color:var(--destructive); margin-top:2px;">已失效</div>' : ''}</td>
-              <td><strong class="num">${p.first_rate}%</strong></td>
-              <td><strong class="num">${p.renew_rate}%</strong></td>
+              <td><strong class="num">${rt.first}% / ${rt.renew}%</strong></td>
               <td><strong class="num">¥${formatNum(partnerSales(p, 'user'))}</strong></td>
               <td><strong class="num">¥${formatNum(partnerSales(p, 'org'))}</strong></td>
+              <td><strong class="num" style="color:#15803D;">¥${fmtC(totalComm)}</strong></td>
               <td style="color: var(--muted-foreground); font-size: 12px;">${p.join_time.split(' ')[0]}</td>
-              <td class="col-sticky" style="text-align: right;">
+              <td class="col-sticky" style="text-align: right; white-space:nowrap;">
                 <button class="btn btn-outline btn-sm" onclick="navigate('partner/${p.id}/orders')">详情</button>
-                <button class="btn btn-outline btn-sm" onclick="openModifyRateModal('${p.id}')">改比例</button>
-                ${p.status === 'FROZEN' ? `
-                  <button class="btn btn-outline btn-sm" style="color: #15803D;" onclick="unfreezePartner('${p.id}')">解冻</button>
-                ` : ''}
               </td>
-            </tr>
-          `).join('')}
+            </tr>`;
+          }).join('')}
         </tbody>
       </table>
       ${pagerBar('partners', list.length)}

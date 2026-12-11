@@ -131,24 +131,6 @@ aside#app-sidebar {
   stroke: var(--foreground);
   flex-shrink: 0;
 }
-.sidebar-menu-item .menu-badge {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: var(--radius-pill);
-  background: var(--destructive);
-  color: #fff;
-}
-.sidebar-menu-item .menu-tag-pill {
-  margin-left: auto;
-  font-size: 10.5px;
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  background: #E4E4E7;
-  color: #52525B;
-}
-
 /* 侧边栏底部用户信息 (1:1 复刻官方陈嘉禾) */
 .sidebar-footer {
   padding: 14px 16px;
@@ -353,7 +335,6 @@ header#app-header {
   font-weight: 600;
   color: var(--foreground);
 }
-.card-body-padding { padding: 18px 20px; }
 
 /* 筛选表单网格 (Filter Box) */
 .filter-card {
@@ -364,13 +345,6 @@ header#app-header {
   padding: 18px 20px;
   margin-bottom: 20px;
 }
-.filter-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-.filter-title { font-size: 14px; font-weight: 600; color: var(--foreground); }
 .filter-inputs-grid {
   display: flex;
   gap: 12px;
@@ -409,16 +383,6 @@ header#app-header {
   box-shadow: var(--shadow-xs);
   overflow-x: auto;
 }
-.table-toolbar {
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-.table-summary-text { color: var(--muted-foreground); }
-.table-summary-text strong { color: var(--foreground); }
 
 /* 表格底部翻页器 */
 .table-pager {

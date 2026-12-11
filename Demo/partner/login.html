@@ -35,52 +35,56 @@
         </button>
       </div>
 
-      <!-- 快捷切换测试账号 -->
+      <!-- 快捷切换角色视角 -->
       <div class="space-y-1.5 mb-3">
         <div class="text-xs font-semibold text-[#4B5563] flex items-center justify-between">
-          <span>快捷切换测试身份:</span>
-          <span class="text-[#4B5563]">密码: Test1234</span>
+          <span>快捷切换角色视角:</span>
+          <span class="text-[11px] text-[#6B7280]">双端互通</span>
         </div>
         <div class="grid grid-cols-2 gap-1.5 text-xs">
           <button type="button" onclick="demoSwitchAccount('13800000003')" class="p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
-            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">13800000003</div>
-            <div class="text-emerald-600 font-semibold flex items-center text-xs"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 flex-shrink-0"></span>已通过 (正式)</div>
+            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">张伟 (销售)</div>
+            <div class="text-[10.5px] font-mono text-[#6B7280]">13800000003</div>
+            <div class="text-emerald-600 font-semibold flex items-center text-[11px] mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 flex-shrink-0"></span>无佣金/比例视图</div>
           </button>
-          <button type="button" onclick="demoSwitchAccount('13800000001')" class="p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
-            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">13800000001</div>
-            <div class="text-amber-600 font-semibold flex items-center text-xs"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1 flex-shrink-0"></span>审核中 (Pending)</div>
+          <button type="button" onclick="demoSwitchAccount('13900001001')" class="p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
+            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">赤道银河 (单位)</div>
+            <div class="text-[10.5px] font-mono text-[#6B7280]">13900001001</div>
+            <div class="text-brand-600 font-semibold flex items-center text-[11px] mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mr-1 flex-shrink-0"></span>仅本单位管理后台</div>
           </button>
-          <button type="button" onclick="demoSwitchAccount('13800000002')" class="p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
-            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">13800000002</div>
-            <div class="text-rose-600 font-semibold flex items-center text-xs"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-1 flex-shrink-0"></span>已拒绝 (Rejected)</div>
+          <button type="button" onclick="demoSwitchAccount('13800000007')" class="p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
+            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">周凯 (已离职)</div>
+            <div class="text-[10.5px] font-mono text-[#6B7280]">13800000007</div>
+            <div class="text-rose-600 font-semibold flex items-center text-[11px] mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-1 flex-shrink-0"></span>推荐码作废测试</div>
           </button>
           <button type="button" onclick="demoSwitchAccount('13800000004')" class="p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
-            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">13800000004</div>
-            <div class="text-[#4B5563] font-semibold flex items-center text-xs"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 mr-1 flex-shrink-0"></span>已冻结 (Frozen)</div>
+            <div class="font-bold text-[#111827] group-hover:text-[#FF5C28]">韩磊 (已冻结)</div>
+            <div class="text-[10.5px] font-mono text-[#6B7280]">13800000004</div>
+            <div class="text-[#4B5563] font-semibold flex items-center text-[11px] mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 mr-1 flex-shrink-0"></span>冻结拦截测试</div>
           </button>
         </div>
-        <button type="button" onclick="demoFillOps()" class="mt-1.5 w-full p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
-          <div class="font-bold text-[#111827] group-hover:text-[#FF5C28] text-xs">运营账号 ops_admin</div>
-          <div class="text-[#4B5563] font-semibold flex items-center text-xs"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mr-1 flex-shrink-0"></span>密码 Admin1234（进入运营工作台）</div>
+        <button type="button" onclick="demoFillOps()" class="mt-1 w-full p-2 rounded-xl bg-[#FAFAFC] border border-[#E8ECF2] hover:border-[#FF5C28] hover:bg-white text-left transition-all group">
+          <div class="font-bold text-[#111827] group-hover:text-[#FF5C28] text-xs">立理运营 / 财务后台 (ops_admin)</div>
+          <div class="text-[#4B5563] font-semibold flex items-center text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mr-1 flex-shrink-0"></span>点击进入分销管理系统</div>
         </button>
       </div>
 
-      <!-- 快速模拟审核通过 -->
       <div class="pt-2.5 border-t border-[#F1F3F7] flex flex-col space-y-1.5">
-        <button type="button" onclick="simulateApprove()" class="w-full py-2 px-3 rounded-full bg-[#FF5C28] hover:bg-[#E04816] text-white font-bold text-xs shadow-xs transition-all flex items-center justify-center space-x-1">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span>模拟运营审核通过 (直达工作台)</span>
+        <button type="button" onclick="location.href='apply.html?unit=UNIT-001'" class="w-full py-2 px-3 rounded-full bg-[#FF5C28] hover:bg-[#E04816] text-white font-bold text-xs shadow-xs transition-all flex items-center justify-center space-x-1">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+          <span>体验销售入驻申请（需审核）</span>
         </button>
       </div>
     </div>
 
     <!-- 收起状态下的浮动胶囊入口按钮 -->
-    <button id="demo-toolkit-btn" onclick="toggleDemoToolkit()" class="flex items-center space-x-2 bg-[#111827] hover:bg-[#FF5C28] text-white text-xs font-bold px-3.5 py-2.5 rounded-full shadow-dropdown border border-white/10 transition-all hover:scale-105 group">
+    <button id="demo-toolkit-btn" style="display:none;" onclick="toggleDemoToolkit()" class="flex items-center space-x-2 bg-[#111827] hover:bg-[#FF5C28] text-white text-xs font-bold px-3.5 py-2.5 rounded-full shadow-dropdown border border-white/10 transition-all hover:scale-105 group">
       <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
       <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-400"></i><span>演示助手</span>
     </button>
+  </div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=8"></script>
   <script>
 function pLogin() {
   var isPwd = S.lmode === 'pwd';
@@ -96,7 +100,7 @@ function pLogin() {
         '<label class="block text-xs font-semibold text-slate-body mb-1.5">手机号/账号</label>',
         '<div class="relative">',
           '<i data-lucide="user" class="w-4 h-4 text-slate-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>',
-          '<input id="l_phone" autocomplete="username" maxlength="32" placeholder="请输入11位手机号/账号" class="w-full bg-surface-subtle text-slate-title text-sm rounded-xl pl-10 pr-4 py-2.5 border border-surface-border focus:outline-none focus:border-brand-500 focus:bg-white transition-all">',
+          '<input id="l_phone" autocomplete="username" maxlength="32" placeholder="请输入手机号或登录账号" class="w-full bg-surface-subtle text-slate-title text-sm rounded-xl pl-10 pr-4 py-2.5 border border-surface-border focus:outline-none focus:border-brand-500 focus:bg-white transition-all">',
         '</div>',
         '<div class="text-xs text-rose-600 mt-1 min-h-[16px]" id="e_lp"></div>',
       '</div>',
@@ -133,26 +137,10 @@ function pLogin() {
       '<button type="button" onclick="' + (isPwd ? 'doPwdLogin()' : 'doLogin()') + '" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-full shadow-sm shadow-brand-500/30 transition-all transform active:scale-95 flex items-center justify-center">',
         '<span>登录</span>',
       '</button>',
-    '</div>',
-
-    '<div class="mt-6 pt-5 border-t border-surface-border-subtle">',
-      '<div class="p-3.5 rounded-2xl bg-brand-50/70 border border-brand-200 flex items-center justify-between gap-3 text-left">',
-        '<div>',
-          '<div class="text-xs font-bold text-slate-title flex items-center space-x-1.5">',
-            '<span class="w-1.5 h-1.5 rounded-full bg-brand-500 flex-shrink-0"></span>',
-            '<span>尚未成为立理合伙人？</span>',
-          '</div>',
-        '</div>',
-        '<button type="button" onclick="S.done=false;S.pending=\'\';go(\'apply\')" class="py-2 px-3.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-xs hover:shadow-brand-500/20 transition-all flex items-center space-x-1 whitespace-nowrap flex-shrink-0 group">',
-          '<i data-lucide="user-plus" class="w-3.5 h-3.5"></i>',
-          '<span>立即申请</span>',
-          '<i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>',
-        '</button>',
-      '</div>',
     '</div>'
   ].join('');
 
-  $('app').innerHTML = renderAuthLayout('登录', '', formHtml);
+  $('app').innerHTML = renderAuthLayout('登录', '支持合作单位负责人、销售与立理管理员登录', formHtml);
   renderIcons();
 }
 
@@ -160,66 +148,151 @@ function doLogin() {
   var p = $('l_phone').value.trim(), c = $('l_code').value.trim();
   if (isOpsAccount(p)) {
     S.lmode = 'pwd'; pLogin();
-    toast('运营账号不支持验证码登录，请使用账号登录');
+    toast('账号不支持验证码登录，请使用密码登录');
     return;
   }
   if (!phoneOk(p)) { err('e_lp', '请输入有效的 11 位手机号'); return; }
   err('e_lp', '');
   if (!/^\d{6}$/.test(c)) { err('e_lc', '请输入 6 位数字验证码'); return; }
   err('e_lc', '');
-  finishLogin(p);
+  finishLogin(p, null);
 }
 
 function isOpsAccount(v) { return /^[A-Za-z]/.test(v); }
 
 function doPwdLogin() {
   var id = $('l_phone').value.trim(), w = $('l_pwd').value;
-  if (!id) { err('e_lp', '请输入手机号或运营账号'); return; }
+  if (!id) { err('e_lp', '请输入手机号或登录账号'); return; }
   if (isOpsAccount(id)) {
-    if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(id)) { err('e_lp', '运营账号为字母开头，4-20 位字母、数字或下划线'); return; }
-  } else if (!phoneOk(id)) { err('e_lp', '请输入有效的 11 位手机号或运营账号'); return; }
+    if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(id)) { err('e_lp', '登录账号为字母开头，4-20 位字母、数字或下划线'); return; }
+  } else if (!phoneOk(id)) { err('e_lp', '请输入有效的 11 位手机号或登录账号'); return; }
   err('e_lp', '');
   if (!w) { err('e_lc', '请输入登录密码'); return; }
   err('e_lc', '');
   if (isOpsAccount(id)) {
+    var m = memberByAccount(id);
+    if (m) {
+      if (!m.enabled) { err('e_lc', '该账号已停用，请联系超级管理员'); return; }
+      if (m.pwd !== w) { err('e_lc', '账号或密码错误'); return; }
+      loginMember(m);
+      return;
+    }
+    var ua = unitByAccount(id);
+    if (ua) {
+      if ((ua.admin_pwd || 'Unit1234') !== w) { err('e_lc', '账号或密码错误'); return; }
+      loginUnit(ua);
+      return;
+    }
     var o = OPS[id];
     if (!o || o.pwd !== w) { err('e_lc', '账号或密码错误'); return; }
     loginOps(id, o);
     return;
   }
-  if (!PHONES[id]) return finishLogin(id);
-  if (!PWD[id]) { err('e_lc', '该账号尚未设置密码，请通过“忘记密码”重设密码或使用验证码登录'); return; }
-  if (PWD[id] !== w) { err('e_lc', '账号或密码错误'); return; }
-  finishLogin(id);
+  finishLogin(id, w);
+}
+
+function loginMember(m) {
+  var names = (Array.isArray(m.unit_names) && m.unit_names.length) ? m.unit_names.slice() : (m.unit_name ? [m.unit_name] : []);
+  var ids = (Array.isArray(m.unit_ids) && m.unit_ids.length) ? m.unit_ids.slice() : (m.unit_id ? [m.unit_id] : []);
+  var u = names.length ? unitOf(names[0]) : null;
+  if (u) {
+    localStorage.setItem('ll_s1_admin_session_v4', JSON.stringify({
+      role: 'UNIT',
+      unitId: ids[0] || u.id,
+      unitName: names[0],
+      unitIds: ids,
+      unitNames: names,
+      name: m.name,
+      title: '单位负责人 · ' + names.join('、'),
+      memberId: m.id,
+      role_id: m.role_id || '',
+      perms: [],
+      is_super: false
+    }));
+    toast('登录成功，正在进入【' + names.join('、') + '】单位后台...');
+    setTimeout(function() { window.location.href = '../admin/partners.html'; }, 300);
+    return;
+  }
+  var perms = Array.isArray(m.perms) ? m.perms : [];
+  var pages = { dashboard: 'dashboard.html', applications: 'applications.html', partners: 'partners.html', orders: 'orders.html', settlements: 'settlements.html', settings: 'settings.html' };
+  var firstPerm = ['dashboard', 'applications', 'partners', 'orders', 'settlements', 'settings'].find(function(k) { return perms.indexOf(k) >= 0; });
+  localStorage.setItem('ll_s1_admin_session_v4', JSON.stringify({
+    role: 'PLATFORM',
+    unitId: null,
+    unitName: null,
+    name: m.name,
+    title: m.is_super ? '超级管理员' : '平台成员',
+    memberId: m.id,
+    role_id: m.role_id || '',
+    perms: perms,
+    is_super: !!m.is_super
+  }));
+  toast(m.is_super ? '登录成功，正在进入立理总后台...' : '登录成功，正在进入【' + m.name + '】的工作台...');
+  setTimeout(function() { window.location.href = '../admin/' + (m.is_super ? 'dashboard.html' : (pages[firstPerm] || 'dashboard.html')); }, 300);
+}
+
+function loginUnit(u) {
+  localStorage.setItem('ll_s1_admin_session_v4', JSON.stringify({
+    role: 'UNIT',
+    unitId: u.id,
+    unitName: u.name,
+    name: u.name + '负责人',
+    title: '合作单位管理员（仅本单位）'
+  }));
+  toast('登录成功！正在进入【' + u.name + '】管理后台...');
+  setTimeout(function() { window.location.href = '../admin/partners.html'; }, 300);
 }
 
 function loginOps(id, o) {
-  S.user = { account: id, ops: true, name: o.name, role: o.role };
-  toast('登录成功，正在进入运营工作台...');
-  setTimeout(function(){ window.location.href = '../admin/dashboard.html'; }, 700);
+  localStorage.setItem('ll_s1_admin_session_v4', JSON.stringify({
+    role: 'PLATFORM',
+    unitId: null,
+    unitName: null,
+    name: o.name,
+    title: o.role === '立理财务' ? '立理财务（全平台）' : '立理总后台（全平台）'
+  }));
+  toast('登录成功，正在进入立理总后台...');
+  setTimeout(function(){ window.location.href = '../admin/dashboard.html'; }, 300);
 }
 
 function forgotEntry() {
   var v = $('l_phone') ? $('l_phone').value.trim() : '';
-  if (isOpsAccount(v)) { toast('运营账号请联系超级管理员重置密码'); return; }
+  if (isOpsAccount(v)) { toast('运营/单位账号请联系平台管理员重置密码'); return; }
   go('forgot');
 }
 
-function finishLogin(p) {
-  var st = PHONES[p];
-  if (!st) {
-    showUnappliedModal(p);
+function finishLogin(phone, pwd) {
+  var p = partnerByPhone(phone);
+  if (!p) {
+    var app = appByPhone(phone);
+    if (app) {
+      if (pwd !== null && (app.pwd || 'Test1234') !== pwd) { err('e_lc', '账号或密码错误'); return; }
+      var appUnit = unitOf(app.unit || app.org);
+      S.user = { phone: app.phone, role: 'SALES', unitId: appUnit ? appUnit.id : '', unitName: app.unit || app.org, name: app.name, st: app.status };
+      localStorage.setItem('lili_partner_user', JSON.stringify(S.user));
+      toast(app.status === 'REJECTED' ? '申请未通过，正在查看详情' : '入驻申请审核中，正在查看进度');
+      setTimeout(function() { go('status'); }, 300);
+      return;
+    }
+    showUnappliedModal(phone);
     return;
   }
-  if (st === 'FROZEN') {
-    err('e_lc', '您的合伙人合作权限已被暂停，如有疑问请联系官方客服人员');
+  if (p.status === 'RESIGNED') {
+    err('e_lc', '该销售账号已离职并完成客户交接，原推荐码 ' + p.code + ' 已作废');
+    toast('账号已离职交接');
+    return;
+  }
+  if (p.status === 'FROZEN') {
+    err('e_lc', '您的销售合作权限已被冻结，如有疑问请联系所属单位或官方客服');
     toast('账号权限已被冻结');
     return;
   }
-  S.user = { phone: p, st: st };
+  if (pwd !== null && (p.pwd || 'Test1234') !== pwd) { err('e_lc', '账号或密码错误'); return; }
+  var unitObj = unitOf(p.unit);
+  S.user = { phone: p.phone, role: 'SALES', unitId: unitObj ? unitObj.id : '', unitName: p.unit, name: p.name, st: 'APPROVED' };
   localStorage.setItem('lili_partner_user', JSON.stringify(S.user));
-  toast('登录成功！正在进入合伙人中心...');
-  setTimeout(function() { go(st === 'APPROVED' ? 'promotion' : 'status'); }, 300);
+  toast('登录成功！正在进入销售工作台...');
+  setTimeout(function() { go('promotion'); }, 300);
 }
 
 function showUnappliedModal(p) {
@@ -232,11 +305,11 @@ function showUnappliedModal(p) {
       '<div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-4 border border-amber-100">',
         '<i data-lucide="alert-circle" class="w-6 h-6"></i>',
       '</div>',
-      '<h3 class="text-base font-bold text-slate-title">尚未申请合伙人</h3>',
-      '<p class="text-xs text-slate-body mt-2 leading-relaxed">手机号 <span class="font-bold text-slate-title">' + p + '</span> 尚未提交立理合伙人入驻资质。请先完成申请，官方审核通过后即可获得推广分佣权限。</p>',
+      '<h3 class="text-base font-bold text-slate-title">账号未建档</h3>',
+      '<p class="text-xs text-slate-body mt-2 leading-relaxed">手机号 <span class="font-bold text-slate-title">' + esc(p) + '</span> 尚未建档。请联系您的合作单位负责人获取专属邀请链接注册，或由单位在团队管理中直接添加。</p>',
       '<div class="mt-6 flex space-x-2">',
         '<button type="button" onclick="$(\'unapplied-modal\').remove()" class="flex-1 py-2.5 rounded-full border border-surface-border text-xs font-semibold text-slate-body hover:bg-surface-subtle transition-all">返回登录</button>',
-        '<button type="button" onclick="S.pending=\'' + p + '\';S.done=false;$(\'unapplied-modal\').remove();go(\'apply\')" class="flex-1 py-2.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shadow-brand-500/30 transition-all">立即申请</button>',
+        '<button type="button" onclick="S.pending=\'' + esc(p) + '\';S.done=false;$(\'unapplied-modal\').remove();location.href=\'apply.html?unit=UNIT-001\'" class="flex-1 py-2.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shadow-brand-500/30 transition-all">体验专属链接注册</button>',
       '</div>',
     '</div>'
   ].join('');

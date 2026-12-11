@@ -34,6 +34,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         合伙人管理
       </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
       <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         订单管理
@@ -41,6 +45,10 @@
       <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
       </a>
       <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -100,10 +108,15 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=17"></script>
   <script>
 function renderDashboardView(container) {
-  const m = dashMetrics(PARTNERS);
+  const isU = isUnitAdmin();
+  const myUnits = isU ? adminUnitList().map(u => u.name) : [];
+  const dashUnits = isU
+    ? (dashUnitsSel.length ? myUnits.filter(u => dashUnitsSel.indexOf(u) >= 0) : myUnits.slice())
+    : availDashUnits().filter(u => dashUnitsSel.length ? dashUnitsSel.indexOf(u) >= 0 : true);
+  const m = dashMetrics(isU ? PARTNERS.filter(p => dashUnits.indexOf(p.unit) >= 0) : scopedPartners());
   const userShare = m.gmv > 0 ? Math.round(m.userGmv / m.gmv * 100) : 0;
   const orgShare = 100 - userShare;
   const conv = m.cust > 0 ? Math.round(m.paying / m.cust * 1000) / 10 : 0;
@@ -129,20 +142,17 @@ function renderDashboardView(container) {
       <div style="margin-top:4px; font-size:12px; color:var(--muted-foreground);">${sub}</div>
     </div>`;
 
-  const dashUnits = availDashUnits().filter(u => dashUnitsSel.indexOf(u) >= 0);
   const unitCards = dashUnits.map(u => {
     const ps = PARTNERS.filter(p => p.unit === u);
     const d = dashMetrics(ps);
+    const uObj = unitOf(u);
     return `<div class="content-card" style="margin-bottom:0;">
       <div class="card-header-bar" style="padding:13px 18px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="width:26px; height:26px; border-radius:8px; background:var(--muted); display:flex; align-items:center; justify-content:center; color:#3F3F46;">${ic(I.building)}</span>
-          <span class="card-header-title">${u}</span>
+          <span class="card-header-title">${esc(u)}</span>
+          ${uObj ? `<span class="badge badge-blue" style="font-size:10.5px;">首 ${uObj.first_rate}% / 续 ${uObj.renew_rate}%</span>` : ''}
         </div>
-        <span class="badge badge-neutral" title="${ps.length} 位合伙人" style="display:inline-flex; align-items:center; gap:4px;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span class="num">${ps.length}</span>
-        </span>
       </div>
       <div style="padding:14px 18px 16px;">
         <div style="font-size:12px; color:var(--muted-foreground);">总成交 GMV</div>
@@ -171,7 +181,12 @@ function renderDashboardView(container) {
   container.innerHTML = `
     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px;">
       <div>
-        <h1 style="font-size:22px; font-weight:700; letter-spacing:-0.02em;">数据看板</h1>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h1 style="font-size:22px; font-weight:700; letter-spacing:-0.02em;">数据看板</h1>
+          ${isU
+            ? `<span class="badge badge-blue">${myUnits.length > 1 ? '多单位汇总 · 仅统计本人负责单位' : '仅展示本单位数据'}</span>`
+            : '<span class="badge badge-neutral">立理总后台 · 全平台</span>'}
+        </div>
         <div style="font-size:12.5px; color:var(--muted-foreground); margin-top:4px;">最新数据截止 ${DASH_TODAY}</div>
       </div>
       <div style="position:relative;">
@@ -238,13 +253,13 @@ function renderDashboardView(container) {
     </div>
 
     <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px;">
-      <h2 style="font-size:15px; font-weight:600;">分单位数据</h2>
-      <div style="display:flex; align-items:center; gap:10px;">
+      <h2 style="font-size:15px; font-weight:600;">${isU && myUnits.length < 2 ? '本单位业绩概览' : '分单位数据'}</h2>
+      ${!isU || myUnits.length > 1 ? `<div style="display:flex; align-items:center; gap:10px;">
         <button class="btn btn-outline btn-sm" style="display:inline-flex; align-items:center; gap:5px;" onclick="openDashUnitModal()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           <span>设置</span>
         </button>
-      </div>
+      </div>` : ''}
     </div>
     ${dashUnits.length ? `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
       ${unitCards}

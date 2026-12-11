@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订单与结算 - 立理 S1 分销管理系统</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div id="app-layout">
+  <aside id="app-sidebar">
+    <div class="sidebar-brand">
+      <div>
+        <div class="brand-title">
+          立理 <span class="brand-badge">S1</span>
+        </div>
+        <div class="brand-sub">分销管理系统</div>
+      </div>
+    </div>
+
+    <div class="sidebar-menu-wrap">
+      <div class="menu-group-header">管理后台</div>
+      <a class="sidebar-menu-item" href="dashboard.html" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        数据看板
+      </a>
+      <a class="sidebar-menu-item" href="applications.html" id="nav-applications">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        申请审核
+      </a>
+      <a class="sidebar-menu-item" href="partners.html" id="nav-list">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        合伙人管理
+      </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
+      <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单管理
+      </a>
+      <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
+      </a>
+      <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        系统设置
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-profile-summary">
+        <div class="user-avatar-circle">赤</div>
+        <div class="user-meta-texts">
+          <div class="user-meta-name">赤道银河负责人</div>
+          <div class="user-meta-role">合作单位管理员</div>
+        </div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted-foreground);"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </aside>
+
+  <main id="app-main">
+    <header id="app-header">
+      <div class="header-left">
+        <button class="btn-icon-square" title="Toggle Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+      <div class="header-right">
+        <div class="search-pill-box" onclick="toast('快捷搜索本单位订单或销售 (⌘ K)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>搜索</span>
+          <span class="kbd-badge">⌘ K</span>
+        </div>
+        <button class="btn-round-icon" onclick="navigate('settings')" title="系统设置">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="user-avatar-circle" style="width:28px; height:28px; font-size:12px; cursor:pointer;" onclick="toast('当前单位管理员')">赤</div>
+      </div>
+    </header>
+
+    <div id="main-view-container"></div>
+  </main>
+</div>
+
+<div id="app-toast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-text">操作已完成</span>
+</div>
+
+<div id="modal-root"></div>
+<div id="drawer-root"></div>
+
+  <script src="js/common.js?v=17"></script>
+  <script>
+let uoTab = 'flow'; // 'flow' | 'org' | 'settle'
+let uoKw = '';
+let uoSales = 'ALL';
+let uoStatus = 'ALL';
+let uoOrgStatus = 'ALL';
+let uoSettleSource = 'ALL';
+
+function renderUnitOrdersView(container) {
+  const uObj = adminUnitObj() || UNIT_LIST[0];
+  const uName = uObj.name;
+  const stats = unitCommissionStats(uName);
+  const unitPartners = PARTNERS.filter(p => p.unit === uName);
+  const tabBtn = (k, label) => `<button class="seg-tab-btn ${uoTab === k ? 'active' : ''}" onclick="uoTab='${k}'; renderUnitOrdersView(document.getElementById('main-view-container'))">${label}</button>`;
+
+  let kpiHtml = '';
+  let bodyHtml = '';
+
+  if (uoTab === 'flow') {
+    const userTotal = round2(stats.userSettleable + stats.frozen + stats.userSettled);
+    const userGmv = round2(unitPartners.reduce((a, p) => a + partnerSales(p, 'user'), 0));
+    const offsetSources = stats.unrecovered > 0 ? unitOffsetSourceOrders(uName) : [];
+    kpiHtml = `
+      ${stats.unrecovered > 0 ? renderOffsetTraceCardHtml({
+        title: `待追回提醒${offsetSources.length ? `（关联退单 ${offsetSources.length} 笔）` : ''}`,
+        rightText: `待追回 ¥${fmtC(stats.unrecovered)}`,
+        descHtml: `贵单位当前有 <strong>¥${fmtC(stats.unrecovered)}</strong> 待追回分润（因历史已打款结算订单发生退款产生），将在立理下次月度结算时从可结算金额中自动抵扣；不足部分结转下期继续抵扣。`,
+        orders: offsetSources,
+        closeDrawerId: '',
+        marginBottom: '14px'
+      }) : ''}
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:18px;">
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px; border-color:#FED7AA; background:linear-gradient(135deg,#FFF8F5 0%,#FFFFFF 100%);">
+          <div style="font-size:12px; color:#9A3412; font-weight:600;">个人订单成交 GMV</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:#EA580C; margin-top:6px;">¥${formatNum(userGmv)}</div>
+          <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">已扣减退单净成交额</div>
+        </div>
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
+          <div style="font-size:12px; color:var(--muted-foreground); font-weight:600;">单位个人订单总佣金</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:var(--foreground); margin-top:6px;">¥${fmtC(userTotal)}</div>
+          <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">首单 ${uObj.first_rate}% / 续单 ${uObj.renew_rate}% · 未结退单已自动抵扣</div>
+        </div>
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
+          <div style="font-size:12px; color:var(--muted-foreground); font-weight:600;">当前可结算</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:#15803D; margin-top:6px;">¥${fmtC(stats.userSettleable)}</div>
+        </div>
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
+          <div style="font-size:12px; color:var(--muted-foreground); font-weight:600;">冻结中佣金</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:#A16207; margin-top:6px;">¥${fmtC(stats.frozen)}</div>
+          <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">按 T+${GLOBAL_CONFIG.unfreeze_days} 及年卡 12 期分月解冻</div>
+        </div>
+      </div>`;
+
+    const kw = uoKw.trim().toLowerCase();
+    const list = allUserOrders().filter(({ p, o }) => {
+      if (p.unit !== uName) return false;
+      if (uoSales !== 'ALL' && p.id !== uoSales) return false;
+      if (uoStatus === 'PAID' && ordIsRefunded(o)) return false;
+      if (uoStatus === 'REFUNDED' && !ordIsRefunded(o)) return false;
+      if (kw) {
+        return o.id.toLowerCase().includes(kw) || (o.customer_phone || '').includes(kw) || p.name.toLowerCase().includes(kw);
+      }
+      return true;
+    });
+    const rows = pagedList('unit-flow-orders', list);
+    bodyHtml = `
+      <div class="filter-card">
+        <div class="filter-inputs-grid">
+          <div class="filter-field" style="flex:2; min-width:220px;">
+            <span class="field-label">关键词</span>
+            <input class="input-control" type="text" placeholder="订单号、客户手机号、销售姓名" value="${esc(uoKw)}" oninput="uoKw=this.value; resetPage('unit-flow-orders'); renderUnitOrdersView(document.getElementById('main-view-container'))">
+          </div>
+          <div class="filter-field" style="flex:1;">
+            <span class="field-label">归属销售</span>
+            <select class="input-control" onchange="uoSales=this.value; resetPage('unit-flow-orders'); renderUnitOrdersView(document.getElementById('main-view-container'))">
+              <option value="ALL" ${uoSales==='ALL'?'selected':''}>全部团队销售</option>
+              ${unitPartners.map(p => `<option value="${p.id}" ${uoSales===p.id?'selected':''}>${esc(p.name)}${p.status==='RESIGNED'?' (已离职)':''}</option>`).join('')}
+            </select>
+          </div>
+          <div class="filter-field" style="flex:1;">
+            <span class="field-label">订单状态</span>
+            <select class="input-control" onchange="uoStatus=this.value; resetPage('unit-flow-orders'); renderUnitOrdersView(document.getElementById('main-view-container'))">
+              <option value="ALL" ${uoStatus==='ALL'?'selected':''}>全部状态</option>
+              <option value="PAID" ${uoStatus==='PAID'?'selected':''}>已支付</option>
+              <option value="REFUNDED" ${uoStatus==='REFUNDED'?'selected':''}>已退款</option>
+            </select>
+          </div>
+          <button class="btn btn-outline" onclick="uoKw=''; uoSales='ALL'; uoStatus='ALL'; resetPage('unit-flow-orders'); renderUnitOrdersView(document.getElementById('main-view-container'))">重置</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="official-table">
+          <thead><tr><th>订单编号</th><th>下单客户</th><th>商品名称</th><th>归属销售</th><th>订单状态</th><th>订单金额</th><th>单位比例</th><th>本单佣金</th><th>下单时间</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
+          <tbody>
+            ${list.length === 0 ? '<tr><td colspan="10" style="text-align:center; padding:36px; color:var(--muted-foreground);">暂无符合条件的团队个人订单</td></tr>' : rows.map(({ p, o, lines }) => {
+              const refunded = (o.refunds || []).reduce((a, r) => a + r.amount, 0);
+              const total = round2(lines.reduce((a, l) => a + l.settled + l.remaining, 0));
+              const isRenew = o.order_type === 'RENEW';
+              return `<tr>
+                <td><span class="code-badge">${o.id}</span></td>
+                <td class="num">${esc(displayCustomerPhone(o.customer_phone))}</td>
+                <td>
+                  <strong>${esc(o.product)}</strong>
+                  <div style="margin-top:2px;">${isRenew ? '<span class="badge badge-neutral">续单</span>' : '<span class="badge badge-blue">首单</span>'}</div>
+                </td>
+                <td>${esc(p.name)}${p.status === 'RESIGNED' ? ' <span class="badge badge-neutral">已离职</span>' : ''}</td>
+                <td>${ordIsRefunded(o) ? `<span class="badge badge-danger">已退款</span><div style="font-size:11px; color:var(--destructive); margin-top:2px;">已退 ¥${formatNum(refunded)}</div>` : '<span class="badge badge-success">已支付</span>'}</td>
+                <td class="num">¥${formatNum(o.pay_amount)}</td>
+                <td class="num">${o.rate}%</td>
+                <td><strong class="num" style="color:${total > 0 ? '#15803D' : 'var(--muted-foreground)'};">${total > 0 ? '+¥' + fmtC(total) : '¥0.00'}</strong></td>
+                <td style="color:var(--muted-foreground); font-size:12px;">${o.created_at}</td>
+                <td class="col-sticky" style="text-align:right;">
+                  <button class="btn btn-outline btn-sm" onclick="showOrderLines('${o.id}')">订单详情</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        ${pagerBar('unit-flow-orders', list.length)}
+      </div>`;
+  } else if (uoTab === 'org') {
+    const orgTotal = round2(stats.orgRemain + stats.orgSettled);
+    const orgGmv = round2(unitPartners.reduce((a, p) => a + partnerSales(p, 'org'), 0));
+    kpiHtml = `
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:18px;">
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px; border-color:#FED7AA; background:linear-gradient(135deg,#FFF8F5 0%,#FFFFFF 100%);">
+          <div style="font-size:12px; color:#9A3412; font-weight:600;">机构订单成交 GMV</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:#EA580C; margin-top:6px;">¥${formatNum(orgGmv)}</div>
+          <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">已过审生效机构合同总额</div>
+        </div>
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
+          <div style="font-size:12px; color:var(--muted-foreground); font-weight:600;">机构订单总佣金</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:var(--foreground); margin-top:6px;">¥${fmtC(orgTotal)}</div>
+          <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">仅统计立理审核通过的机构合同</div>
+        </div>
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
+          <div style="font-size:12px; color:var(--muted-foreground); font-weight:600;">待结算机构佣金</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:#A16207; margin-top:6px;">¥${fmtC(stats.orgRemain)}</div>
+          <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">随客户回款由立理财务核销给单位</div>
+        </div>
+      </div>`;
+
+    const kw = uoKw.trim().toLowerCase();
+    const list = ORG_REQUESTS.filter(r => {
+      const p = PARTNERS.find(x => x.id === r.partner_id);
+      if ((p ? p.unit : r.unit) !== uName) return false;
+      if (uoOrgStatus !== 'ALL' && r.status !== uoOrgStatus) return false;
+      if (kw) {
+        return r.org.toLowerCase().includes(kw) || r.contract_no.toLowerCase().includes(kw) || r.partner_name.toLowerCase().includes(kw);
+      }
+      return true;
+    });
+    const rows = pagedList('unit-org-orders', list);
+    bodyHtml = `
+      <div class="filter-card">
+        <div class="filter-inputs-grid">
+          <div class="filter-field" style="flex:2; min-width:220px;">
+            <span class="field-label">关键词</span>
+            <input class="input-control" type="text" placeholder="机构名称、合同编号、发起销售" value="${esc(uoKw)}" oninput="uoKw=this.value; resetPage('unit-org-orders'); renderUnitOrdersView(document.getElementById('main-view-container'))">
+          </div>
+          <div class="filter-field" style="flex:1;">
+            <span class="field-label">审核状态</span>
+            <select class="input-control" onchange="uoOrgStatus=this.value; resetPage('unit-org-orders'); renderUnitOrdersView(document.getElementById('main-view-container'))">
+              <option value="ALL" ${uoOrgStatus==='ALL'?'selected':''}>全部状态</option>
+              <option value="PENDING" ${uoOrgStatus==='PENDING'?'selected':''}>待立理审核</option>
+              <option value="APPROVED" ${uoOrgStatus==='APPROVED'?'selected':''}>已通过</option>
+              <option value="REJECTED" ${uoOrgStatus==='REJECTED'?'selected':''}>已拒绝</option>
+            </select>
+          </div>
+          <button class="btn btn-outline" onclick="uoKw=''; uoOrgStatus='ALL'; resetPage('unit-org-orders'); renderUnitOrdersView(document.getElementById('main-view-container'))">重置</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="official-table">
+          <thead><tr><th>合同编号</th><th>机构名称</th><th>发起销售</th><th>性质</th><th>合同金额</th><th>核定比例</th><th>预计佣金</th><th>审核状态</th><th>提交时间</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
+          <tbody>
+            ${list.length === 0 ? '<tr><td colspan="10" style="text-align:center; padding:36px; color:var(--muted-foreground);">暂无本单位机构订单</td></tr>' : rows.map(r => {
+              const rate = r.rate != null ? r.rate : (r.order_type === 'RENEW' ? uObj.renew_rate : uObj.first_rate);
+              const comm = round2(r.amount * rate / 100);
+              const badge = r.status === 'PENDING' ? '<span class="badge badge-warning">待立理审核</span>' : (r.status === 'APPROVED' ? '<span class="badge badge-success">已通过</span>' : '<span class="badge badge-danger">已拒绝</span>');
+              return `<tr>
+                <td><span class="code-badge">${esc(r.contract_no)}</span></td>
+                <td><strong>${esc(r.org)}</strong></td>
+                <td>${esc(r.partner_name)}</td>
+                <td>${r.order_type === 'RENEW' ? '<span class="badge badge-neutral">续单</span>' : '<span class="badge badge-blue">首单</span>'}</td>
+                <td class="num">¥${formatNum(r.amount)}</td>
+                <td class="num">${r.status === 'APPROVED' ? rate + '%' : '待定（参考 ' + rate + '%）'}</td>
+                <td><strong class="num" style="color:${r.status === 'REJECTED' ? 'var(--muted-foreground)' : '#15803D'};">¥${fmtC(comm)}</strong></td>
+                <td>${badge}</td>
+                <td style="color:var(--muted-foreground); font-size:12px;">${r.created_at}</td>
+                <td class="col-sticky" style="text-align:right;">
+                  <button class="btn btn-outline btn-sm" onclick="openOrgReviewDrawer('${r.id}')">详情</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        ${pagerBar('unit-org-orders', list.length)}
+      </div>`;
+  } else {
+    const histList = scopedSettlementHistory().filter(s => uoSettleSource === 'ALL' || s.source === uoSettleSource);
+    const histAll = scopedSettlementHistory();
+    const userHist = histAll.filter(s => s.source !== 'ORG');
+    const orgHist = histAll.filter(s => s.source === 'ORG');
+    const userSettled = round2(userHist.reduce((a, s) => a + (s.points || 0), 0));
+    const orgSettled = round2(orgHist.reduce((a, s) => a + (s.points || 0), 0));
+    kpiHtml = `
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:18px;">
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px; min-height:106px; border-color:#FED7AA; background:linear-gradient(135deg,#FFF8F5 0%,#FFFFFF 100%);">
+          <div style="font-size:12px; color:#9A3412; font-weight:600;">已结算 · 个人订单</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:#EA580C; margin-top:6px;">¥${fmtC(userSettled)}</div>
+        </div>
+        <div class="content-card" style="margin-bottom:0; padding:16px 18px; min-height:106px; border-color:#BFDBFE; background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 100%);">
+          <div style="font-size:12px; color:#1E40AF; font-weight:600;">已结算 · 机构订单</div>
+          <div class="num" style="font-size:24px; font-weight:800; color:#1D4ED8; margin-top:6px;">¥${fmtC(orgSettled)}</div>
+        </div>
+      </div>`;
+
+    const rows = pagedList('unit-settle-hist', histList);
+    bodyHtml = `
+      <div class="filter-card">
+        <div class="filter-inputs-grid">
+          <div class="filter-field" style="max-width:220px;">
+            <span class="field-label">结算来源</span>
+            <select class="input-control" onchange="uoSettleSource=this.value; resetPage('unit-settle-hist'); renderUnitOrdersView(document.getElementById('main-view-container'))">
+              <option value="ALL" ${uoSettleSource==='ALL'?'selected':''}>全部类型</option>
+              <option value="USER" ${uoSettleSource==='USER'?'selected':''}>个人订单</option>
+              <option value="ORG" ${uoSettleSource==='ORG'?'selected':''}>机构订单</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="official-table">
+          <thead><tr><th>结算单号</th><th>结算来源</th><th>结算内容</th><th>结算金额</th><th>打款凭证号</th><th>经办人</th><th>核销时间</th><th>备注</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
+          <tbody>
+            ${histList.length === 0 ? '<tr><td colspan="9" style="text-align:center; padding:36px; color:var(--muted-foreground);">暂无立理打款结算记录</td></tr>' : rows.map(s => {
+              const sub = s.source === 'ORG' ? esc(s.org_name || '机构合同') : '个人订单汇总';
+              return `<tr>
+                <td><span class="code-badge">${esc(s.settle_id)}</span></td>
+                <td>${s.source === 'ORG' ? '<span class="badge badge-blue">机构订单</span>' : '<span class="badge badge-neutral">个人订单</span>'}</td>
+                <td>${sub}</td>
+                <td><strong class="num" style="color:#15803D;">¥${fmtC(s.points)}</strong>${s.offset > 0 ? `<div style="font-size:10.5px; color:var(--destructive); margin-top:2px;">已抵扣待追回 ¥${fmtC(s.offset)}</div>` : ''}</td>
+                <td>${s.voucher ? `<span class="code-badge">${esc(s.voucher)}</span>` : '—'}</td>
+                <td>${esc(s.operator)}</td>
+                <td style="color:var(--muted-foreground); font-size:12px;">${esc(s.settle_time)}</td>
+                <td style="color:var(--muted-foreground); font-size:12px; max-width:220px;" title="${esc(s.remark)}">${esc(s.remark)}</td>
+                <td class="col-sticky" style="text-align:right;">
+                  <button class="btn btn-outline btn-sm" onclick="openSettleDetail('${esc(s.settle_id)}')">查看明细</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        ${pagerBar('unit-settle-hist', histList.length)}
+      </div>`;
+  }
+
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">订单与结算${adminUnitList().length > 1 ? '' : ' · ' + esc(uName)}</h1>
+          ${adminUnitSwitcherHtml()}
+        </div>
+      </div>
+    </div>
+    <div class="segmented-tabs">
+      ${tabBtn('flow', '个人订单')}
+      ${tabBtn('org', '机构订单')}
+      ${tabBtn('settle', '结算明细')}
+    </div>
+    ${kpiHtml}
+    ${bodyHtml}
+  `;
+}
+
+function renderCurrentPage() {
+  renderUnitOrdersView(document.getElementById('main-view-container'));
+}
+
+function startPage() {
+  initAdminNav('nav-unit-orders');
+  renderCurrentPage();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startPage);
+} else {
+  startPage();
+}
+  </script>
+</body>
+</html>

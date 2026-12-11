@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>成员管理 - 立理 S1 分销管理系统</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .perm-item { display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:13px; color:var(--foreground); background:#fff; cursor:pointer; transition:border-color .2s, background .2s; }
+    .perm-item:hover { border-color:#D4D4D8; background:#FAFAFA; }
+    .perm-check { appearance:none; -webkit-appearance:none; width:18px; height:18px; border-radius:50%; border:1.5px solid #D4D4D8; background:#fff; cursor:pointer; position:relative; flex:none; margin:0; transition:background .2s, border-color .2s; }
+    .perm-check:checked { background:#09090B; border-color:#09090B; }
+    .perm-check:checked::after { content:''; position:absolute; left:5px; top:2px; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+    .member-switch { appearance:none; -webkit-appearance:none; width:38px; height:22px; border-radius:999px; background:#E4E4E7; position:relative; cursor:pointer; transition:background .2s; flex:none; margin:0; }
+    .member-switch:checked { background:#09090B; }
+    .member-switch::after { content:''; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:left .2s; }
+    .member-switch:checked::after { left:18px; }
+    .unit-dd { position:relative; }
+    .unit-dd-btn { width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:0 12px; height:38px; border:1px solid var(--border); border-radius:8px; background:#fff; font-size:13px; cursor:pointer; color:var(--foreground); text-align:left; }
+    .unit-dd-btn .unit-dd-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .unit-dd-panel { display:none; margin-top:6px; background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.08); max-height:184px; overflow:auto; padding:6px; }
+    .unit-dd-option { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; font-size:13px; color:var(--foreground); cursor:pointer; }
+    .unit-dd-option:hover { background:#FAFAFA; }
+  </style>
+</head>
+<body>
+
+<div id="app-layout">
+  <!-- 官方侧边栏 (1:1 复刻) -->
+  <aside id="app-sidebar">
+    <div class="sidebar-brand">
+      <div>
+        <div class="brand-title">
+          立理 <span class="brand-badge">S1</span>
+        </div>
+        <div class="brand-sub">分销管理系统</div>
+      </div>
+    </div>
+
+    <div class="sidebar-menu-wrap">
+      <div class="menu-group-header">管理后台</div>
+      <a class="sidebar-menu-item" href="dashboard.html" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        数据看板
+      </a>
+      <a class="sidebar-menu-item" href="applications.html" id="nav-applications">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        申请审核
+      </a>
+      <a class="sidebar-menu-item" href="partners.html" id="nav-list">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        合伙人管理
+      </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
+      <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单管理
+      </a>
+      <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
+      </a>
+      <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        系统设置
+      </a>
+    </div>
+
+    <!-- 用户信息卡片 -->
+    <div class="sidebar-footer">
+      <div class="user-profile-summary">
+        <div class="user-avatar-circle">张</div>
+        <div class="user-meta-texts">
+          <div class="user-meta-name">陈嘉禾</div>
+          <div class="user-meta-role">超级管理员</div>
+        </div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted-foreground);"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </aside>
+
+  <!-- 主体工作区 -->
+  <main id="app-main">
+    <!-- 官方顶栏 -->
+    <header id="app-header">
+      <div class="header-left">
+        <button class="btn-icon-square" title="Toggle Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+      <div class="header-right">
+        <div class="search-pill-box" onclick="toast('快捷搜索合伙人或订单 (⌘ K)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>搜索</span>
+          <span class="kbd-badge">⌘ K</span>
+        </div>
+        <button class="btn-round-icon" onclick="navigate('settings')" title="系统设置">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="user-avatar-circle" style="width:28px; height:28px; font-size:12px; cursor:pointer;" onclick="toast('当前管理员: ' + (ADMIN_SESSION.name || '陈嘉禾'))">张</div>
+      </div>
+    </header>
+
+    <!-- 动态视图区域 -->
+    <div id="main-view-container"></div>
+  </main>
+</div>
+
+<!-- Toast 组件 -->
+<div id="app-toast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-text">操作已完成</span>
+</div>
+
+<!-- 弹窗容器 -->
+<div id="modal-root"></div>
+
+<!-- 抽屉容器 -->
+<div id="drawer-root"></div>
+
+  <script src="js/common.js?v=17"></script>
+  <script>
+function memberRoleOptions(selected) {
+  return `<option value="" disabled ${selected ? '' : 'selected'}>请选择角色</option>` + ADMIN_ROLES.filter(r => !r.locked).map(r =>
+    `<option value="${r.id}" ${selected === r.id ? 'selected' : ''}>${esc(r.name)}</option>`
+  ).join('') + (selected && !ADMIN_ROLES.some(r => r.id === selected)
+    ? `<option value="" selected>请选择角色</option>` : '');
+}
+
+function onMemberRoleChange(sel, prefix) {
+  const wrap = document.getElementById(prefix + '-unit-wrap');
+  if (wrap) wrap.style.display = isUnitRole(sel.value) ? '' : 'none';
+  closeAllUnitPanels();
+}
+
+function closeAllUnitPanels() {
+  document.querySelectorAll('.unit-dd-panel').forEach(p => { p.style.display = 'none'; });
+}
+
+function toggleUnitPanel(prefix) {
+  const panel = document.getElementById(prefix + '-unit-panel');
+  if (!panel) return;
+  const open = panel.style.display === 'block';
+  closeAllUnitPanels();
+  if (open) return;
+  panel.style.display = 'block';
+}
+
+function updateUnitLabel(prefix) {
+  const checks = Array.from(document.querySelectorAll('.' + prefix + '-unit-check'));
+  const names = checks.filter(c => c.checked).map(c => c.dataset.name || '').filter(Boolean);
+  const label = document.getElementById(prefix + '-unit-label');
+  if (!label) return;
+  label.textContent = names.length ? names.join('、') : '请选择单位';
+  label.style.color = names.length ? 'var(--foreground)' : 'var(--muted-foreground)';
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.unit-dd')) closeAllUnitPanels();
+});
+window.addEventListener('resize', closeAllUnitPanels);
+document.addEventListener('scroll', function(e) {
+  if (!e.target.closest || !e.target.closest('.unit-dd')) closeAllUnitPanels();
+}, true);
+
+function isUnitRole(roleId) {
+  const r = roleById(roleId);
+  return !!(r && (r.scope === 'UNIT' || r.unit_role || r.id === 'R-UNIT'));
+}
+
+function memberSwitchHtml(m) {
+  if (m.is_super) {
+    return `<span style="display:inline-flex; align-items:center; gap:8px;" title="超级管理员默认启用，不可停用">
+      <span style="width:34px; height:20px; border-radius:999px; background:#16A34A; position:relative; display:inline-block; flex:none;">
+        <span style="position:absolute; top:2px; left:16px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2);"></span>
+      </span>
+      <span style="font-size:12px; color:#15803D;">已启用</span>
+    </span>`;
+  }
+  return `<button type="button" onclick="toggleMemberEnabled('${m.id}')" class="cursor-pointer" style="display:inline-flex; align-items:center; gap:8px; background:none; border:none; padding:0; cursor:pointer;">
+    <span style="width:34px; height:20px; border-radius:999px; background:${m.enabled ? '#16A34A' : '#D4D4D8'}; position:relative; display:inline-block; flex:none; transition:background .2s;">
+      <span style="position:absolute; top:2px; left:${m.enabled ? '16px' : '2px'}; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:left .2s;"></span>
+    </span>
+    <span style="font-size:12px; color:${m.enabled ? '#15803D' : 'var(--muted-foreground)'};">${m.enabled ? '已启用' : '已停用'}</span>
+  </button>`;
+}
+
+function renderMembersView(container) {
+  const rows = ADMIN_MEMBERS;
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">成员管理</h1>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted-foreground); margin-top:4px;">管理平台后台登录账号、角色与启用状态；可见菜单由「角色管理」统一配置，超级管理员密码不可修改。</div>
+      </div>
+      <button class="btn btn-primary" onclick="openAddMemberModal()">+ 新增成员</button>
+    </div>
+
+    <div class="table-container">
+      <table class="official-table">
+        <thead>
+          <tr>
+            <th>成员名称</th>
+            <th>账号</th>
+            <th>是否启用</th>
+            <th class="col-sticky" style="text-align:right;">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.length === 0 ? `
+            <tr><td colspan="4" style="text-align:center; padding:48px; color:var(--muted-foreground);">暂无成员，点击右上角新增</td></tr>
+          ` : rows.map(m => `
+            <tr>
+              <td>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <strong>${esc(m.name)}</strong>
+                  ${m.is_super ? '<span class="badge badge-blue">超级管理员</span>' : `<span class="badge badge-blue">${esc(memberRoleLabel(m))}</span>`}
+                </div>
+                <div style="font-size:11px; color:var(--muted-foreground); margin-top:2px;">创建于 ${esc(m.created_at || '-')}${isUnitRole(m.role_id) ? ' · 所属单位：' + esc(((Array.isArray(m.unit_names) && m.unit_names.length) ? m.unit_names : (m.unit_name ? [m.unit_name] : [])).join('、') || '未绑定') : ''}</div>
+              </td>
+              <td><span class="code-badge">${esc(m.account)}</span></td>
+              <td>${memberSwitchHtml(m)}</td>
+              <td class="col-sticky" style="text-align:right; white-space:nowrap;">
+                <button class="btn btn-outline btn-sm" ${m.is_super ? 'disabled title="超级管理员不可编辑"' : `onclick="openMemberEditModal('${m.id}')"`} style="${m.is_super ? 'opacity:.45; cursor:not-allowed;' : ''}">编辑</button>
+                <button class="btn btn-ghost btn-sm" ${m.is_super ? 'disabled title="超级管理员不可停用"' : `onclick="toggleMemberEnabled('${m.id}')"`} style="${m.is_super ? 'opacity:.45; cursor:not-allowed;' : ''}">${m.is_super ? '停用' : (m.enabled ? '停用' : '启用')}</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function openAddMemberModal() {
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-mask show" id="modal-add-member" onclick="if(event.target===this)closeModal('modal-add-member')">
+      <div class="modal-dialog" style="max-width:520px;">
+        <div class="modal-dialog-header">
+          <h3>新增成员</h3>
+          <button class="btn-ghost" style="padding:4px;" onclick="closeModal('modal-add-member')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-dialog-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-group-label">成员名称 <span class="req">*</span></label>
+              <input class="form-input-full" id="m-name" placeholder="如：李明" maxlength="20">
+            </div>
+            <div class="form-group">
+              <label class="form-group-label">登录账号 <span class="req">*</span></label>
+              <input class="form-input-full" id="m-account" placeholder="字母开头 4-20 位" maxlength="20">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-group-label">初始密码 <span class="req">*</span></label>
+            <input class="form-input-full" id="m-pwd" value="Test1234" placeholder="至少 6 位">
+          </div>
+          <div class="form-group">
+            <label class="form-group-label">角色 <span class="req">*</span></label>
+            <select class="form-input-full" id="m-role" onchange="onMemberRoleChange(this, 'm')">
+              ${memberRoleOptions('')}
+            </select>
+            <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">可见菜单与数据范围由「角色管理」统一配置</div>
+          </div>
+          <div class="form-group" id="m-unit-wrap" style="display:none;">
+            <label class="form-group-label">所属单位（可多选） <span class="req">*</span></label>
+            <div class="unit-dd">
+              <button type="button" class="unit-dd-btn" id="m-unit-btn" onclick="toggleUnitPanel('m')">
+                <span class="unit-dd-label" id="m-unit-label" style="color:var(--muted-foreground);">请选择单位</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; color:var(--muted-foreground);"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="unit-dd-panel" id="m-unit-panel">
+                ${UNIT_LIST.map(u => `
+                  <label class="unit-dd-option">
+                    <input type="checkbox" class="m-unit-check perm-check" value="${esc(u.id)}" data-name="${esc(u.name)}" onchange="updateUnitLabel('m')">
+                    ${esc(u.name)}
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">可同时管理多个单位的合伙人、订单与结算数据</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-group-label">启用状态</label>
+            <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:#fff;">
+              <input type="checkbox" id="m-enabled" class="member-switch" checked onchange="this.nextElementSibling.textContent = this.checked ? '已启用' : '已停用'">
+              <span style="font-size:13px; font-weight:600; color:var(--foreground);">已启用</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-dialog-footer">
+          <button class="btn btn-outline" onclick="closeModal('modal-add-member')">取消</button>
+          <button class="btn btn-primary" onclick="saveNewMember()">确认新增</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function saveNewMember() {
+  const name = (document.getElementById('m-name').value || '').trim();
+  const account = (document.getElementById('m-account').value || '').trim();
+  const pwd = (document.getElementById('m-pwd').value || '').trim();
+  const enabled = document.getElementById('m-enabled').checked;
+  const roleId = document.getElementById('m-role').value || '';
+  const roleObj = roleById(roleId);
+  const perms = roleObj ? (roleObj.menus || []).filter(k => ADMIN_MODULES.some(x => x.key === k)) : [];
+  const unitRole = isUnitRole(roleId);
+  const unitIds = unitRole ? Array.from(document.querySelectorAll('.m-unit-check:checked')).map(el => el.value) : [];
+  const unitObjs = UNIT_LIST.filter(u => unitIds.indexOf(u.id) >= 0);
+  if (name.length < 2) { alert('请输入至少 2 个字的成员名称'); return; }
+  if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(account)) { alert('登录账号需为字母开头，4-20 位字母、数字或下划线'); return; }
+  if (!pwd || pwd.length < 6) { alert('请输入至少 6 位初始密码'); return; }
+  if (!roleObj) { alert('请为成员选择角色'); return; }
+  if (unitRole && !unitObjs.length) { alert('请至少选择一个所属单位'); return; }
+  if (ADMIN_MEMBERS.some(m => m.account === account) || UNIT_LIST.some(u => u.admin_account === account)) {
+    alert('该账号已存在，请更换');
+    return;
+  }
+  ADMIN_MEMBERS.push({
+    id: 'MB-' + String(Date.now()).slice(-6),
+    name, account, pwd, perms, enabled,
+    role_id: roleId,
+    unit_id: unitObjs.length ? unitObjs[0].id : '',
+    unit_name: unitObjs.length ? unitObjs[0].name : '',
+    unit_ids: unitObjs.map(u => u.id),
+    unit_names: unitObjs.map(u => u.name),
+    is_super: false,
+    created_at: nowTime()
+  });
+  saveAdminStore();
+  closeModal('modal-add-member');
+  renderActiveView();
+  toast(`已新增成员「${name}」，账号 ${account}`);
+}
+
+function openMemberEditModal(id) {
+  const m = ADMIN_MEMBERS.find(x => x.id === id);
+  if (!m) return;
+  if (m.is_super) { toast('超级管理员不可编辑'); return; }
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-mask show" id="modal-member-edit" onclick="if(event.target===this)closeModal('modal-member-edit')">
+      <div class="modal-dialog" style="max-width:520px;">
+        <div class="modal-dialog-header">
+          <h3>编辑成员</h3>
+          <button class="btn-ghost" style="padding:4px;" onclick="closeModal('modal-member-edit')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-dialog-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-group-label">姓名 <span class="req">*</span></label>
+              <input class="form-input-full" id="me-name" value="${esc(m.name)}" placeholder="如：李明" maxlength="20">
+            </div>
+            <div class="form-group">
+              <label class="form-group-label">账号 <span class="req">*</span></label>
+              <input class="form-input-full" id="me-account" value="${esc(m.account)}" placeholder="字母开头 4-20 位" maxlength="20">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-group-label">登录密码</label>
+            <input class="form-input-full" id="me-pwd" placeholder="留空则不修改；如需重置请输入至少 6 位">
+          </div>
+          <div class="form-group">
+            <label class="form-group-label">角色 <span class="req">*</span></label>
+            <select class="form-input-full" id="me-role" onchange="onMemberRoleChange(this, 'me')">
+              ${memberRoleOptions(m.role_id || '')}
+            </select>
+            <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">可见菜单与数据范围由「角色管理」统一配置</div>
+          </div>
+          <div class="form-group" id="me-unit-wrap" style="display:${isUnitRole(m.role_id) ? '' : 'none'};">
+            <label class="form-group-label">所属单位（可多选） <span class="req">*</span></label>
+            <div class="unit-dd">
+              <button type="button" class="unit-dd-btn" id="me-unit-btn" onclick="toggleUnitPanel('me')">
+                <span class="unit-dd-label" id="me-unit-label" style="color:var(--muted-foreground);">请选择单位</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; color:var(--muted-foreground);"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="unit-dd-panel" id="me-unit-panel">
+                ${(() => {
+                  const ids = (Array.isArray(m.unit_ids) && m.unit_ids.length) ? m.unit_ids : (m.unit_id ? [m.unit_id] : []);
+                  return UNIT_LIST.map(u => `
+                    <label class="unit-dd-option">
+                      <input type="checkbox" class="me-unit-check perm-check" value="${esc(u.id)}" data-name="${esc(u.name)}" ${ids.indexOf(u.id) >= 0 ? 'checked' : ''} onchange="updateUnitLabel('me')">
+                      ${esc(u.name)}
+                    </label>`).join('');
+                })()}
+              </div>
+            </div>
+            <div style="font-size:11.5px; color:var(--muted-foreground); margin-top:4px;">可同时管理多个单位的合伙人、订单与结算数据</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-group-label">启用状态</label>
+            <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:#fff;">
+              <input type="checkbox" id="me-enabled" class="member-switch" ${m.enabled ? 'checked' : ''} onchange="this.nextElementSibling.textContent = this.checked ? '已启用' : '已停用'">
+              <span style="font-size:13px; font-weight:600; color:var(--foreground);">${m.enabled ? '已启用' : '已停用'}</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-dialog-footer">
+          <button class="btn btn-outline" onclick="closeModal('modal-member-edit')">取消</button>
+          <button class="btn btn-primary" onclick="saveMemberEdit('${m.id}')">保存修改</button>
+        </div>
+      </div>
+    </div>`;
+  updateUnitLabel('me');
+}
+
+function saveMemberEdit(id) {
+  const m = ADMIN_MEMBERS.find(x => x.id === id);
+  if (!m) return;
+  if (m.is_super) { alert('超级管理员不可编辑'); return; }
+  const name = (document.getElementById('me-name').value || '').trim();
+  const account = (document.getElementById('me-account').value || '').trim();
+  const pwd = (document.getElementById('me-pwd').value || '').trim();
+  const enabled = document.getElementById('me-enabled').checked;
+  const roleId = document.getElementById('me-role').value || '';
+  const roleObj = roleById(roleId);
+  const perms = roleObj ? (roleObj.menus || []).filter(k => ADMIN_MODULES.some(x => x.key === k)) : [];
+  const unitRole = isUnitRole(roleId);
+  const unitIds = unitRole ? Array.from(document.querySelectorAll('.me-unit-check:checked')).map(el => el.value) : [];
+  const unitObjs = UNIT_LIST.filter(u => unitIds.indexOf(u.id) >= 0);
+  if (name.length < 2) { alert('请输入至少 2 个字的成员名称'); return; }
+  if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(account)) { alert('登录账号需为字母开头，4-20 位字母、数字或下划线'); return; }
+  if (pwd && pwd.length < 6) { alert('新密码至少 6 位'); return; }
+  if (!roleObj) { alert('请为成员选择角色'); return; }
+  if (unitRole && !unitObjs.length) { alert('请至少选择一个所属单位'); return; }
+  if (ADMIN_MEMBERS.some(x => x.id !== id && x.account === account) || UNIT_LIST.some(u => u.admin_account === account)) {
+    alert('该账号已存在，请更换');
+    return;
+  }
+  m.name = name;
+  m.account = account;
+  if (pwd) m.pwd = pwd;
+  m.enabled = enabled;
+  m.perms = perms;
+  m.role_id = roleId;
+  m.unit_id = unitObjs.length ? unitObjs[0].id : '';
+  m.unit_name = unitObjs.length ? unitObjs[0].name : '';
+  m.unit_ids = unitObjs.map(u => u.id);
+  m.unit_names = unitObjs.map(u => u.name);
+  saveAdminStore();
+  closeModal('modal-member-edit');
+  renderActiveView();
+  toast(`已保存成员「${name}」的修改`);
+}
+
+function toggleMemberEnabled(id) {
+  const m = ADMIN_MEMBERS.find(x => x.id === id);
+  if (!m) return;
+  if (m.is_super) { toast('超级管理员不可停用'); return; }
+  m.enabled = !m.enabled;
+  saveAdminStore();
+  renderActiveView();
+  toast(m.enabled ? `已启用成员【${m.name}】` : `已停用成员【${m.name}】，该账号将无法登录`);
+}
+
+function renderCurrentPage() {
+  if (!memberCan('members')) { window.location.replace(memberFirstPage(adminPerms())); return; }
+  renderMembersView(document.getElementById('main-view-container'));
+}
+
+function startPage() {
+  initAdminNav('nav-members');
+  renderCurrentPage();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startPage);
+} else {
+  startPage();
+}
+  </script>
+</body>
+</html>

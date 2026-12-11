@@ -34,6 +34,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         合伙人管理
       </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
       <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         订单管理
@@ -41,6 +45,10 @@
       <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
       </a>
       <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -100,10 +108,11 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=17"></script>
   <script>
 function renderPartnerDetailView(container, p, activeTab = 'orders') {
   if (!['orders', 'orgs', 'settlements'].includes(activeTab)) activeTab = 'orders';
+  const rt = partnerRates(p);
   const tabPts = activeTab === 'orgs'
     ? partnerTabPoints(p, 'org')
     : (activeTab === 'settlements' ? p.points : partnerTabPoints(p, 'user'));
@@ -112,49 +121,55 @@ function renderPartnerDetailView(container, p, activeTab = 'orders') {
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px;">
       <div>
         <div style="font-size: 12px; color: var(--muted-foreground); margin-bottom: 4px;">
-          <a onclick="navigate('list')" style="color: var(--muted-foreground); text-decoration:none; cursor:pointer;">合伙人管理</a>
+          <a onclick="navigate('list')" style="color: var(--muted-foreground); text-decoration:none; cursor:pointer;">合伙人（销售）管理</a>
           <span style="margin: 0 4px">/</span>
-          <span>档案详情</span>
+          <span>销售档案详情</span>
         </div>
         <h1 style="font-size: 24px; font-weight: 700; color: var(--foreground); display: flex; align-items: center; gap: 10px;">
-          ${p.name}
-          ${p.channel_type === 'INTERNAL' ? '<span class="badge badge-blue">内部渠道</span>' : '<span class="badge badge-neutral">外部渠道</span>'}
-          ${p.status === 'NORMAL' ? '<span class="badge badge-success">正常</span>' : ''}
+          ${esc(p.name)}
+          <span class="badge badge-blue">${esc(p.unit)}</span>
+          ${p.status === 'NORMAL' ? '<span class="badge badge-success">在职</span>' : ''}
+          ${p.status === 'RESIGNED' ? '<span class="badge badge-neutral">已离职</span>' : ''}
           ${p.status === 'FROZEN' ? '<span class="badge badge-warning">已冻结</span>' : ''}
         </h1>
         <div style="font-size: 13px; color: var(--muted-foreground); margin-top: 4px;">
-          ${p.org} · 加入时间: ${p.join_time}
+          所属单位：${esc(p.unit)} · 加入时间: ${p.join_time}
         </div>
       </div>
 
-      <div style="display: flex; gap: 8px;">
-        <button class="btn btn-outline btn-sm" onclick="openModifyRateModal('${p.id}')">修改分成比例</button>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openEditProfileModal('${p.id}')">编辑资料</button>
         ${p.status === 'NORMAL' ? `
-          <button class="btn btn-outline btn-sm" style="color:#A16207;" onclick="openFreezeModal('${p.id}')">冻结账号</button>
-        ` : `
-          <button class="btn btn-outline btn-sm" style="color:#15803D;" onclick="unfreezePartner('${p.id}')">解冻恢复</button>
-        `}
+          <button type="button" class="btn btn-outline btn-sm" onclick="openHandoverModal('${p.id}')">离职交接</button>
+          <button type="button" class="btn btn-outline btn-sm" style="color:#A16207; border-color:#FDE68A; background:#FFFBEB;" onclick="openFreezeModal('${p.id}')">冻结账号</button>
+        ` : p.status === 'FROZEN' ? `
+          <button type="button" class="btn btn-outline btn-sm" style="color:#15803D; border-color:#BBF7D0; background:#F0FDF4;" onclick="unfreezePartner('${p.id}')">解冻恢复</button>
+        ` : ''}
       </div>
     </div>
 
+    ${p.status === 'RESIGNED' ? `
+      <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-md); padding:10px 14px; font-size:12.5px; color:#92400E; margin-bottom:18px;">
+        该销售已于 <strong>${esc(p.handover_time || '-')}</strong> 完成离职交接：原推荐码 <span class="code-badge">${p.code}</span> 已作废，名下客户已整体迁移至 <strong>${esc(p.handover_to_name || '-')}</strong>，交接前历史在途订单仍记在原销售名下按单位结算。
+      </div>
+    ` : ''}
+
     <!-- 档案基础 KV 卡片 -->
     <div class="content-card" style="padding: 16px 20px; margin-bottom: 22px;">
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; font-size: 13px;">
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; font-size: 13px;">
         <div>
           <span style="color: var(--muted-foreground); font-size: 12px; display:block; margin-bottom:2px;">手机号码</span>
           <strong class="num">${p.phone}</strong>
         </div>
         <div>
           <span style="color: var(--muted-foreground); font-size: 12px; display:block; margin-bottom:2px;">专属推荐码 (4位)</span>
-          <span class="code-badge">${p.code}</span>
+          <span class="code-badge" style="${p.status !== 'NORMAL' ? 'text-decoration:line-through; opacity:0.6;' : ''}">${p.code}</span>
+          ${p.status !== 'NORMAL' ? '<span style="font-size:11px; color:var(--destructive); margin-left:6px;">已作废</span>' : ''}
         </div>
         <div>
-          <span style="color: var(--muted-foreground); font-size: 12px; display:block; margin-bottom:2px;">当前分成比例（首购 / 续购）</span>
-          <strong class="num">${p.first_rate}% / ${p.renew_rate}%</strong>
-        </div>
-        <div>
-          <span style="color: var(--muted-foreground); font-size: 12px; display:block; margin-bottom:2px;">微信号</span>
-          <span>${p.wx || '-'}</span>
+          <span style="color: var(--muted-foreground); font-size: 12px; display:block; margin-bottom:2px;">单位分成比例（首单 / 续单）</span>
+          <strong class="num">${rt.first}% / ${rt.renew}%</strong>
+          <div style="font-size:11px; color:var(--muted-foreground); margin-top:2px;">按单位统一核定（仅单位可见）</div>
         </div>
       </div>
     </div>
@@ -168,7 +183,7 @@ function renderPartnerDetailView(container, p, activeTab = 'orders') {
         机构订单
       </button>
       <button class="seg-tab-btn ${activeTab==='settlements'?'active':''}" onclick="navigate('partner/${p.id}/settlements')">
-        结算历史
+        单位结算记录
       </button>
     </div>
 
@@ -176,48 +191,41 @@ function renderPartnerDetailView(container, p, activeTab = 'orders') {
     ${activeTab === 'settlements' ? '' : activeTab === 'orgs' ? `
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px;">
       <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
-        <div style="font-size: 12px; color: var(--muted-foreground);">累计总金额 (机构订单)</div>
+        <div style="font-size: 12px; color: var(--muted-foreground);">预计贡献佣金（机构订单）</div>
         <div style="font-size: 24px; font-weight: 700; margin-top: 4px;" class="num">¥${fmtC(tabPts.total)}</div>
         <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">按合同核定比例计算的佣金池</div>
       </div>
       <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
         <div style="font-size: 12px; color: var(--muted-foreground);">当前可结算金额</div>
         <div style="font-size: 24px; font-weight: 700; color: #15803D; margin-top: 4px;" class="num">¥${fmtC(tabPts.withdrawable)}</div>
-        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">审批通过即可按订单结算</div>
+        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">审批通过即可按订单结算给单位</div>
       </div>
       <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
         <div style="font-size: 12px; color: var(--muted-foreground);">累计已结算金额</div>
         <div style="font-size: 24px; font-weight: 700; color: var(--foreground); margin-top: 4px;" class="num">¥${fmtC(tabPts.settled)}</div>
-        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">财务已转账核销履约</div>
+        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">财务已转账核销给单位</div>
       </div>
     </div>` : `
-    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 22px;">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;">
       <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
-        <div style="font-size: 12px; color: var(--muted-foreground);">累计总金额 (扣除退款)</div>
+        <div style="font-size: 12px; color: var(--muted-foreground);">预计贡献佣金</div>
         <div style="font-size: 24px; font-weight: 700; margin-top: 4px;" class="num">¥${fmtC(tabPts.total)}</div>
-        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">历史净产生佣金总额</div>
+        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">历史净产生佣金，已扣除未结算退单</div>
       </div>
       <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
         <div style="font-size: 12px; color: var(--muted-foreground);">当前可结算金额</div>
         <div style="font-size: 24px; font-weight: 700; color: #15803D; margin-top: 4px;" class="num">¥${fmtC(tabPts.withdrawable)}</div>
-        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">随时可线下打款核销</div>
+        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">已解冻，可随单位月结核销</div>
       </div>
       <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
         <div style="font-size: 12px; color: var(--muted-foreground);">冻结中金额</div>
         <div style="font-size: 24px; font-weight: 700; color: #A16207; margin-top: 4px;" class="num">¥${fmtC(tabPts.frozen)}</div>
-        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">到期 T+7 自动解冻</div>
+        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">到期 T+${GLOBAL_CONFIG.unfreeze_days} 自动解冻</div>
       </div>
       <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
         <div style="font-size: 12px; color: var(--muted-foreground);">累计已结算金额</div>
         <div style="font-size: 24px; font-weight: 700; color: var(--foreground); margin-top: 4px;" class="num">¥${fmtC(tabPts.settled)}</div>
-        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">财务已转账核销履约</div>
-      </div>
-      <div class="content-card" style="margin-bottom:0; padding:16px 18px;">
-        <div style="font-size: 12px; color: var(--muted-foreground);">待追回金额 (异常)</div>
-        <div style="font-size: 24px; font-weight: 700; color: ${tabPts.unrecovered > 0 ? 'var(--destructive)' : 'var(--muted-foreground)'}; margin-top: 4px;" class="num">
-          ¥${fmtC(tabPts.unrecovered)}
-        </div>
-        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">${tabPts.unrecovered > 0 ? '需在下期打款中扣减' : '账目正常无欠款'}</div>
+        <div style="font-size: 11px; color: var(--muted-foreground); margin-top: 4px;">财务已随单位月结打款核销</div>
       </div>
     </div>`}
 
@@ -226,27 +234,6 @@ function renderPartnerDetailView(container, p, activeTab = 'orders') {
       ${renderDetailTabTable(p, activeTab)}
     </div>
   `;
-}
-
-// 按维度（个人订单 / 机构订单）汇总合伙人佣金，用于详情页选项卡下方的金额卡片
-function partnerTabPoints(p, kind) {
-  let w = 0, f = 0, s = 0, short = 0;
-  p.orders.forEach(o => {
-    const isOrg = orderKind(o) === 'ORG';
-    if ((kind === 'org') !== isOrg) return;
-    orderLines(o, p).forEach(l => {
-      s += l.settled;
-      if (kind === 'org') {
-        if (l.state !== 'SETTLED') w += l.remaining;
-      } else if (l.state === 'UNLOCKED') w += l.remaining;
-      else if (l.state === 'FROZEN') f += l.remaining;
-    });
-    if (kind !== 'org') short += (o._refundShort || 0);
-  });
-  return {
-    total: round2(w + f + s), withdrawable: round2(w), frozen: round2(f), settled: round2(s),
-    unrecovered: Math.max(0, round2(short - (p._offsetPaid || 0)))
-  };
 }
 
 function renderDetailTabTable(p, tab) {
@@ -283,7 +270,7 @@ function renderDetailTabTable(p, tab) {
             const isOrg = o.kind === 'ORG';
             return `<tr>
               <td><span class="code-badge">${o.id}</span></td>
-              <td>${isOrg ? `<strong>${o.org_name}</strong>` : `<strong class="num">${o.customer_phone}</strong>`}</td>
+              <td>${isOrg ? `<strong>${o.org_name}</strong>` : `<strong class="num">${esc(displayCustomerPhone(o.customer_phone))}</strong>`}</td>
               ${isOrg ? '' : `<td style="font-size:12.5px;">${productName(o)}<div style="margin-top:3px;">${productTagHtml(o)}</div></td>`}
               <td>${payBadge}</td>
               <td class="num">¥${formatNum(o.pay_amount)}${refunded > 0 ? `<div style="font-size:10.5px; color:var(--muted-foreground); margin-top:2px;">已退 ¥${formatNum(refunded)}</div>` : ''}</td>
@@ -303,7 +290,37 @@ function renderDetailTabTable(p, tab) {
 
   if (tab === 'settlements') {
     const key = 'det-settle-' + p.id;
-    const rows = pagedList(key, p.settlements);
+    const batches = [];
+    SETTLEMENT_HISTORY.forEach(h => {
+      if (h.source === 'ORG') {
+        if (h.partner_id !== p.id || !h.org_order_id) return;
+        batches.push({
+          settle_id: h.settle_id,
+          source: 'ORG',
+          amount: h.points,
+          voucher: h.voucher,
+          time: h.settle_time,
+          orders: [{ order_id: h.org_order_id, content: (h.org_name || '机构合同') + ' · 机构结算', points: h.points }]
+        });
+      } else {
+        const mine = (h.lines || []).filter(l => l.partner_id === p.id);
+        if (!mine.length) return;
+        batches.push({
+          settle_id: h.settle_id,
+          source: 'USER',
+          amount: round2(mine.reduce((a, l) => a + (l.amt || 0), 0)),
+          voucher: h.voucher,
+          time: h.settle_time,
+          orders: mine.map(l => ({
+            order_id: l.order_id,
+            content: (l.source || '个人订单') + (l.n > 1 ? ' · 第 ' + l.k + '/' + l.n + ' 期' : ''),
+            points: l.amt
+          }))
+        });
+      }
+    });
+    batches.sort((a, b) => String(b.time).localeCompare(String(a.time)));
+    const rows = pagedList(key, batches);
     return `
       <table class="official-table">
         <thead>
@@ -312,29 +329,27 @@ function renderDetailTabTable(p, tab) {
             <th>结算来源</th>
             <th>结算金额</th>
             <th>财务打款凭证号</th>
-            <th>经办人</th>
             <th>核销时间</th>
-            <th>打款备注</th>
+            <th class="col-sticky" style="text-align:right;">操作</th>
           </tr>
         </thead>
         <tbody>
-          ${p.settlements.length === 0 ? '<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无核销记录</td></tr>' :
-          rows.map(s => {
-            const hist = SETTLEMENT_HISTORY.find(h => h.settle_id === s.batch_no);
-            return `
+          ${batches.length === 0 ? '<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无结算记录</td></tr>' :
+          rows.map(s => `
             <tr>
-              <td><span class="code-badge">${s.batch_no}</span></td>
-              <td>${hist && hist.source === 'ORG' ? '<span class="badge badge-blue">机构订单</span>' : '<span class="badge badge-neutral">个人订单</span>'}</td>
-              <td><strong class="num" style="color: #15803D;">¥${fmtC(s.points)}</strong></td>
+              <td><span class="code-badge">${s.settle_id}</span></td>
+              <td>${s.source === 'ORG' ? '<span class="badge badge-blue">机构订单</span>' : '<span class="badge badge-neutral">个人订单</span>'}</td>
+              <td><strong class="num" style="color:#15803D;">¥${fmtC(s.amount)}</strong></td>
               <td><span class="code-badge">${s.voucher}</span></td>
-              <td>${s.operator}</td>
-              <td style="color: var(--muted-foreground); font-size:12px;">${s.time}</td>
-              <td style="color: var(--muted-foreground); font-size:12px;">${s.remark}</td>
+              <td style="color:var(--muted-foreground); font-size:12px;">${s.time}</td>
+              <td class="col-sticky" style="text-align:right; white-space:nowrap;">
+                <button class="btn btn-outline btn-sm" onclick="showSettleDetail('${s.settle_id}', '${p.id}')">查看明细</button>
+              </td>
             </tr>
-          `; }).join('')}
+          `).join('')}
         </tbody>
       </table>
-      ${pagerBar(key, p.settlements.length)}
+      ${pagerBar(key, batches.length)}
     `;
   }
 
@@ -342,14 +357,86 @@ function renderDetailTabTable(p, tab) {
 }
 
 
-function renderCurrentPage() {
-  
-var params = new URLSearchParams(location.search);
-var pId = params.get('partnerId') || (PARTNERS[0] ? PARTNERS[0].id : 'p1');
-var pTab = params.get('tab') || 'orders';
-var currentPartner = PARTNERS.find(function(it){ return it.id === pId; }) || PARTNERS[0];
-renderPartnerDetailView(document.getElementById("main-view-container"), currentPartner, pTab);
+function showSettleDetail(settleId, partnerId, pageNo) {
+  const p = PARTNERS.find(x => x.id === partnerId);
+  const h = SETTLEMENT_HISTORY.find(x => x.settle_id === settleId);
+  if (!p || !h) { toast('未找到该结算单'); return; }
+  let source = '个人订单';
+  let amount = 0;
+  let orders = [];
+  if (h.source === 'ORG') {
+    source = '机构订单';
+    amount = h.points;
+    orders = [{ order_id: h.org_order_id, content: (h.org_name || '机构合同') + ' · 机构结算', points: h.points }];
+  } else {
+    orders = (h.lines || []).filter(l => l.partner_id === partnerId).map(l => ({
+      order_id: l.order_id,
+      content: (l.source || '个人订单') + (l.n > 1 ? ' · 第 ' + l.k + '/' + l.n + ' 期' : ''),
+      points: l.amt
+    }));
+    amount = round2(orders.reduce((a, o) => a + (o.points || 0), 0));
+  }
+  const pageSize = 10;
+  const totalPages = Math.max(1, Math.ceil(orders.length / pageSize));
+  const curPage = Math.min(Math.max(1, Number(pageNo) || 1), totalPages);
+  const pageOrders = orders.slice((curPage - 1) * pageSize, curPage * pageSize);
+  document.getElementById('drawer-root').innerHTML = `
+    <div class="drawer-mask show" id="drawer-partner-settle" onclick="if(event.target===this)closeDrawer('drawer-partner-settle')">
+      <div class="drawer-panel" style="width:640px; max-width:96vw;">
+        <div class="drawer-header">
+          <div>
+            <h3 style="font-size:15px; font-weight:600;">结算明细 · ${esc(settleId)}</h3>
+            <div style="font-size:12px; color:var(--muted-foreground); margin-top:2px;">结算来源：${source} · 核销时间：${esc(h.settle_time || '-')} · 凭证 ${esc(h.voucher || '-')}</div>
+          </div>
+          <button class="btn-ghost" style="padding:4px;" onclick="closeDrawer('drawer-partner-settle')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px;">
+            <div><div style="font-size:11.5px; color:var(--muted-foreground);">结算来源</div><div style="font-size:13px; font-weight:600; margin-top:2px;">${source}</div></div>
+            <div><div style="font-size:11.5px; color:var(--muted-foreground);">结算金额</div><div class="num" style="font-size:13px; font-weight:700; color:#15803D; margin-top:2px;">¥${fmtC(amount)}</div></div>
+            <div><div style="font-size:11.5px; color:var(--muted-foreground);">核销时间</div><div style="font-size:13px; margin-top:2px;">${esc(h.settle_time || '-')}</div></div>
+            <div><div style="font-size:11.5px; color:var(--muted-foreground);">打款凭证号</div><div style="font-size:12.5px; margin-top:2px;"><span class="code-badge">${esc(h.voucher || '-')}</span></div></div>
+            <div style="grid-column:span 2;"><div style="font-size:11.5px; color:var(--muted-foreground);">打款备注</div><div style="font-size:12.5px; margin-top:2px; color:var(--muted-foreground);">${esc(h.remark || '-')}</div></div>
+          </div>
+          <div style="font-size:12px; font-weight:700; margin-bottom:8px;">本次结算包含的订单（共 ${orders.length} 条）</div>
+          <div style="border:1px solid var(--border); border-radius:10px; overflow:hidden;">
+            <table class="official-table" style="width:100%;">
+              <thead><tr><th>订单编号</th><th>结算内容</th><th style="text-align:right;">结算金额</th></tr></thead>
+              <tbody>
+                ${orders.length === 0 ? '<tr><td colspan="3" style="text-align:center; padding:20px; color:var(--muted-foreground);">该结算单未关联订单明细</td></tr>' :
+                pageOrders.map(o => `<tr>
+                  <td><span class="code-badge">${esc(o.order_id || '-')}</span></td>
+                  <td style="font-size:12.5px;">${esc(o.content || '-')}</td>
+                  <td class="num" style="text-align:right;"><strong style="color:#15803D;">¥${fmtC(o.points || 0)}</strong></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${orders.length > pageSize ? `
+          <div class="table-pager" style="margin-top:12px;">
+            <div class="pager-total">共 ${orders.length} 条 · 第 ${curPage}/${totalPages} 页</div>
+            <div class="pager-actions">
+              <button class="pager-arrow" ${curPage <= 1 ? 'disabled' : ''} onclick="showSettleDetail('${esc(settleId)}', '${p.id}', ${curPage - 1})">‹ 上一页</button>
+              <button class="pager-arrow" ${curPage >= totalPages ? 'disabled' : ''} onclick="showSettleDetail('${esc(settleId)}', '${p.id}', ${curPage + 1})">下一页 ›</button>
+            </div>
+          </div>` : ''}
+        </div>
+        <div class="drawer-footer">
+          <button class="btn btn-outline" onclick="closeDrawer('drawer-partner-settle')">关闭</button>
+        </div>
+      </div>
+    </div>`;
+}
 
+function renderCurrentPage() {
+var pool = scopedPartners();
+var params = new URLSearchParams(location.search);
+var pId = params.get('partnerId') || (pool[0] ? pool[0].id : 'p1');
+var pTab = params.get('tab') || 'orders';
+var currentPartner = pool.find(function(it){ return it.id === pId; }) || pool[0];
+renderPartnerDetailView(document.getElementById("main-view-container"), currentPartner, pTab);
 }
 
 function startPage() {

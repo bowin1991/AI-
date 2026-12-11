@@ -34,6 +34,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         合伙人管理
       </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
       <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         订单管理
@@ -41,6 +45,10 @@
       <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
       </a>
       <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -100,10 +108,12 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=17"></script>
   <script>
 function renderOrdersView(container) {
-  const userOrders = allUserOrders();
+  const isU = isUnitAdmin();
+  const uName = adminUnitName();
+  const userOrders = allUserOrders().filter(({ p }) => !isU || p.unit === uName);
   const tabBtn = (key, label) => `<button class="seg-tab-btn ${orderSubTab === key ? 'active' : ''}" onclick="orderSubTab='${key}'; resetPage('orders-user'); resetPage('orders-org'); renderOrdersView(document.getElementById('main-view-container'))">${label}</button>`;
   let body = '';
   if (orderSubTab === 'user') {
@@ -122,7 +132,7 @@ function renderOrdersView(container) {
         <div class="filter-inputs-grid">
           <div class="filter-field" style="flex: 2; min-width: 280px;">
             <span class="field-label">关键词</span>
-            <input class="input-control" type="text" placeholder="订单编号、客户手机号、合伙人姓名" value="${ordKw}" oninput="ordKw=this.value; resetPage('orders-user'); renderOrdersView(document.getElementById('main-view-container'))">
+            <input class="input-control" type="text" placeholder="订单编号、客户手机号、销售姓名" value="${esc(ordKw)}" oninput="ordKw=this.value; resetPage('orders-user'); renderOrdersView(document.getElementById('main-view-container'))">
           </div>
           <div class="filter-field" style="flex: 1;">
             <span class="field-label">订单状态</span>
@@ -137,7 +147,7 @@ function renderOrdersView(container) {
       </div>
       <div class="table-container">
         <table class="official-table">
-          <thead><tr><th>订单编号</th><th>下单客户</th><th>商品名称</th><th>归属合伙人</th><th>订单状态</th><th>订单金额</th><th>分成比例</th><th>本单佣金</th><th>下单时间</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
+          <thead><tr><th>订单编号</th><th>下单客户</th><th>商品名称</th><th>归属单位 / 销售</th><th>订单状态</th><th>订单金额</th><th>单位比例</th><th>本单佣金</th><th>下单时间</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
           <tbody>${filteredUserOrders.length === 0 ? '<tr><td colspan="10" style="text-align:center; padding:32px; color:var(--muted-foreground);">没有符合条件的订单</td></tr>' : pagedUserOrders.map(({ p, o, lines }) => {
             const netPoints = Math.max(0, o.points - (o._recover || 0));
             const refunded = (o.refunds || []).reduce((a, r) => a + r.amount, 0);
@@ -150,7 +160,7 @@ function renderOrdersView(container) {
               <td><span class="code-badge">${o.id}</span></td>
               <td><strong class="num">${o.customer_phone}</strong></td>
               <td style="font-size:12.5px;">${productName(o)}<div style="margin-top:3px;">${productTagHtml(o)}</div></td>
-              <td><strong>${p.name}</strong><div style="font-size:11.5px; color:var(--muted-foreground);">${p.channel_type === 'INTERNAL' ? '内部' : '外部'}渠道</div></td>
+              <td><strong>${esc(p.unit)}</strong><div style="font-size:11.5px; color:var(--muted-foreground);">销售：${esc(p.name)}${p.status === 'RESIGNED' ? '（已离职）' : ''}</div></td>
               <td>${payBadge}</td>
               <td class="num">¥${formatNum(o.pay_amount)}${refunded > 0 ? `<div style="font-size:10.5px; color:var(--muted-foreground); margin-top:2px;">已退 ¥${formatNum(refunded)}</div>` : ''}</td>
               <td class="num">${o.rate}%</td>
@@ -161,16 +171,29 @@ function renderOrdersView(container) {
               </td></tr>`; }).join('')}
           </tbody>
         </table>
-        ${pagerBar('orders-user', userOrders.length)}
+        ${pagerBar('orders-user', filteredUserOrders.length)}
       </div>`;
   } else {
-    const filteredOrgReqs = ORG_REQUESTS.filter(r => orgStatusTab === 'ALL' || orgReqState(r) === orgStatusTab)
+    const okw = orgKw.trim().toLowerCase();
+    const filteredOrgReqs = scopedOrgRequests().filter(r => {
+      if (!(orgStatusTab === 'ALL' || orgReqState(r) === orgStatusTab)) return false;
+      if (!okw) return true;
+      return (r.org || '').toLowerCase().includes(okw)
+        || (r.contract_no || '').toLowerCase().includes(okw)
+        || (r.partner_name || '').toLowerCase().includes(okw);
+    })
       .sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
     const pagedOrgReqs = pagedList('orders-org', filteredOrgReqs);
     const subTab = (key, label) => `<button class="seg-tab-btn ${orgStatusTab === key ? 'active' : ''}" onclick="orgStatusTab='${key}'; resetPage('orders-org'); renderOrdersView(document.getElementById('main-view-container'))">${label}</button>`;
     body = `
-      <div class="content-card" style="padding:14px 20px; margin-bottom:16px; font-size:12.5px; color:var(--muted-foreground); line-height:1.7;">
-        机构订单由合伙人在合伙人端提交（机构名称、合同编号、合同金额、服务周期、合同扫描件），运营在此<strong style="color:var(--foreground);">审核并核定分成比例</strong>；通过后自动生成机构订单，总佣金 = 合同金额 × 核定比例，财务线下确认回款后到「结算管理 · 待结算机构订单」按订单填写结算金额。
+      <div class="filter-card">
+        <div class="filter-inputs-grid">
+          <div class="filter-field" style="flex: 2; min-width: 260px;">
+            <span class="field-label">机构名称</span>
+            <input class="input-control" type="text" placeholder="机构名称、合同编号、销售姓名" value="${esc(orgKw)}" oninput="orgKw=this.value; resetPage('orders-org'); renderOrdersView(document.getElementById('main-view-container'))">
+          </div>
+          <button class="btn btn-outline" onclick="orgKw=''; resetPage('orders-org'); renderOrdersView(document.getElementById('main-view-container'))">重置</button>
+        </div>
       </div>
       <div class="segmented-tabs" style="margin-bottom:16px;">
         ${subTab('PENDING', '待审核')}
@@ -179,22 +202,27 @@ function renderOrdersView(container) {
       </div>
       <div class="table-container">
         <table class="official-table">
-          <thead><tr><th>申请单号</th><th>机构名称</th><th>归属合伙人</th><th>合同金额</th><th>核定比例</th><th>总佣金</th><th>状态</th><th>提交时间</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
-          <tbody>${filteredOrgReqs.length === 0 ? '<tr><td colspan="9" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无该状态的机构订单</td></tr>' : pagedOrgReqs.map(r => {
+          <thead><tr><th>申请单号</th><th>机构名称</th><th>归属单位 / 销售</th><th>性质</th><th>合同金额</th><th>核定比例</th><th>总佣金</th><th>状态</th><th>提交时间</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
+          <tbody>${filteredOrgReqs.length === 0 ? '<tr><td colspan="10" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无该状态的机构订单</td></tr>' : pagedOrgReqs.map(r => {
             const st = orgReqState(r);
             const rate = orgReqRate(r);
             const pool = rate != null ? round2(r.amount * rate / 100) : 0;
+            const p = PARTNERS.find(x => x.id === r.partner_id);
+            const uNm = (p && p.unit) || r.unit || '—';
+            const judged = rate != null;
+            const isRenew = r.order_type === 'RENEW';
             return `<tr>
               <td><span class="code-badge">${r.id}</span>${r.order_id ? `<div style="font-size:11px; color:var(--muted-foreground); margin-top:3px;">订单 ${r.order_id}</div>` : ''}</td>
               <td><strong>${esc(r.org)}</strong><div style="font-size:11.5px; color:var(--muted-foreground);">合同 ${esc(r.contract_no)} · ${r.months} 个月</div></td>
-              <td><strong>${r.partner_name}</strong><div style="font-size:11.5px; color:var(--muted-foreground);">${r.partner_id}</div></td>
+              <td><strong>${esc(uNm)}</strong><div style="font-size:11.5px; color:var(--muted-foreground);">销售：${esc(r.partner_name)}</div></td>
+              <td>${!judged ? '<span class="badge badge-neutral">待核定</span>' : (isRenew ? '<span class="badge badge-neutral">续单</span>' : '<span class="badge badge-blue">首单</span>')}</td>
               <td class="num">¥${formatNum(r.amount)}</td>
-              <td class="num">${rate != null ? rate + '%' : '<span style="color:var(--muted-foreground);">待核定</span>'}</td>
+              <td class="num">${rate != null ? rate + '%' : '<span class="badge badge-neutral">待核定</span>'}</td>
               <td><strong class="num" style="color:${pool > 0 ? '#15803D' : 'var(--muted-foreground)'};">${pool > 0 ? '¥' + fmtC(pool) : '—'}</strong></td>
               <td><span class="badge ${ORG_STATE_BADGE[st]}">${ORG_STATE_LABEL[st]}</span></td>
               <td class="num" style="color:var(--muted-foreground); font-size:11.5px;">${r.created_at}</td>
               <td class="col-sticky" style="text-align:right; white-space:nowrap;">
-                ${st === 'PENDING'
+                ${!isU && st === 'PENDING'
                   ? `<button class="btn btn-primary btn-sm" onclick="openOrgReviewDrawer('${r.id}')">审核</button>`
                   : `<button class="btn btn-outline btn-sm" onclick="openOrgReviewDrawer('${r.id}')">详情</button>`}
               </td></tr>`; }).join('')}
@@ -207,7 +235,10 @@ function renderOrdersView(container) {
   container.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px;">
       <div>
-        <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">订单管理</h1>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">订单管理${isU ? ' · ' + esc(uName) : ''}</h1>
+          ${isU ? '<span class="badge badge-blue">仅本单位订单（只读）</span>' : ''}
+        </div>
       </div>
     </div>
     <div class="segmented-tabs">

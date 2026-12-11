@@ -34,6 +34,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         合伙人管理
       </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
       <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         订单管理
@@ -41,6 +45,10 @@
       <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
       </a>
       <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -100,17 +108,19 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=17"></script>
   <script>
 function renderApplicationsView(container) {
-  let filtered = APPLICATIONS.filter(a => {
+  const isU = isUnitAdmin();
+  const uObj = adminUnitObj();
+  let filtered = scopedApplications().filter(a => {
     if (appStatusTab !== 'ALL' && a.status !== appStatusTab) return false;
     const applyDate = a.apply_time.slice(0, 10);
     if (appFrom && applyDate < appFrom) return false;
     if (appTo && applyDate > appTo) return false;
     if (appKw) {
       const kw = appKw.toLowerCase();
-      return a.name.toLowerCase().includes(kw) || a.phone.includes(kw) || a.org.toLowerCase().includes(kw);
+      return a.name.toLowerCase().includes(kw) || a.phone.includes(kw) || (a.unit || a.org || '').toLowerCase().includes(kw);
     }
     return true;
   });
@@ -120,14 +130,31 @@ function renderApplicationsView(container) {
   const showOperatorCol = appStatusTab !== 'PENDING';
   const colCount = 7 + (showTimeCol ? 1 : 0) + (showOperatorCol ? 1 : 0);
   const pagedRows = pagedList('apps', filtered);
+  const inviteUrl = isU && uObj ? unitInviteUrl(uObj) : '';
 
   container.innerHTML = `
     <!-- 页面标题区 (1:1 官方规范) -->
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px;">
       <div>
-        <h1 style="font-size: 24px; font-weight: 700; color: var(--foreground); letter-spacing: -0.02em;">申请审核</h1>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h1 style="font-size: 24px; font-weight: 700; color: var(--foreground); letter-spacing: -0.02em;">${isU ? '申请审核' + (adminUnitList().length > 1 ? '' : ' · ' + esc(uObj.name)) : '合伙人申请审核'}</h1>
+          ${adminUnitSwitcherHtml()}
+        </div>
+        ${isU ? '' : `<div style="font-size: 12.5px; color: var(--muted-foreground); margin-top: 4px;">展示全部合作单位的销售入驻申请；</div>`}
       </div>
     </div>
+
+    ${isU ? `
+      <div class="content-card" style="padding:14px 18px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; background:#FFF8F5; border-color:#FED7AA;">
+        <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+          <div style="font-size:13px; font-weight:600; color:#9A3412;">邀请添加合伙人（销售）</div>
+          <div style="font-size:12px;">
+            <span class="code-badge" style="word-break:break-all;">${esc(inviteUrl)}</span>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="flex-shrink:0; background:#fff;" onclick="if(navigator.clipboard){navigator.clipboard.writeText('${esc(inviteUrl)}');}toast('已复制邀请链接');">复制链接</button>
+      </div>
+    ` : ''}
 
     <!-- 筛选卡片 (1:1 官方筛选用户样式) -->
     <div class="filter-card">

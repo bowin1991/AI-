@@ -34,6 +34,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         合伙人管理
       </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
       <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         订单管理
@@ -41,6 +45,10 @@
       <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
       </a>
       <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -100,67 +108,70 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=17"></script>
   <script>
 function renderSettlementsView(container) {
+  const isU = isUnitAdmin();
+  const uName = adminUnitName();
   const ukw = settleKw.trim().toLowerCase();
-  const pendingPartners = PARTNERS.filter(p => p.points.withdrawable > 0)
-    .filter(p => settleChannel === 'ALL' || p.channel_type === settleChannel)
-    .filter(p => !ukw || p.name.toLowerCase().includes(ukw) || String(p.phone).includes(ukw));
-  const okw = settleOrgKw.trim();
+  const pendingUnits = unitPendingSummary()
+    .filter(item => !isU || item.unit.name === uName)
+    .filter(item => !ukw || item.unit.name.toLowerCase().includes(ukw) || String(item.unit.admin_account || '').toLowerCase().includes(ukw));
+  const okw = settleOrgKw.trim().toLowerCase();
   const orgPending = allOrgOrders().filter(({ o }) => orgRemainOf(o) > 0)
-    .filter(({ p }) => settleOrgChannel === 'ALL' || p.channel_type === settleOrgChannel)
-    .filter(({ p, o }) => !okw || String(o.org_name || '').includes(okw) || p.name.includes(okw))
+    .filter(({ p }) => !isU || p.unit === uName)
+    .filter(({ p }) => isU || settleOrgUnit === 'ALL' || p.unit === settleOrgUnit)
+    .filter(({ p, o }) => !okw || String(o.org_name || '').toLowerCase().includes(okw) || p.name.toLowerCase().includes(okw) || p.unit.toLowerCase().includes(okw))
     .sort((a, b) => orgRemainOf(b.o) - orgRemainOf(a.o));
+  const histList = scopedSettlementHistory();
   const tabBtn = (key, label) => `<button class="seg-tab-btn ${settleSubTab === key ? 'active' : ''}" onclick="settleSubTab='${key}'; renderSettlementsView(document.getElementById('main-view-container'))">${label}</button>`;
   const headerBtn = '';
 
   let body = '';
   if (settleSubTab === 'pending') {
-    const pagedPending = pagedList('settle-pending', pendingPartners);
+    const pagedPending = pagedList('settle-pending', pendingUnits);
     body = `
-      ${settleFilterBar('pending')}
+      ${isU ? '' : settleFilterBar('pending')}
       <div class="table-container">
         <table class="official-table">
           <thead><tr>
-            <th>合伙人姓名</th><th>单位</th><th>手机号</th><th>渠道</th><th>账号状态</th><th>可结算金额</th><th>最早解冻日</th>
+            <th>合作单位（结算主体）</th><th>单位比例（首/续）</th><th>可结明细</th><th>待追回</th><th>预计实结</th>
             <th class="col-sticky" style="text-align:right;">操作</th>
           </tr></thead>
           <tbody>
-            ${pendingPartners.length === 0 ? '<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无可结算明细</td></tr>' : pagedPending.map(p => {
-              const ls = partnerLines(p).filter(l => l.state === 'UNLOCKED');
-              const earliest = ls.map(l => l.unlock).sort()[0];
-              return `<tr>
-                <td><strong>${p.name}</strong></td>
-                <td style="font-size:12px; color:var(--muted-foreground);">${p.org}</td>
-                <td><span class="num">${p.phone}</span></td>
-                <td>${p.channel_type === 'INTERNAL' ? '<span class="badge badge-blue">内部</span>' : '<span class="badge badge-neutral">外部</span>'}</td>
-                <td>${p.status === 'NORMAL' ? '<span class="badge badge-success">正常</span>' : '<span class="badge badge-warning" title="账号已冻结，请审慎核销">已冻结</span>'}</td>
-                <td><strong class="num" style="color:#15803D; font-size:15px;">¥${fmtC(p.points.withdrawable)}</strong></td>
-                <td style="color:var(--muted-foreground); font-size:12px;">${earliest}</td>
-                <td class="col-sticky" style="text-align:right;">${p.status === 'FROZEN'
-                  ? `<button class="btn btn-outline btn-sm" disabled title="该合伙人账号已冻结，请先解冻账号">不可结算</button>`
-                  : `<button class="btn btn-primary btn-sm" onclick="openSettleSheet('${p.id}')">核对并结算</button>`}</td>
-              </tr>`; }).join('')}
+            ${pendingUnits.length === 0 ? '<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无待结算明细</td></tr>' : pagedPending.map(item => `
+              <tr>
+                <td><strong>${esc(item.unit.name)}</strong><div style="font-size:11px; color:var(--muted-foreground);">${item.unit.id} · ${item.lines.length} 条可结明细</div></td>
+                <td class="num">${item.unit.first_rate}% / ${item.unit.renew_rate}%</td>
+                <td class="num">¥${fmtC(item.withdrawable)}</td>
+                <td>${item.unrecovered > 0 ? `<strong class="num" style="color:var(--destructive);">-¥${fmtC(item.unrecovered)}</strong><div style="font-size:10.5px; color:var(--muted-foreground);">本次结算自动抵扣</div>` : '<span style="color:var(--muted-foreground);">¥0.00</span>'}</td>
+                <td><strong class="num" style="color:#15803D; font-size:15px;">¥${fmtC(item.netPayable)}</strong></td>
+                <td class="col-sticky" style="text-align:right;">
+                  ${isU
+                    ? `<button class="btn btn-outline btn-sm" onclick="openUnitSettleSheet('${item.unit.id}', true)">查看对账明细</button>`
+                    : `<button class="btn btn-primary btn-sm" onclick="openUnitSettleSheet('${item.unit.id}', false)">去结算</button>`}
+                </td>
+              </tr>`).join('')}
           </tbody>
         </table>
-        ${pagerBar('settle-pending', pendingPartners.length)}
+        ${pagerBar('settle-pending', pendingUnits.length)}
       </div>`;
   } else if (settleSubTab === 'org') {
     const pagedOrg = pagedList('settle-org', orgPending);
     body = `
-      ${settleFilterBar('org')}
+      ${isU ? '' : settleFilterBar('org')}
       <div class="table-container">
         <table class="official-table">
-          <thead><tr><th>订单编号</th><th>机构名称</th><th>归属合伙人</th><th>渠道</th><th>合同金额</th><th>核定比例</th><th>总佣金</th><th>已结算</th><th>待结算</th><th>结算进度</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
+          <thead><tr><th>订单编号</th><th>机构名称</th><th>归属单位 / 销售</th><th>性质</th><th>合同金额</th><th>核定比例</th><th>总佣金</th><th>已结算</th><th>待结算</th><th>结算进度</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
           <tbody>${orgPending.length === 0 ? '<tr><td colspan="11" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无待结算的机构订单</td></tr>' : pagedOrg.map(({ p, o }) => {
             const pool = round2(o.points || 0), settled = orgSettledOf(o), remain = orgRemainOf(o);
             const pct = pool > 0 ? Math.min(100, Math.round(settled / pool * 100)) : 0;
+            const isRenew = o.order_type === 'RENEW';
             return `<tr>
               <td><span class="code-badge">${o.id}</span></td>
               <td><strong>${esc(o.org_name || '-')}</strong></td>
-              <td><strong>${p.name}</strong></td>
-              <td>${p.channel_type === 'INTERNAL' ? '<span class="badge badge-blue">内部</span>' : '<span class="badge badge-neutral">外部</span>'}</td>
+              <td><strong>${esc(p.unit)}</strong><div style="font-size:11.5px; color:var(--muted-foreground);">销售：${esc(p.name)}</div></td>
+              <td>${isRenew ? '<span class="badge badge-neutral">续单</span>' : '<span class="badge badge-blue">首单</span>'}</td>
               <td class="num">¥${formatNum(o.pay_amount)}</td>
               <td class="num">${o.rate}%</td>
               <td><strong class="num" style="color:#15803D;">¥${fmtC(pool)}</strong></td>
@@ -168,7 +179,7 @@ function renderSettlementsView(container) {
               <td><strong class="num" style="color:#A16207;">¥${fmtC(remain)}</strong></td>
               <td style="min-width:120px;"><div class="org-progress"><span style="width:${pct}%"></span></div><div style="font-size:11px; color:var(--muted-foreground); margin-top:4px;">${pct}%</div></td>
               <td class="col-sticky" style="text-align:right; white-space:nowrap;">
-                <button class="btn btn-primary btn-sm" onclick="openOrgSettleDrawer('${o.id}')">结算</button>
+                ${!isU ? `<button class="btn btn-primary btn-sm" onclick="openOrgSettleDrawer('${o.id}')">结算给单位</button>` : ''}
                 <button class="btn btn-outline btn-sm" onclick="openOrgOrderDetail('${o.id}')">订单详情</button>
               </td></tr>`;
           }).join('')}</tbody>
@@ -176,21 +187,22 @@ function renderSettlementsView(container) {
         ${pagerBar('settle-org', orgPending.length)}
       </div>`;
   } else {
-    const pagedHistory = pagedList('settle-history', SETTLEMENT_HISTORY);
+    const pagedHistory = pagedList('settle-history', histList);
     body = `
       <div class="table-container">
         <table class="official-table">
-          <thead><tr><th>结算单号</th><th>结算来源</th><th>合伙人姓名</th><th>手机号</th><th>渠道</th><th>结算金额</th><th>财务打款凭证号</th><th>经办人</th><th>核销时间</th><th>打款备注</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
-          <tbody>${pagedHistory.map(s => {
+          <thead><tr><th>结算单号</th><th>结算来源</th><th>结算单位</th><th>负责人 / 销售</th><th>结算金额</th><th>财务打款凭证号</th><th>经办人</th><th>核销时间</th><th>打款备注</th><th class="col-sticky" style="text-align:right;">操作</th></tr></thead>
+          <tbody>${histList.length === 0 ? '<tr><td colspan="10" style="text-align:center; padding:32px; color:var(--muted-foreground);">暂无结算记录</td></tr>' : pagedHistory.map(s => {
+            const unitName = s.unit_name || s.partner_name;
+            const subPerson = s.source === 'ORG' ? `发起销售：${s.partner_name}` : `单位负责人 ${s.admin_account || s.admin_phone || s.partner_phone || '—'}`;
             return `<tr>
-              <td><span class="code-badge">${s.settle_id}</span>${s.imported ? '<div><span class="badge badge-neutral" style="font-size:10.5px;">录入时已发放</span></div>' : ''}</td>
+              <td><span class="code-badge">${s.settle_id}</span></td>
               <td>${s.source === 'ORG' ? '<span class="badge badge-blue">机构订单</span>' : '<span class="badge badge-neutral">个人订单</span>'}</td>
-              <td><strong>${s.partner_name}</strong></td>
-              <td><span class="num">${s.partner_phone}</span></td>
-              <td>${s.channel_type === 'INTERNAL' ? '<span class="badge badge-blue">内部</span>' : '<span class="badge badge-neutral">外部</span>'}</td>
-              <td><strong class="num" style="color:#15803D;">¥${fmtC(s.points)}</strong></td>
+              <td><strong>${esc(unitName)}</strong></td>
+              <td style="font-size:12px; color:var(--muted-foreground);">${esc(subPerson)}</td>
+              <td><strong class="num" style="color:#15803D;">¥${fmtC(s.points)}</strong>${s.offset > 0 ? `<div style="font-size:10.5px; color:var(--destructive); margin-top:2px;">已抵扣待追回 ¥${fmtC(s.offset)}</div>` : ''}</td>
               <td>${s.voucher ? `<span class="code-badge">${s.voucher}</span>` : '<span style="color:var(--muted-foreground);">—</span>'}</td>
-              <td>${s.operator}</td>
+              <td>${esc(s.operator)}</td>
               <td style="color:var(--muted-foreground); font-size:12px;">${s.settle_time}</td>
               <td style="color:var(--muted-foreground); font-size:12px; max-width:200px;" title="${esc(s.remark)}">${esc(s.remark)}</td>
               <td class="col-sticky" style="text-align:right; white-space:nowrap;">
@@ -198,14 +210,20 @@ function renderSettlementsView(container) {
               </td></tr>`; }).join('')}
           </tbody>
         </table>
-        ${pagerBar('settle-history', SETTLEMENT_HISTORY.length)}
+        ${pagerBar('settle-history', histList.length)}
       </div>`;
   }
 
   container.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px;">
       <div>
-        <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">结算管理</h1>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">${isU ? '单位月度对账单 · ' + esc(uName) : '结算管理（按合作单位核销）'}</h1>
+          ${isU ? '<span class="badge badge-blue">仅本单位对账（只读）</span>' : ''}
+        </div>
+        <div style="font-size:12.5px; color:var(--muted-foreground); margin-top:4px;">
+          ${isU ? '可核对贵司旗下销售的待结算佣金及立理财务打款记录；打款核销由立理财务每月集中完成。' : '由立理财务每月统一按「合作单位」核对并打款核销，不与销售个人直接结算。'}
+        </div>
       </div>
       <div>${headerBtn}</div>
     </div>
@@ -226,12 +244,6 @@ function findOrgOrder(orderId) {
   return null;
 }
 
-function openOrgOrderDetail(orderId) {
-  const req = ORG_REQUESTS.find(x => x.order_id === orderId);
-  if (req) { openOrgReviewDrawer(req.id); return; }
-  toast('该机构订单为历史数据，请在合伙人详情中查看');
-}
-
 function openOrgSettleDrawer(orderId) {
   const found = findOrgOrder(orderId); if (!found) return;
   const { p, o } = found;
@@ -244,14 +256,14 @@ function openOrgSettleDrawer(orderId) {
       <div class="drawer-panel" style="width:760px;">
         <div class="drawer-header">
           <div style="display:flex; align-items:center; gap:8px;">
-            <h3 style="font-size:15px; font-weight:600;">结算核对单 · ${esc(o.org_name)}</h3>
+            <h3 style="font-size:15px; font-weight:600;">机构订单结算单 · ${esc(o.org_name)}</h3>
             <span class="code-badge">${o.id}</span>
-            ${p.channel_type === 'INTERNAL' ? '<span class="badge badge-blue">内部渠道</span>' : '<span class="badge badge-neutral">外部渠道</span>'}
+            <span class="badge badge-blue">结算单位：${esc(p.unit)}</span>
           </div>
           <button class="btn-ghost" style="padding:4px;" onclick="closeDrawer('drawer-org-settle')">✕</button>
         </div>
         <div class="drawer-body">
-          <div style="font-size:12.5px; color:var(--muted-foreground); margin-bottom:12px;">${p.name} · 核定比例 ${o.rate}%</div>
+          <div style="font-size:12.5px; color:var(--muted-foreground); margin-bottom:12px;">结算单位：<strong>${esc(p.unit)}</strong> · 发起销售：${esc(p.name)} · ${o.order_type === 'RENEW' ? '机构续单' : '机构首单'} · 核定比例 ${o.rate}%</div>
           <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px;">
             <div class="content-card" style="margin:0; padding:10px 12px;"><div style="font-size:11.5px; color:var(--muted-foreground);">合同金额</div><strong class="num">¥${fmtC(contract)}</strong></div>
             <div class="content-card" style="margin:0; padding:10px 12px;"><div style="font-size:11.5px; color:var(--muted-foreground);">累计已回款</div><strong class="num">¥${fmtC(received)}</strong></div>
@@ -359,21 +371,27 @@ function executeOrgSettle() {
   closeModal('modal-org-settle-confirm');
   const found = findOrgOrder(d.orderId); if (!found) return;
   const { p, o } = found;
+  const u = unitOf(p.unit);
   const { date, received, fee, voucher, operator, remark } = d;
   const ym = date.slice(0, 7).replace('-', '');
   let seq = 1, sid = '';
   do { sid = 'SETTLE-' + ym + '-' + String(seq).padStart(3, '0'); seq++; } while (SETTLEMENT_HISTORY.some(s => s.settle_id === sid));
   SETTLEMENT_HISTORY.unshift({
-    settle_id: sid, partner_id: p.id, partner_name: p.name, partner_phone: p.phone,
-    channel_type: p.channel_type, points: fee, received, rate: o.rate, org_name: o.org_name, voucher, operator, settle_time: date + ' 10:00',
-    remark: remark || (o.org_name + ' 机构订单结算'), source: 'ORG', org_order_id: o.id, lines: []
+    settle_id: sid,
+    unit_id: u ? u.id : '',
+    unit_name: p.unit,
+    admin_account: u ? u.admin_account : '',
+    partner_id: p.id, partner_name: p.name, partner_phone: p.phone,
+    points: fee, received, rate: o.rate, org_name: o.org_name, voucher, operator, settle_time: date + ' 10:00',
+    remark: remark || (`${p.unit} · ${o.org_name} 机构订单结算`), source: 'ORG', org_order_id: o.id, lines: []
   });
   o.received_amount = round2(orgReceivedOf(o) + received);
   o.settled_amount = round2(orgSettledOf(o) + fee);
-  if (p.logs) p.logs.unshift({ time: date + ' 10:00', operator, action: '机构订单结算', before: o.id, after: `回款 ¥${fmtC(received)} · 结算 ¥${fmtC(fee)}`, reason: remark || '-' });
+  if (p.logs) p.logs.unshift({ time: date + ' 10:00', operator, action: '机构订单结算给单位', before: o.id, after: `回款 ¥${fmtC(received)} · 结算 ¥${fmtC(fee)}`, reason: remark || '-' });
   recalcAll();
+  saveAdminStore();
   closeDrawer('drawer-org-settle');
-  toast(`已结算 ¥${fmtC(fee)}：${o.org_name}`);
+  toast(`已结算 ¥${fmtC(fee)} 给【${p.unit}】：${o.org_name}`);
   renderSettlementsView(document.getElementById('main-view-container'));
 }
 

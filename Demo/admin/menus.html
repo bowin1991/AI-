@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>菜单管理 - 立理 S1 分销管理系统</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .menu-switch { appearance:none; -webkit-appearance:none; width:38px; height:22px; border-radius:999px; background:#E4E4E7; position:relative; cursor:pointer; transition:background .2s; flex:none; margin:0; }
+    .menu-switch:checked { background:#09090B; }
+    .menu-switch::after { content:''; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:left .2s; }
+    .menu-switch:checked::after { left:18px; }
+    .menu-switch:disabled { opacity:.45; cursor:not-allowed; }
+  </style>
+</head>
+<body>
+
+<div id="app-layout">
+  <aside id="app-sidebar">
+    <div class="sidebar-brand">
+      <div>
+        <div class="brand-title">立理 <span class="brand-badge">S1</span></div>
+        <div class="brand-sub">分销管理系统</div>
+      </div>
+    </div>
+    <div class="sidebar-menu-wrap">
+      <div class="menu-group-header">管理后台</div>
+      <a class="sidebar-menu-item" href="dashboard.html" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        数据看板
+      </a>
+      <a class="sidebar-menu-item" href="applications.html" id="nav-applications">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        申请审核
+      </a>
+      <a class="sidebar-menu-item" href="partners.html" id="nav-list">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        合伙人管理
+      </a>
+      <a class="sidebar-menu-item" href="unit-orders.html" id="nav-unit-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单与结算
+      </a>
+      <a class="sidebar-menu-item" href="orders.html" id="nav-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        订单管理
+      </a>
+      <a class="sidebar-menu-item" href="settlements.html" id="nav-settlements">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="6.01" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        结算管理
+      </a>
+      <a class="sidebar-menu-item" href="members.html" id="nav-members">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        成员管理
+      </a>
+      <a class="sidebar-menu-item" href="settings.html" id="nav-settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        系统设置
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-profile-summary">
+        <div class="user-avatar-circle">张</div>
+        <div class="user-meta-texts">
+          <div class="user-meta-name">陈嘉禾</div>
+          <div class="user-meta-role">超级管理员</div>
+        </div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted-foreground);"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </aside>
+
+  <main id="app-main">
+    <header id="app-header">
+      <div class="header-left">
+        <button class="btn-icon-square" title="Toggle Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+      <div class="header-right">
+        <div class="search-pill-box" onclick="toast('快捷搜索合伙人或订单 (⌘ K)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>搜索</span>
+          <span class="kbd-badge">⌘ K</span>
+        </div>
+        <button class="btn-round-icon" onclick="navigate('settings')" title="系统设置">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="user-avatar-circle" style="width:28px; height:28px; font-size:12px; cursor:pointer;" onclick="toast('当前管理员: ' + (ADMIN_SESSION.name || '陈嘉禾'))">张</div>
+      </div>
+    </header>
+    <div id="main-view-container"></div>
+  </main>
+</div>
+
+<div id="app-toast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-text">操作已完成</span>
+</div>
+<div id="modal-root"></div>
+<div id="drawer-root"></div>
+
+<script src="js/common.js?v=17"></script>
+<script>
+function renderMenusView(container) {
+  const rows = adminMenuList();
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h1 style="font-size:24px; font-weight:700; color:var(--foreground); letter-spacing:-0.02em;">菜单管理</h1>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted-foreground); margin-top:4px;">维护后台菜单的名称、排序与启停；新增的自定义菜单会出现在左侧菜单栏。</div>
+      </div>
+      <button class="btn btn-primary" onclick="openMenuModal()">+ 新增菜单</button>
+    </div>
+
+    <div class="table-container">
+      <table class="official-table">
+        <thead>
+          <tr>
+            <th>菜单名称</th>
+            <th>页面地址</th>
+            <th>排序</th>
+            <th>是否启用</th>
+            <th class="col-sticky" style="text-align:right;">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(m => `
+            <tr>
+              <td><strong>${esc(m.label)}</strong></td>
+              <td><span class="code-badge">${esc(m.href)}</span></td>
+              <td class="num">${m.order || 0}</td>
+              <td>
+                <button type="button" onclick="toggleMenuEnabled('${esc(m.key)}')" style="display:inline-flex; align-items:center; gap:8px; background:none; border:none; padding:0; cursor:${m.locked ? 'not-allowed' : 'pointer'};" ${m.locked ? 'disabled title="系统内置菜单不可停用"' : ''}>
+                  <span style="width:34px; height:20px; border-radius:999px; background:${m.enabled ? '#16A34A' : '#D4D4D8'}; position:relative; display:inline-block; flex:none;">
+                    <span style="position:absolute; top:2px; left:${m.enabled ? '16px' : '2px'}; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2);"></span>
+                  </span>
+                  <span style="font-size:12px; color:${m.enabled ? '#15803D' : 'var(--muted-foreground)'};">${m.enabled ? '已启用' : '已停用'}</span>
+                </button>
+              </td>
+              <td class="col-sticky" style="text-align:right; white-space:nowrap;">
+                <button class="btn btn-outline btn-sm" onclick="openMenuModal('${esc(m.key)}')">编辑</button>
+                ${m.builtin ? '' : `<button class="btn btn-ghost btn-sm" onclick="deleteMenu('${esc(m.key)}')">删除</button>`}
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function openMenuModal(key) {
+  const m = key ? ADMIN_MENUS.find(x => x.key === key) : null;
+  if (m && m.locked) { toast('系统内置菜单不可修改'); return; }
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-mask show" id="modal-menu" onclick="if(event.target===this)closeModal('modal-menu')">
+      <div class="modal-dialog" style="max-width:560px;">
+        <div class="modal-dialog-header">
+          <h3>${m ? '编辑菜单' : '新增菜单'}</h3>
+          <button class="btn-ghost" style="padding:4px;" onclick="closeModal('modal-menu')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-dialog-body">
+          <div class="form-group">
+            <label class="form-group-label">菜单名称 <span class="req">*</span></label>
+            <input class="form-input-full" id="mu-label" value="${m ? esc(m.label) : ''}" placeholder="如：数据报表" maxlength="20">
+          </div>
+          <div class="form-group">
+            <label class="form-group-label">页面地址 <span class="req">*</span></label>
+            <input class="form-input-full" id="mu-href" value="${m ? esc(m.href) : ''}" placeholder="如：report.html" maxlength="80">
+          </div>
+          <div class="form-group">
+            <label class="form-group-label">排序</label>
+            <input class="form-input-full" id="mu-order" type="number" value="${m ? (m.order || 0) : 110}" min="1" max="999">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-group-label">启用状态</label>
+            <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:#fff;">
+              <input type="checkbox" id="mu-enabled" class="menu-switch" ${(!m || m.enabled) ? 'checked' : ''}>
+              <span style="font-size:13px; font-weight:600; color:var(--foreground);">启用后显示在左侧菜单栏</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-dialog-footer">
+          <button class="btn btn-outline" onclick="closeModal('modal-menu')">取消</button>
+          <button class="btn btn-primary" onclick="saveMenu(${m ? `'${esc(m.key)}'` : 'null'})">${m ? '保存修改' : '确认新增'}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function autoMenuKey(href) {
+  let base = (href || '').replace(/\.html$/i, '').replace(/[^A-Za-z0-9_]/g, '_') || 'custom';
+  if (!/^[A-Za-z]/.test(base)) base = 'm_' + base;
+  let key = base, i = 1;
+  while (ADMIN_MENUS.some(x => x.key === key)) key = base + '_' + (++i);
+  return key;
+}
+
+function saveMenu(key) {
+  const label = (document.getElementById('mu-label').value || '').trim();
+  const href = (document.getElementById('mu-href').value || '').trim();
+  const order = Number(document.getElementById('mu-order').value) || 100;
+  const enabled = document.getElementById('mu-enabled').checked;
+  const m = key ? ADMIN_MENUS.find(x => x.key === key) : null;
+  const mkey = m ? m.key : autoMenuKey(href);
+  const group = (m && m.group) ? m.group : '管理后台';
+  const icon = (m && m.icon) ? m.icon : 'file';
+  const scope = (m && m.scope) ? m.scope : 'ALL';
+  if (label.length < 2) { alert('请输入至少 2 个字的菜单名称'); return; }
+  if (!/^[A-Za-z0-9_-]+\.html$/.test(href)) { alert('页面地址需为同目录下的 .html 文件，如 report.html'); return; }
+  if (m) {
+    m.label = label;
+    m.group = group;
+    m.order = order;
+    m.href = href;
+    if (!m.builtin) {
+      m.icon = icon;
+      m.enabled = enabled;
+      m.scope = scope;
+      if (scope === 'UNIT') m.unitOnly = true; else delete m.unitOnly;
+    }
+  } else {
+    ADMIN_MENUS.push({
+      key: mkey, label, href, nav_id: 'nav-custom-' + mkey, group, icon, order,
+      enabled: enabled, builtin: false, custom: true, scope, unitOnly: scope === 'UNIT'
+    });
+  }
+  saveAdminStore();
+  closeModal('modal-menu');
+  renderActiveView();
+  applyAdminMenuCustomization();
+  toast(m ? `已保存菜单「${label}」` : `已新增菜单「${label}」`);
+}
+
+function toggleMenuEnabled(key) {
+  const m = ADMIN_MENUS.find(x => x.key === key);
+  if (!m) return;
+  if (m.locked) { toast('系统内置菜单不可停用'); return; }
+  m.enabled = !m.enabled;
+  saveAdminStore();
+  renderActiveView();
+  applyAdminMenuCustomization();
+  toast(m.enabled ? `已启用菜单【${m.label}】` : `已停用菜单【${m.label}】`);
+}
+
+function deleteMenu(key) {
+  const m = ADMIN_MENUS.find(x => x.key === key);
+  if (!m) return;
+  if (m.builtin || m.locked) { toast('系统内置菜单不可删除'); return; }
+  if (!confirm(`确认删除菜单「${m.label}」？`)) return;
+  ADMIN_MENUS = ADMIN_MENUS.filter(x => x.key !== key);
+  ADMIN_ROLES.forEach(r => { r.menus = (r.menus || []).filter(k => k !== key); });
+  saveAdminStore();
+  renderActiveView();
+  applyAdminMenuCustomization();
+  toast(`已删除菜单「${m.label}」`);
+}
+
+function renderCurrentPage() {
+  if (!memberCan('menus')) { window.location.replace(memberFirstPage(adminPerms())); return; }
+  renderMenusView(document.getElementById('main-view-container'));
+}
+
+function startPage() {
+  initAdminNav('nav-menus');
+  renderCurrentPage();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startPage);
+} else {
+  startPage();
+}
+</script>
+</body>
+</html>
