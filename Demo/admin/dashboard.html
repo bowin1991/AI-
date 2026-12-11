@@ -108,7 +108,7 @@
 <!-- 抽屉容器 -->
 <div id="drawer-root"></div>
 
-  <script src="js/common.js?v=17"></script>
+  <script src="js/common.js?v=18"></script>
   <script>
 function renderDashboardView(container) {
   const isU = isUnitAdmin();
@@ -119,7 +119,7 @@ function renderDashboardView(container) {
   const m = dashMetrics(isU ? PARTNERS.filter(p => dashUnits.indexOf(p.unit) >= 0) : scopedPartners());
   const userShare = m.gmv > 0 ? Math.round(m.userGmv / m.gmv * 100) : 0;
   const orgShare = 100 - userShare;
-  const conv = m.cust > 0 ? Math.round(m.paying / m.cust * 1000) / 10 : 0;
+  const conv = m.cust > 0 ? Math.round(m.payingCust / m.cust * 1000) / 10 : 0;
   const ic = p => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const I = {
     trend: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
@@ -160,7 +160,7 @@ function renderDashboardView(container) {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
           ${mini('个人成交', '¥' + formatNum(d.userGmv))}
           ${mini('机构成交', '¥' + formatNum(d.orgGmv))}
-          ${mini('客户数 / 签单', d.cust + ' / ' + d.paying)}
+          ${mini('客户数 / 签单', d.cust + ' / ' + d.payingCust)}
           ${mini('机构签单数', d.orgDeals + ' 单')}
           ${mini('个人客单价', '¥' + formatNum(d.userAov))}
           ${mini('机构客单价', '¥' + formatNum(d.orgAov))}
@@ -246,8 +246,8 @@ function renderDashboardView(container) {
     </div>
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:26px;">
-      ${tile('客户总数 / 签单客户数', m.cust + ' / ' + m.paying, '签单转化率 ' + conv + '%', ic(I.users), true)}
-      ${tile('个人单客客单价', '¥' + formatNum(m.userAov), '个人 GMV ÷ 签单客户数', ic(I.user))}
+      ${tile('客户总数 / 签单客户数', m.cust + ' / ' + m.payingCust, '签单转化率 ' + conv + '%', ic(I.users), true)}
+      ${tile('个人单客客单价', '¥' + formatNum(m.userAov), '个人 GMV ÷ 个人订单数', ic(I.user))}
       ${tile('机构单客客单价', '¥' + formatNum(m.orgAov), '机构 GMV ÷ 机构签单数', ic(I.building))}
       ${tile('机构签单数', m.orgDeals + ' 单', '已签约机构合同数', ic(I.receipt))}
     </div>

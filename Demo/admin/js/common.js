@@ -2163,23 +2163,42 @@ function dashMetrics(list) {
   const b = dashRangeBounds();
   const inR = s => { const d = String(s || '').slice(0, 10); return d >= b.start && d <= b.end; };
   let userGmv = 0, orgGmv = 0, userFee = 0, orgFee = 0, cust = 0, paying = 0, orgDeals = 0;
+  const cohortPhones = new Set(), paidPhones = new Set();
   list.forEach(p => {
     const cs = p.customers || [];
-    cust += cs.length ? cs.filter(c => inR(c.reg_time)).length : (b.full ? (p.customers_count || 0) : 0);
+    if (cs.length) {
+      cs.forEach(c => {
+        if (!inR(c.reg_time)) return;
+        cust++;
+        if (c.phone) cohortPhones.add(String(c.phone));
+      });
+    } else if (b.full) {
+      cust += (p.customers_count || 0);
+    }
     (p.orders || []).filter(o => inR(o.created_at)).forEach(o => {
       const refunded = (o.refunds || []).reduce((a, r) => a + (r.amount || 0), 0);
       const net = Math.max(0, round2((o.pay_amount || 0) - refunded));
       const fee = Math.max(0, round2(net * (o.rate || 0) / 100));
       if (orderKind(o) === 'ORG') { orgGmv += net; orgFee += fee; if (net > 0) orgDeals++; }
-      else { userGmv += net; userFee += fee; if (net > 0) paying++; }
+      else {
+        userGmv += net; userFee += fee;
+        if (net > 0) { paying++; if (o.customer_phone) paidPhones.add(String(o.customer_phone)); }
+      }
     });
   });
+  // 签单客户数：区间内注册的客户中，已有成交订单的去重人数（保证 ≤ 客户总数）
+  let payingCust = 0;
+  if (cohortPhones.size) {
+    cohortPhones.forEach(ph => { if (paidPhones.has(ph)) payingCust++; });
+  } else {
+    payingCust = Math.min(paying, cust);
+  }
   userGmv = round2(userGmv); orgGmv = round2(orgGmv);
   userFee = round2(userFee); orgFee = round2(orgFee);
   return {
     gmv: round2(userGmv + orgGmv), userGmv, orgGmv,
     fee: round2(userFee + orgFee), userFee, orgFee,
-    cust, paying, orgDeals,
+    cust, paying, payingCust, orgDeals,
     userAov: paying > 0 ? round2(userGmv / paying) : 0,
     orgAov: orgDeals > 0 ? round2(orgGmv / orgDeals) : 0
   };
